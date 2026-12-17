@@ -129,8 +129,9 @@ public partial class ValleyPilot : MonoBehaviour
             ground.SetTexture("_RockDetail",ValleyTexture("RockDetail"));
             ground.SetTexture("_Cobble",ValleyTexture("Cobble"));
         }
+        if(QuarryEnabled) Mineral(ground);
         TerrainMesh();
-        Populate();
+        if(laboratory) ArtStudy(); else Populate();
         Atmosphere();
         Random.state=state;
         return eye;

@@ -68,7 +68,7 @@ public partial class ValleyPilot
         bool fir=species==2;
         bool pine=species==3;
         bool broadleaf=species<2;
-        Color leaf=Tint(new[]{"7fa847","c78f38","658952","92a64c"}[species])*Range(.88f,1.14f);
+        Color leaf=Tint(new[]{"7fa847","c78f38","75944d","92a64c"}[species])*Range(.88f,1.14f);
         Color trunk=Tint("b99b76");
         var stems=new ValleyBatch();
         var crown=new ValleyBatch();
@@ -109,9 +109,9 @@ public partial class ValleyPilot
         {
             Vector3 outwards=Radial(angle);
             Vector3 riseDir=(outwards+Up*droop).normalized;
-            Vector3 rise=riseDir*length*1.06f;
+            Vector3 rise=riseDir*length*1.20f;
             Vector3 sideBase=Vector3.Cross(Up,outwards).normalized;
-            Vector3 side=Quaternion.AngleAxis(roll,riseDir)*(sideBase*(length*Range(.55f,.71f)));
+            Vector3 side=Quaternion.AngleAxis(roll,riseDir)*(sideBase*(length*Range(.43f,.57f)));
             crown.Card(root,side,rise,Shade(leaf,brightness));
         }
 
@@ -139,7 +139,7 @@ public partial class ValleyPilot
                     float t=clustersPerLimb==1?1f:Lerp(.56f,1.02f,c/(float)(clustersPerLimb-1))+Range(-.05f,.05f);
                     Vector3 center=Vector3.Lerp(limbMid,limbEnd,t)+outwards*Range(-.02f,.08f)
                         +Radial(a+PI/2)*Range(-.10f,.10f)+Up*Range(-.05f,.06f);
-                    Cluster(center,Range(.30f,.39f),Range(.86f,1.08f),Range(0f,6.283f));
+                    Cluster(center,Range(.25f,.37f),Range(.86f,1.08f),Range(0f,6.283f));
                 }
             }
 
@@ -148,7 +148,7 @@ public partial class ValleyPilot
             {
                 float h=Range(.48f,.99f);
                 float envelope=Sin(InverseLerp(.42f,1.02f,h)*PI);
-                float maxRadius=.34f*envelope;
+                float maxRadius=.38f*envelope;
                 float radius=maxRadius*Sqrt(value)*Range(.55f,1.05f);
                 float a=Range(0f,2*PI);
                 Cluster(Up*h+Radial(a)*radius,Range(.26f,.35f),Range(.82f,1.06f),Range(0f,6.283f));
@@ -178,7 +178,7 @@ public partial class ValleyPilot
 
             if(fir)
             {
-                int levels=cheap?6:10;
+                int levels=cheap?6:8;
                 for(int l=0;l<levels;l++)
                 {
                     float t=(l+.5f)/levels;
@@ -190,9 +190,9 @@ public partial class ValleyPilot
                     {
                         float a=offset+b*2*PI/boughs+Range(-.20f,.20f);
                         Vector3 outwards=Radial(a);
-                        float droop=Lerp(-.35f,.08f,t)+Range(-.07f,.07f);
+                        float droop=Lerp(-.49f,.12f,t)+Range(-.07f,.07f);
                         float blen=len*Range(.86f,1.13f);
-                        float bright=Lerp(.73f,1.41f,t)*Range(.86f,1.14f);
+                        float bright=Lerp(.77f,1.76f,t)*Range(.86f,1.14f);
                         Bough(Up*rootH+outwards*.02f,a,blen,droop,Range(-24f,24f),bright);
                         if(!cheap&&t<.85f&&b%2==0)
                             Bough(Up*rootH+outwards*.02f,a,blen*.78f,droop,64f+Range(-16f,16f),bright*.86f);

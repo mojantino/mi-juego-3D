@@ -59,6 +59,13 @@ public partial class ValleyPilot
         var axis=(b-a).normalized;
         snags.Limb(a,b,r,r*.81f,Tint("b38352"),10,.18f);
         caps.Limb(b,b+axis*.018f,r*.7f,r*.68f,Tint("eac08a"),9);
+        var saved=state;
+        for(int i=0;i<7;i++)
+        {
+            var edge=Quaternion.AngleAxis(i*51,axis)*Up*r*.77f;
+            snags.Limb(b+edge-axis*.18f,b+edge+axis*Range(.03f,.20f),r*.20f,.009f,Tint("996135"),4);
+        }
+        state=saved;
         for(int j=0;j<9;j++)
         {
             var p=Vector3.Lerp(a,b,value)+Up*r*.78f;

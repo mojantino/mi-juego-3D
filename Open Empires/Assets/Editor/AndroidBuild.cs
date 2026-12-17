@@ -126,9 +126,15 @@ namespace OpenEmpires.EditorTools
                       " arch=" + PlayerSettings.Android.targetArchitectures);
             Debug.Log("[AndroidBuild] Signing=" + DescribeSigning());
 
-            try { report = BuildPipeline.BuildPlayer(buildOptions); }
+            bool timing = PlayerSettings.enableFrameTimingStats;
+            try
+            {
+                if (Refined && development) PlayerSettings.enableFrameTimingStats = true;
+                report = BuildPipeline.BuildPlayer(buildOptions);
+            }
             finally
             {
+                if (Refined && development) PlayerSettings.enableFrameTimingStats = timing;
                 if (Valley)
                 {
                     PlayerSettings.productName = ProjectName;

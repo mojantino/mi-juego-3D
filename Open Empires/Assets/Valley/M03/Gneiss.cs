@@ -17,6 +17,7 @@ public partial class ValleyPilot
             stone.SetTexture("_NormalTile",ground.GetTexture("_NormalTile"));
             stone.SetTexture("_Loam",ground.GetTexture("_Loam"));
             stone.enableInstancing=true;
+            if(QuarryEnabled) Mineral(stone);
         }
         return stone;
     }
@@ -30,6 +31,7 @@ public partial class ValleyPilot
         var rotation=Quaternion.Euler(Range(-12f,12f),Range(0,360),Range(-9f,9f));
         float zScale=Range(.78f,1.3f);
         if(!build) return;
+        if(QuarryEnabled) model=Slab(6+System.Array.IndexOf(crags,model)%6,radius<.45f||detail==Detail.Low?1:0);
         var go=Show(model,StoneMaterial());
         go.transform.SetPositionAndRotation(p,rotation);
         go.transform.localScale=new Vector3(radius,height,radius*zScale);
@@ -262,7 +264,7 @@ public partial class ValleyPilot
                 Outcrop(Point(xx,zz),scale,scale*Range(.45f,1.21f),j<2 && Abs(xx+3.1f)>2.35f);
             }
         }
-        CliffFace();
+        if(QuarryEnabled) Faults(); else CliffFace();
         for(int j=0;j<150;j++)
         {
             float z=Range(-20f,20f);

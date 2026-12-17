@@ -8,6 +8,7 @@ public static class ValleyPreview
     static bool M03 => System.Environment.GetEnvironmentVariable("VALE_M03")=="1";
     static string ScenePath => M03?"Assets/Scenes/ValleyM03.unity": "Assets/Scenes/Valley.unity";
 
+    static bool Lab => System.Environment.GetEnvironmentVariable("VALE_LAB")=="1";
     [MenuItem("OpenEmpires/Valley/Render pilot")]
     public static void Render()
     {
@@ -34,6 +35,11 @@ public static class ValleyPreview
                     pilot.crags[i]=model.GetComponentInChildren<MeshFilter>().sharedMesh;
                 }
                 EditorSceneManager.SaveScene(pilot.gameObject.scene);
+            }
+            if(Lab)
+            {
+                pilot.laboratory=true;
+                EditorSceneManager.SaveScene(pilot.gameObject.scene,"Assets/Scenes/QuarryLab.unity",true);
             }
             QualitySettings.SetQualityLevel(0);
             var cam = pilot.Generate();
@@ -66,7 +72,17 @@ public static class ValleyPreview
             Debug.Log("Valley stats: 5 renders plus readback ms " + timer.ElapsedMilliseconds);
             Directory.CreateDirectory("../logs");
             File.WriteAllBytes("../logs/valley.png", shot.EncodeToPNG());
-            if(M03)
+            if(Lab)
+            {
+                var names=new[]{"cliff","material","moss","grass","tree","bank"};
+                var centers=new[]{new Vector3(-3,1,7),new Vector3(-2,0,3),new Vector3(1,2,7),new Vector3(-1,0,-6),new Vector3(-7,1,-4),new Vector3(5,0,-3)};
+                for(int k=0;k<names.Length;k++)
+                {
+                    SaveShot(cam,shot,rt,"lab-"+names[k],k==4?3.7f:2.4f,centers[k]);
+                    SaveShot(cam,shot,rt,"lab-"+names[k]+"-rts",11.4f,centers[k]);
+                }
+            }
+            else if(M03)
             {
                 Shader.SetGlobalFloat("_ReferenceSampling",1);
                 try { SaveShot(cam,shot,rt,"reference",11.4f,Vector3.zero); }

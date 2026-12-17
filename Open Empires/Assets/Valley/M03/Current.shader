@@ -35,16 +35,18 @@ Shader "Vale/Current"
     half2 normal=(a.rg+b.gr-1);
     half reflection=smoothstep(.15,.55,normal.y+normal.x*.56);
     half3 col=lerp(half3(.122,.327,.278),half3(.012,.115,.157),saturate(depth*.84+a.b*.27));
-    col+=half3(.043,.078,.073)*(b.b-.42)+half3(.08,.16,.19)*reflection;
+    col+=half3(.043,.078,.073)*(b.b-.42)+half3(.10,.17,.22)*reflection;
     half rock=tex2D(_Contact,i.w.xz*(6./256.)+.5+normal*.002).r;
-    half foam=(1-smoothstep(.012,.15,depth))*.48+rock*.92;
+    half shoal=1-smoothstep(.012,.19,depth);
+    half wave=smoothstep(.38,.72,b.b+.13*normal.x);
+    half foam=shoal*.16*wave+rock*(.24+.64*wave);
     float2 drift=p*float2(1.48,2.52)+float2(.036*sin(p.y),t*1.07);
     half fleck=tex2D(_Wave,drift+normal*.093).b;
     half thread=1-smoothstep(.017,.079,abs(fleck-.54));
-    foam*=.45+.89*thread;
+    foam*=.22+1.14*thread;
     foam*=smoothstep(.21,.72,b.b+normal.g*.38);
     half2 fine=tex2D(_Wave,p*float2(.85,1.96)+float2(t*.15,t*1.4)).rg;
-    half glint=smoothstep(.72,.91,fine.y+normal.x*.4);
+    half glint=smoothstep(.66,.88,fine.y+normal.x*.4);
     col+=glint*half3(.29,.41,.47)*(1-fall);
     float lane=p.x+.19*(a.b-.5)+.055*sin(p.y*1.58+p.x*4+t*3);
     float streams=tex2D(_Wave,float2(lane*.165,.18)).b;
@@ -74,7 +76,7 @@ Shader "Vale/Current"
     // Preserve narrow shaded channels even where shore and spray masks overlap.
     half channel=smoothstep(.15,.83,chute*.52+strength*.23+.32*sin(13*lane+3*streams+veil.g));
     foam=lerp(foam,.035+.68*channel+.10*fallTone,fall*(1-i.data.b));
-    half opacity=saturate(.10+.78*depth+foam*.55+fall*.08);
+    half opacity=saturate(.06+.83*smoothstep(.09,.96,depth)+foam*.47+fall*.08);
     opacity=max(opacity,fall*.94);
     if(i.data.a<.5)
     {

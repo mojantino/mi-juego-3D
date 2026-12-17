@@ -53,6 +53,17 @@ public sealed class ValleyBatch
         Vertex(tip,.5f,1,tint*1.17f);
         indices.Add(k);indices.Add(k+2);indices.Add(k+1);
     }
+    public void Bow(Vector3 p,Vector3 tip,Vector3 width,Color tint)
+    {
+        int k=points.Count;
+        var mid=Vector3.Lerp(p,tip,.38f)+Vector3.up*(tip.y-p.y)*.29f;
+        Vertex(p-width,0,0,tint*.32f);Vertex(p+width,1,0,tint*.34f);
+        Vertex(mid-width*.64f,0,.54f,tint*.78f);Vertex(mid+width*.64f,1,.54f,tint*.82f);
+        Vertex(tip,.5f,1,tint*1.35f);
+        indices.Add(k);indices.Add(k+2);indices.Add(k+1);
+        indices.Add(k+1);indices.Add(k+2);indices.Add(k+3);
+        indices.Add(k+2);indices.Add(k+4);indices.Add(k+3);
+    }
     public Mesh Bake(string name)
     {
         var m=new Mesh{name=name,indexFormat=points.Count>65535?

@@ -101,3 +101,4 @@ M04.7 CanopyBroadleaf más fina, LOD0 0,15 en Medio/Alto, RockNormal lineal, cas
 M04 R3.1 Comparación de nitidez y primer ajuste de coníferas.
 M04 R3.2 Primer pase de hábitats y claros revisado.
 M04 R3 · Cuatro pasadas en ValleyM03.unity. Validado en BlueStacks en los tres niveles. [Comparación](evidence/m04-r3/README.md). Pendientes el recorrido largo en dispositivo físico y el ajuste de las siluetas a corta distancia.
+R4 · Biblioteca geológica de Blender y laboratorio de materiales en Unity. Pendiente integración y validación.

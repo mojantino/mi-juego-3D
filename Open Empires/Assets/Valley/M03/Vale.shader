@@ -1,6 +1,6 @@
 Shader "Vale/Surface"
 {
- Properties { _MainTex("Grass",2D)="white"{} _Stone("Gravel",2D)="white"{} _Loam("Leaves",2D)="white"{} _NormalTile("Detail",2D)="bump"{} _Shade("Occlusion",2D)="black"{} _Moss("Moss",2D)="gray"{} _RockDetail("Rock detail",2D)="gray"{} _RockNormal("Rock normal",2D)="bump"{} _Cobble("Cobble",2D)="gray"{} _Kind("Kind",Float)=0 }
+ Properties { _Quarry("Talus",Float)=0  _MainTex("Grass",2D)="white"{} _Stone("Gravel",2D)="white"{} _Loam("Leaves",2D)="white"{} _NormalTile("Detail",2D)="bump"{} _Shade("Occlusion",2D)="black"{} _Moss("Moss",2D)="gray"{} _RockDetail("Rock detail",2D)="gray"{} _RockNormal("Rock normal",2D)="bump"{} _Cobble("Cobble",2D)="gray"{} _Kind("Kind",Float)=0 }
  SubShader {
  Tags {"RenderPipeline"="UniversalPipeline" "RenderType"="Opaque"}
  Cull Off
@@ -10,7 +10,7 @@ Shader "Vale/Surface"
  float _ReferenceSampling;
  half4 _ValleyAmbientSky,_ValleyAmbientGround;
  CBUFFER_START(UnityPerMaterial)
- float _Kind;
+ float _Kind,_Quarry;
  CBUFFER_END
  struct V {float4 pos:SV_POSITION; float3 world:TEXCOORD0; half3 n:TEXCOORD1; float2 uv:TEXCOORD2; half4 c:COLOR;};
  struct Attributes {float4 p:POSITION;float3 n:NORMAL;float2 uv:TEXCOORD0;half4 c:COLOR; UNITY_VERTEX_INPUT_INSTANCE_ID };
@@ -20,6 +20,14 @@ Shader "Vale/Surface"
     V o;
     float4 p=input.p;float3 n=input.n;float2 uv=input.uv;half4 c=input.c;
     o.world=TransformObjectToWorld(p.xyz);
+    if(_Kind==4 && _Quarry>.5)
+    {
+        float3 w=o.world;
+        float gain=saturate(w.y*.65);
+        o.world.x+=gain*(.145*sin(w.z*3+w.y*1.7)+.073*sin(w.x*5+w.y*3));
+        o.world.z+=gain*(.13*sin(w.x*2.7+w.y)+.08*cos(w.x*5-w.y*2));
+        o.world.y+=gain*.12*sin(w.x*3.1+w.z*2);
+    }
     // Leaves, needles and blades anchor at the base and float at the tip.
     if(_Kind==2||_Kind==5||_Kind==7)
     {
@@ -39,6 +47,7 @@ Shader "Vale/Surface"
     if(_Kind!=0&&_Kind!=4) tex=tex2D(_MainTex,i.uv);
     half3 base=tex.rgb*i.c.rgb;
 
+    half gloss=0;
     if(_Kind==0)
     {
         float2 p=i.uv;
@@ -79,10 +88,58 @@ Shader "Vale/Surface"
         half3 rockFace=dirt*half3(.70,.78,.84)*(.72+.35*macro);
         base=lerp(base,rockFace,smoothstep(.19,.62,1-n.y));
 
+        if(_Quarry>.5)
+        {
+            half4 turf=tex2D(_Moss,p*.51+bump*.062);
+            half4 shale=tex2D(_RockDetail,p*.88);
+            half grains=smoothstep(.35,.68,turf.g+.23*(micro-.5));
+            half moist=smoothstep(.39,.92,i.c.b+.46*(macro-.5)+.22*(turf.b-.5));
+            half soil=smoothstep(.32,.68,i.c.r)*(1-i.c.a);
+            half3 gravel=lerp(dirt*.78,shale.rgb*.96,grains);
+            base=lerp(base,gravel,.44*soil);
+            base=lerp(base,dirt*half3(1.48,1.31,1.06)*(.75+.46*grains),smoothstep(.21,.72,i.c.b));
+            base=lerp(base,lerp(dirt*.42,shale.rgb*.72,grains*.61),moist);
+            base*=.69+.38*turf.r+.28*turf.g;
+            base*=lerp(half3(.84,.91,.72),half3(1.13,1.02,.87),smoothstep(.27,.75,turf.b));
+            gloss=.06*moist;
+            bump+=.52*(turf.ga-.5);
+        }
         n=normalize(n+half3(bump.x,0,bump.y)*.52);
         half contact=tex2D(_Shade,i.uv/64+.5).r;
         base=lerp(base,leaf*.49,contact*.38*i.c.g);
         base*=(1-.61*contact)*(1-.22*smoothstep(.24,.83,i.c.g));
+    }
+    else if(_Kind==4 && _Quarry>.5)
+    {
+        float3 w=i.world;
+        half3 weights=pow(abs(n),4);
+        weights/=max(.001,weights.x+weights.y+weights.z);
+        float tilt=.13*sin(w.x*1.4+w.z*1.6)+.041*sin(w.x*4.8+w.y*3);
+        float2 xy=float2(w.x,w.y+w.x*.092+tilt)*.39;
+        float2 zy=float2(w.z,w.y+w.z*.072)*.39;
+        float2 xz=w.xz*.39;
+        half4 sand=tex2D(_RockDetail,xy)*weights.z+tex2D(_RockDetail,zy)*weights.x+tex2D(_RockDetail,xz)*weights.y;
+        half4 a=tex2D(_RockNormal,xy),b=tex2D(_RockNormal,zy),c=tex2D(_RockNormal,xz);
+        half4 map=a*weights.z+b*weights.x+c*weights.y;
+        half3 slope=half3(a.r-.5,a.g-.5,0)*weights.z+half3(0,b.g-.5,b.r-.5)*weights.x+half3(c.r-.5,0,c.g-.5)*weights.y;
+        half4 l=tex2D(_Moss,(xy+zy*.51+xz*.62)*1.32);
+        half shade=1-saturate(dot(n,half3(-.48,.67,-.56)));
+        half stream=abs(w.x-8.4-1.64*sin(.35*w.z)-.92*sin(.63*w.z+.3));
+        half water=(1-smoothstep(1.6,4.5,stream))*(1-smoothstep(-.3,1.35,w.y));
+        half wet=saturate(water*.76+map.a*.31+shade*.22);
+        half cavity=1-sand.a;
+        half habitat=saturate(n.y)*.58+wet*.31+cavity*.68+shade*.13+map.a*.46;
+        half moss=smoothstep(.762,.854,habitat+(l.r-.5)*1.66+(l.g-.5)*.49);
+        half3 green=lerp(half3(.039,.061,.012),half3(.255,.31,.033),smoothstep(.26,.76,l.g*.72+l.b*.28));
+        half3 block=sand.rgb*lerp(half3(.66,.68,.78),half3(1.08,.96,.78),map.a);
+        half strata=.65+.22*sin(.68*w.x+1.6*w.z)+.18*(map.a-.5);
+        half footing=smoothstep(.04,1.2,w.y);
+        half fault=1-smoothstep(.012,.036,abs(frac(w.x*.36+w.z*.26-w.y*.08+.18*l.b+.05*l.r)-.5));
+        half ao=saturate(.58+.42*footing-.56*fault-.73*cavity);
+        base=lerp(block*strata*(1-.46*wet),green*(.38+1.07*l.a),moss)*sand.a*ao;
+        n=normalize(n+slope*.81+moss*half3(l.a-.5,0,l.g-.5));
+        half rough=lerp(map.b*(1-.6*wet),.94,moss);
+        gloss=.29*(1-rough)*(1-rough);
     }
     else if(_Kind==4)
     {
@@ -145,7 +202,10 @@ Shader "Vale/Surface"
         half3 bark=tex2D(_MainTex,i.uv).rgb*i.c.rgb;
         half2 grain=tex2D(_NormalTile,i.uv*float2(1.30,.23)+float2(.11,.37)).rg-.5;
         n=normalize(n+half3(grain.x,0,grain.y)*.32);
-        base=bark*(.82+.28*tex.g);
+        half groove=tex2D(_NormalTile,i.uv*float2(5.2,.53)).b;
+        base=bark*(.67+.4*tex.g+.39*groove);
+        base*=lerp(half3(.57,.48,.42),half3(1.14,1.06,.94),smoothstep(.18,.69,groove));
+        base=lerp(base,half3(.083,.108,.021),saturate(n.y)*smoothstep(.47,.67,groove)*.82);
     }
     else if(_Kind>=2)
     {
@@ -169,6 +229,7 @@ Shader "Vale/Surface"
     half lit=saturate(dot(n,sun.direction))*sun.shadowAttenuation;
     half3 ambient=lerp(_ValleyAmbientGround.rgb,_ValleyAmbientSky.rgb,saturate(n.y*.5+.5));
     half3 result=base*(ambient+sun.color*lit);
+    if(gloss>0) result+=gloss*sun.color*lit*pow(saturate(dot(n,normalize(sun.direction+GetWorldSpaceNormalizeViewDir(i.world)))),18);
     return half4(lerp(result,half3(.38,.44,.53),.086*smoothstep(6,23,i.world.z)),1);
  }
  ENDHLSL
