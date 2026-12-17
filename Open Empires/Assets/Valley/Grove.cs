@@ -42,6 +42,7 @@ public partial class ValleyPilot
     }
     void Tree(Vector3 p,int species,float h)
     {
+        if(refined){Plant(p,species,h);return;}
         Shadow(p,h*.6f,.63f);
         Shadow(p+new Vector3(.81f,0,.98f),h*.69f,.36f);
         bool evergreen=species>=2;
@@ -107,7 +108,10 @@ public partial class ValleyPilot
             float x=Range(-23f,23f),z=Range(-21f,19f);
             if((z>-5 && z<10 && Bank(x,z)<3.15f) || (x<-3 && x>-10 && z>-8 && z<4) || Forest(x,z)<.27f || Bank(x,z)<1.25f || Abs(z-8)<1.5f || (z<0 && Abs(x)<6 && z>-14)) continue;
             if(Noise(x*.22f,z*.22f)<.32f) continue;
-            Tree(Point(x,z),value<.58f?0:Range(1,4),Range(2.7f,5.4f));
+            if(refined) {
+                if(z<0 && z>-11 && Abs(x)<8) continue;
+                Tree(Point(x,z),Noise(x*.115f,z*.115f)>.56f?Range(2,4):value<.76f?0:1,Range(2.8f,5.1f));
+            } else Tree(Point(x,z),value<.58f?0:Range(1,4),Range(2.7f,5.4f));
             Map.ForestDensity[FloorToInt(x)+Origin,FloorToInt(z)+Origin]=1;
         }
         for(int j=0;j<3600+quality*3200;j++)
@@ -150,3 +154,4 @@ public partial class ValleyPilot
     }
     partial void River();
 }
+

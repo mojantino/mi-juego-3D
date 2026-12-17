@@ -66,3 +66,4 @@ services, changes to the old 0 A.D. project, online multiplayer validation, iOS.
 - Production signing key management outside the repo, Play Console AAB pipeline.
 - Store metadata, age rating, privacy, analytics consent (existing analytics are optional).
 - Automated CI (Unity license required) for Android builds and smoke tests.
+M03.1 Refinamiento artístico en ValleyM03, primera revisión del arbolado.

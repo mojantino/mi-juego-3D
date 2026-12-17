@@ -5,7 +5,8 @@ using System.IO;
 
 public static class ValleyPreview
 {
-    const string ScenePath = "Assets/Scenes/Valley.unity";
+    static bool M03 => System.Environment.GetEnvironmentVariable("VALE_M03")=="1";
+    static string ScenePath => M03?"Assets/Scenes/ValleyM03.unity": "Assets/Scenes/Valley.unity";
 
     [MenuItem("OpenEmpires/Valley/Render pilot")]
     public static void Render()
@@ -54,6 +55,15 @@ public static class ValleyPreview
             Debug.Log("Valley stats: 5 renders plus readback ms " + timer.ElapsedMilliseconds);
             Directory.CreateDirectory("../logs");
             File.WriteAllBytes("../logs/valley.png", shot.EncodeToPNG());
+            if(M03)
+            {
+                cam.orthographicSize=6.9f;
+                cam.transform.position+=new Vector3(3.2f,0,2.7f);
+                cam.Render();
+                RenderTexture.active=rt;
+                shot.ReadPixels(new Rect(0,0,1600,900),0,0);
+                File.WriteAllBytes("../logs/close.png",shot.EncodeToPNG());
+            }
             cam.targetTexture = null;
         }
         finally
@@ -69,3 +79,4 @@ public static class ValleyPreview
         }
     }
 }
+

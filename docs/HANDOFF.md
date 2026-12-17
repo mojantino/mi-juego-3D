@@ -1,3 +1,7 @@
+# M03 — Refinamiento del valle
+
+Base local y remota 5599a26, etiqueta m03-before-refinement. Valley.unity se conserva. Trabajo en ValleyM03.unity, Assets/Valley/M03 y componentes compartidos con la opción refined. Próxima comprobación: bosque en cámara RTS.
+
 # M02 — Valle del Fresno | 17 de diciembre de 2026
 
 Piloto gráfico instalado y observado en BlueStacks. La integración con partidas y la revisión artística final siguen pendientes. Base recuperable badbcb0, etiqueta m02-before-valley. Último código de jugador validado 7956290. Las mejoras posteriores de verificación del editor y ADB no cambian el jugador.
@@ -199,3 +203,4 @@ Notes:
 4. Native keyboard support for name/chat fields; touch-friendly UI sizes if needed.
 5. Triage the 75 build warnings, profile memory/FPS, test Vulkan vs GLES3.
 6. Online multiplayer on Android (only if desired) and release signing/CI.
+M03.1 Canopy.cs y Vale.shader. Doce variantes, dos LOD, instancing habilitado. Primer render 67 ms para cinco vistas y lectura. Corregir ápices que atraviesan la copa, estratos y cascada.

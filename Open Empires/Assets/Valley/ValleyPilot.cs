@@ -47,7 +47,7 @@ public partial class ValleyPilot : MonoBehaviour
         {
             var pipeline=Instantiate(source);
             pipeline.mainLightShadowmapResolution=1024 << (int)detail;
-            pipeline.shadowDistance=64;
+            pipeline.shadowDistance=refined?shadowRange:64;
             pipeline.renderScale=detail==Detail.Low?.78f:1;
             QualitySettings.renderPipeline=pipeline;
         }
@@ -174,3 +174,4 @@ public partial class ValleyPilot : MonoBehaviour
         Aim();
     }
 }
+
