@@ -8,3 +8,17 @@ Referencia 1: claros soleados, senderos de bordes rotos, copas superpuestas, tej
 3. river.png y atmosphere.png revelaron copas y rocas que ocultaban la caída. Se reservó una franja adicional en ambas márgenes.
 4. Se separó la espuma de impacto del término de profundidad. editor.png muestra el resultado con una caída clara entre las dos terrazas. La pantalla de M01 conserva el HUD y otra escala. Estas imágenes comparan dirección visual y no reproducen la misma partida.
 5. Pendientes artísticos: romper el ritmo regular de los chorros, mejorar siluetas de roca, dar estructura propia a las coníferas y refinar el follaje en zoom próximo. El edificio y los personajes originales limitan cuánto se puede acercar el resultado a las dos ilustraciones sin rediseñarlos.
+
+## M03 · Revisión desde la cámara
+
+Las imágenes intermedias se encuentran en evidence/m03. La escena usa la misma cámara inicial que M02 y se comprobó también con tamaño ortográfico 6,9 desplazado hacia el salto. En Android se compara cada perfil por separado. La distribución de árboles y hierba varía con la densidad elegida.
+
+| Captura | Observación y cambio siguiente |
+|---|---|
+| forest.png | Los abetos ya se separan de los caducifolios. Se acortaron las puntas de tronco visibles sobre las copas. |
+| strata.png | Los primeros modelos formaban pilares pálidos y estratos regulares. Se ensancharon las bases, se mezclaron repisas y se redujo la repetición del color. |
+| current.png | La espuma sigue las orillas y hay ondas al pie. Se aclaró el fondo para evitar manchas negras en la poza. |
+| meadow.png | Las briznas dejan libre la zona de paso. El depósito de piedra perdía su silueta y los flancos del salto eran rectos. |
+| editor.png y close.png | Se reubicó la piedra de referencia, se variaron los ángulos de las ramas y se encajó la caída entre rocas laterales. |
+
+Las copas usan tarjetas con siluetas de ramillas. A corta distancia aún se aprecia su construcción. El follaje del borde se separa de las unidades con reglas de colocación. La transparencia dinámica queda pendiente de evaluar en una partida con tropas móviles.

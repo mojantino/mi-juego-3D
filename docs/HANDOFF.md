@@ -1,6 +1,22 @@
-# M03 — Refinamiento del valle
+# M03 — Valle del Fresno · 17 de diciembre de 2026
 
-Base local y remota 5599a26, etiqueta m03-before-refinement. Valley.unity se conserva. Trabajo en ValleyM03.unity, Assets/Valley/M03 y componentes compartidos con la opción refined. Próxima comprobación: bosque en cámara RTS.
+Estado validado en BlueStacks. Último código del jugador ee73db0 sobre 5599a26, etiqueta local m03-before-refinement. Los commits de M03 permanecen locales. El proyecto conserva Valley.unity, los APK M01/M02 y los sistemas de simulación. El piloto gráfico no inicia una partida.
+
+- Abrir Open Empires/Assets/Scenes/ValleyM03.unity y pulsar Play. Cámara ortográfica, botón central y rueda o dos dedos. En el Inspector, Detail selecciona el perfil y shadowRange la distancia de sombras.
+- APK builds/OpenEmpires-M03-20261217-161755.apk, com.mojantino.valle, 148853892 bytes, SHA-256 B13CF92A8B4B5CCFA29082394A75DBF30F269A5FF2FD73CDBC8992F3A3A44863. Instalación limpia y observación mediante logcat y capturas. 0 errores y 5 avisos de compilación. Se conserva la excepción de inicio AssetPackManager, sin bloqueo observado. Pruebas EditMode 17/17.
+- Muestras de 20 segundos en BlueStacks a 1600 × 900. Bajo 59,85 FPS, medio 48,90 y alto 46,90. Un intervalo de 50 ms en medio y otro en alto. Queda por comprobar estabilidad en un teléfono. Pan y Pinch comprobados en alto, también el movimiento del agua con cámara fija.
+- En la raíz ejecutar powershell -ExecutionPolicy Bypass -File tools/build-valley.ps1 -M03. Ver GRAPHICS_PIPELINE.md para Blender, capturas y validación. Comprobar el movimiento con tools/check-valley-motion.ps1. Abrir evidence/m03/comparar.html en un navegador local para alternar los tres perfiles. Datos en PERFORMANCE.md y modelos en ASSET_INVENTORY.md.
+- Cambios en Assets/Valley/M03, Grove.cs, River.cs, ValleyBatch.cs, ValleyPilot.cs, Editor/ValleyPreview.cs, Assets/Editor/AndroidBuild.cs y tools. Las variantes de árboles y las rocas admiten instancing. Falta medir los lotes efectivos de URP. No se añadió ocultación dinámica. Las unidades y los edificios son los originales.
+- Próxima tarea para DeepSeek: perfilar el APK en un teléfono ARM64 en modo medio durante un recorrido de dos minutos con zoom. Registrar tiempo de CPU, GPU y lotes. Comparar una variante con menos tarjetas en el LOD lejano y otra con sombras más cortas, conservando el mismo encuadre. Revisar también el musgo en los salientes y el cruce de tarjetas a zoom máximo. No trasladar aún los adornos al mapa de partida.
+
+## Registro de iteraciones
+
+M03.1 Canopy.cs y Vale.shader. Doce variantes, dos LOD, instancing habilitado. Primer render 67 ms para cinco vistas y lectura. Corregir ápices que atraviesan la copa, estratos y cascada.
+M03.2 Blender 5.3 con tools/sculpt-crags.py produjo art/m03/Gneiss.blend y seis OBJ de 266 triángulos. Gneiss.cs y Vale.shader. Vista de estratos 100 ms. Bajar el contraste repetitivo y corregir roca flotante en el salto.
+M03.3 Flow.cs, River.cs, Current.shader y cambios de escarpe. Dos láminas, máscara de contacto con rocas y ondas de impacto. 90 ms en editor, río demasiado oscuro. Siguiente: aclarar remansos, acercar detalle al suelo y revisar iluminación.
+M03.4 Meadow.cs, ValleyBatch.cs, iluminación y perfiles. Vista con hierba 79 ms. El acercamiento muestra el depósito de piedra parcialmente oculto. Siguiente paso: despejarlo y romper contorno de caída. Compilar con tools/build-valley.ps1 -M03.
+M03.5 Editor verificado. Piedra desplazada y repisas laterales en el salto. 84 ms, 327 celdas de río y 134 de acantilado comprobadas. Siguiente paso: instalar y observar los tres perfiles del APK com.mojantino.valle.
+M03.6 Validación terminada en BlueStacks. Ver resultados arriba.
 
 # M02 — Valle del Fresno | 17 de diciembre de 2026
 
@@ -203,8 +219,3 @@ Notes:
 4. Native keyboard support for name/chat fields; touch-friendly UI sizes if needed.
 5. Triage the 75 build warnings, profile memory/FPS, test Vulkan vs GLES3.
 6. Online multiplayer on Android (only if desired) and release signing/CI.
-M03.1 Canopy.cs y Vale.shader. Doce variantes, dos LOD, instancing habilitado. Primer render 67 ms para cinco vistas y lectura. Corregir ápices que atraviesan la copa, estratos y cascada.
-M03.2 Blender 5.3 con tools/sculpt-crags.py produjo art/m03/Gneiss.blend y seis OBJ de 266 triángulos. Gneiss.cs y Vale.shader. Vista de estratos 100 ms. Bajar el contraste repetitivo y corregir roca flotante en el salto.
-M03.3 Flow.cs, River.cs, Current.shader y cambios de escarpe. Dos láminas, máscara de contacto con rocas y ondas de impacto. 90 ms en editor, río demasiado oscuro. Siguiente: aclarar remansos, acercar detalle al suelo y revisar iluminación.
-M03.4 Meadow.cs, ValleyBatch.cs, iluminación y perfiles. Vista con hierba 79 ms. El acercamiento muestra el depósito de piedra parcialmente oculto. Siguiente paso: despejarlo y romper contorno de caída. Compilar con tools/build-valley.ps1 -M03.
-M03.5 Editor verificado. Piedra desplazada y repisas laterales en el salto. 84 ms, 327 celdas de río y 134 de acantilado comprobadas. Siguiente paso: instalar y observar los tres perfiles del APK com.mojantino.valle.

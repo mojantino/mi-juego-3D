@@ -20,3 +20,34 @@ Instalación limpia en BlueStacks Desktop, Android 16, ARM64 traducido, OpenGL E
 El campo averageFPS del histograma informa 62,445 o 62,500 al agrupar en intervalos enteros de 16 ms. Se comunica el recuento por ventana de tiempo redondeado. Ninguna capa registró droppedFrames. Los tres perfiles superan el objetivo provisional de 30 en estas muestras. No se midió estabilidad térmica, desplazamiento continuo, batalla o teléfono real. El piloto pide 60 FPS y omite interfaz y simulación. La diferencia respecto a M01 no cuantifica una mejora de rendimiento del juego.
 
 Las 5 advertencias del informe de compilación conviven con 0 errores. En el arranque se registra ClassNotFoundException para AssetPackManager, también observada en M01, y un aviso del sensor de orientación del emulador. El proceso continuó en los tres casos. El informe está en evidence/m02/build-result.json.
+
+## M03 · Iteraciones en Unity 6000.5.9f1
+
+Se calentó la cámara, se cronometraron cinco llamadas a Camera.Render a 1600 × 900 y una lectura de píxeles. La segunda vista cercana se capturó fuera del cronómetro. Son muestras únicas sensibles al trabajo del editor y a la sincronización de GPU. No equivalen a FPS de juego ni miden de forma aislada el coste de cada cambio.
+
+| Variante acumulada | Tiempo total en ms |
+|---|---:|
+| M02 de referencia, comprobación previa | 56 |
+| Copas y dos LOD | 67 |
+| Primeras rocas | 100 |
+| Repisas y agua | 90 |
+| Prado y luz | 79 |
+| M03 con ajustes finales | 84 |
+
+El editor comprobó la misma malla para colisión y suelo, la celda central transitable, 327 celdas de río y 134 de acantilado bloqueadas para movimiento y construcción. Los modelos decorativos no registran ocupación de recursos. La escena sigue siendo un piloto gráfico.
+
+### BlueStacks · M03
+
+Paquete com.mojantino.valle de desarrollo, instalación limpia, Android 16, ARM64 traducido y GLES 3. Se excluyó una prueba inicial en ventana 900 × 458. Se usó el mismo método que M02, con cámara fija, 4 segundos de calentamiento y 20 segundos de SurfaceFlinger por perfil. La salida fue de 1600 × 900. Bajo usa una escala interna del 78 %. Cada media se calcula con totalFrames de la capa SurfaceView dividido por 20. El histograma de Android redondea los intervalos a milisegundos.
+
+| Perfil | Fotogramas | FPS medios | 16 / 33 / 50 ms | PSS KB |
+|---|---:|---:|---:|---:|
+| Bajo | 1197 | 59,85 | 1192 / 5 / 0 | 577958 |
+| Medio | 978 | 48,90 | 756 / 221 / 1 | 584209 |
+| Alto | 938 | 46,90 | 676 / 261 / 1 | 593796 |
+
+M02 rondó 60 FPS en los tres perfiles. En M03, medio y alto presentan un coste adicional y un intervalo de 50 ms cada uno. Las medias superan 30 FPS, pero estas muestras no demuestran un mínimo estable ni permiten predecir la carga de una partida en un teléfono. Antes de ampliar el mapa, medir con Unity Profiler el coste de las sombras y las llamadas de dibujo de cada LOD, además del tiempo de GPU durante el desplazamiento.
+
+Compilación con 0 errores y 5 avisos. Se repiten la excepción de arranque AssetPackManager y el aviso de orientación del emulador de M02. Los tres procesos alcanzan Valley ready y renderizan. Evidencias en evidence/m03/levelN.png, levelN.txt, levelN-stats.txt y build-result.json. Comparación local en evidence/m03/comparar.html.
+
+Para comprobar el movimiento, ejecutar tools/check-valley-motion.ps1 con M03 en primer plano. Se guardaron first.png y second.png con la cámara fija en alto y dos segundos de espera entre capturas. De 2500 píxeles por recorte de 50 × 50, cambiaron 1405 en la caída (centro 1090,200), 1430 en el cauce (1070,535) y 122 junto a los aldeanos (775,466), con suma de diferencias absolutas RGB superior a 12. Pan.png y Pinch.png documentan los dos gestos posteriores.

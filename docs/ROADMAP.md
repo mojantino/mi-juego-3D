@@ -71,3 +71,4 @@ M03.2 Seis rocas importadas, primera revisión del frente del acantilado.
 M03.3 Dos capas en la caída y corriente revisadas en dos encuadres.
 M03.4 Prado y luz revisados. Comandos de compilación independiente en GRAPHICS_PIPELINE.
 M03.5 Vistas inicial y cercana revisadas, pendiente validación Android.
+M03.6 APK de piloto validado en BlueStacks. Pendientes el perfilado en ARM64 físico, los tiempos de cuadro en movimiento y la revisión de LOD a zoom máximo.
