@@ -100,4 +100,4 @@ M04.6 APK M04 observado a pantalla completa 1600 × 900: 1201/1167/1081 fotogram
 M04.7 CanopyBroadleaf más fina, LOD0 0,15 en Medio/Alto, RockNormal lineal, cascada con más contraste. APK 175729 observado a 1600 × 900: 1202/1162/1068 fotogramas por 20 s, movimiento y gestos, 0 errores y 4 avisos. Pendiente el zoom máximo en dispositivo.
 M04 R3.1 Comparación de nitidez y primer ajuste de coníferas.
 M04 R3.2 Primer pase de hábitats y claros revisado.
-M04 R3 · Cuatro pasadas en ValleyM03.unity. Siguiente paso pendiente de medición en Android y comparación de niveles.
+M04 R3 · Cuatro pasadas en ValleyM03.unity. Validado en BlueStacks en los tres niveles. [Comparación](evidence/m04-r3/README.md). Pendientes el recorrido largo en dispositivo físico y el ajuste de las siluetas a corta distancia.

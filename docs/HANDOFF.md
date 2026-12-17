@@ -1,6 +1,15 @@
-# M04 R3 · Naturalización
+# M04 R3 · Naturalización · 17 de diciembre de 2026
 
-Base DeepSeek 06a44b4, etiquetas m04-art-pass-r2 y m04-before-naturalization. Se conserva ValleyM03.unity. Primera comparación de muestreo y siluetas en curso.
+Estado actual sobre DeepSeek 06a44b4 (m04-art-pass-r2). Cambios locales d857922, 22996ff y cca6af4. Se conserva ValleyM03.unity y el paquete com.mojantino.valle. Sin cambios de arquitectura, personajes, simulación ni controles. El APK de desarrollo builds/OpenEmpires-M04-20261217-205008.apk ocupa 180150758 bytes y tiene SHA-256 AA3188F8DF0BFDC71065330BFEE805CEC3CFEF6DF715AB6E1C4497F805C1F6EC. Los cinco APK anteriores siguen intactos.
+
+- [Comparador local](evidence/m04-r3/comparar.html) y [evidencias de la revisión](evidence/m04-r3/README.md). Abrir el HTML en navegador desde disco.
+- Unity 6000.5.9f1, 0 errores y 5 avisos. EditMode 17/17. Instalación limpia y prueba en BlueStacks a 1600 × 900. Bajo 59,90 FPS, Medio 58,00 y Alto 59,70. Agua animada, desplazamiento y zoom comprobados. Persisten los mensajes de AssetPackManager y orientación.
+- Para continuar, revisar las diagonales de la roca en Gneiss.cs y la silueta de las ramas en Canopy.cs con zoom cercano. Comprobar la estabilidad del muestreo durante un recorrido largo en ARM64 físico antes de integrar el piloto en una partida.
+
+## Diario de las pasadas en editor
+R3.1 Muestreo: 2048 ASTC 6x6, bilineal, 12 mips. Comparación de referencia y sesgo -0,64 en cámara idéntica. 79 ms en editor. Coníferas demasiado juntas. Siguiente: claros y orillas.
+R3.2 Succession.cs y RiverGarden.cs: claros, madera muerta, grupos de setas, juncos, nenúfares, playas y grava sumergida. 70 ms. Se aprecia un tocón sobre el sendero y estiramiento en el frente rocoso. Próxima revisión: materiales y márgenes.
+R3.3 y R3.4 · Se retiró el tocón del sendero, se separaron proyecciones en roca y se ajustó el contraste de la espuma tras revisar el primer plano. 68 y 97 ms por cinco renders con lectura. Validación Android documentada arriba.
 
 # M04 — Ronda de calidad artística del Valle del Fresno · 17 de diciembre de 2026
 
@@ -249,6 +258,3 @@ Notes:
 4. Native keyboard support for name/chat fields; touch-friendly UI sizes if needed.
 5. Triage the 75 build warnings, profile memory/FPS, test Vulkan vs GLES3.
 6. Online multiplayer on Android (only if desired) and release signing/CI.
-R3.1 Muestreo: 2048 ASTC 6x6, bilineal, 12 mips. Comparación de referencia y sesgo -0,64 en cámara idéntica. 79 ms en editor. Coníferas demasiado juntas. Siguiente: claros y orillas.
-R3.2 Succession.cs y RiverGarden.cs: claros, madera muerta, grupos de setas, juncos, nenúfares, playas y grava sumergida. 70 ms. Se aprecia un tocón sobre el sendero y estiramiento en el frente rocoso. Próxima revisión: materiales y márgenes.
-R3.3 y R3.4 · Se retiró el tocón del sendero, se separaron proyecciones en roca y se ajustó el contraste de la espuma tras revisar el primer plano. 68 y 97 ms por cinco renders con lectura. Falta validar en Android.

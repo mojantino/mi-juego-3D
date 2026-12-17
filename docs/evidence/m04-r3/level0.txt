@@ -1,0 +1,10 @@
+12-17 20:58:25.207 10642 10665 E Unity   : java.lang.ClassNotFoundException: Didn't find class "com.google.android.play.core.assetpacks.AssetPackManager" on path: DexPathList[[zip file "/data/app/~~Ekp4-Us-90FcBafNNUN1nQ==/com.mojantino.valle-ABBfybvbNKv1UGdedEuu3Q==/base.apk"],nativeLibraryDirectories=[/data/app/~~Ekp4-Us-90FcBafNNUN1nQ==/com.mojantino.valle-ABBfybvbNKv1UGdedEuu3Q==/lib/arm64, /data/app/~~Ekp4-Us-90FcBafNNUN1nQ==/com.mojantino.valle-ABBfybvbNKv1UGdedEuu3Q==/base.apk!/lib/arm64-v8a, /system/lib64]]
+12-17 20:58:25.799 10642 10665 D Unity   : Created framebuffer: resolution[1600x900], rgba[8/8/8/8], depth+stencil[24/8], samples[0] 
+12-17 20:58:26.520 10642 10665 W Unity   : Orientation Listener cannot detect orientation.
+12-17 20:58:28.327 10642 10665 I Unity   : Valley texture BuildingSprites/TownCenter 2048x2048 ASTC_6x6 mip=12 filter=Bilinear aniso=1
+12-17 20:58:28.333 10642 10665 I Unity   : Valley texture BuildingSprites/EnglishHouseFeudal 2048x2048 ASTC_6x6 mip=12 filter=Bilinear aniso=1
+12-17 20:58:28.338 10642 10665 I Unity   : Valley texture BuildingSprites/EnglishHouseDarkAge 2048x2048 ASTC_6x6 mip=12 filter=Bilinear aniso=1
+12-17 20:58:28.358 10642 10665 I Unity   : Valley texture ResourceSprites/Gold_Deposit_B1 2048x2048 ASTC_6x6 mip=12 filter=Bilinear aniso=1
+12-17 20:58:28.365 10642 10665 I Unity   : Valley texture ResourceSprites/Stone_Deposit1 2048x2048 ASTC_6x6 mip=12 filter=Bilinear aniso=1
+12-17 20:58:28.419 10642 10665 I Unity   : Valley ready Low 1600x900
+           TOTAL PSS:   589551            TOTAL RSS:   726424      TOTAL SWAP (KB):        0

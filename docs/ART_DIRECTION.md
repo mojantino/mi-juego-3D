@@ -36,3 +36,9 @@ Dirección: RTS medieval fantástico en 3D, semirrealista y estilizado, con esce
 | android-medium.jpg y android-high.jpg de evidence/m04 | Las capturas Android a 1600 × 900 reproducen el resultado del editor, sin texturas ausentes. El APK M04 actual mide 180.129.570 bytes por las tarjetas 1024 y los mapas 512; el coste de rendimiento medido en BlueStacks se mantuvo en cámara fija. |
 
 Prioridades artísticas abiertas: reducir el aspecto de lámina en la caída con más contraste entre espuma y agua profunda; romper los cierres rectos del acantilado en el hueco del salto; hornear oclusión para el frente rocoso (las normales ya tienen mapa); y medir en un teléfono real la densidad de tarjetas con el nuevo umbral LOD a zoom máximo. No se propone añadir especies, edificios ni adornos nuevos: la mejora debe seguir dentro de los elementos existentes.
+
+## M04 R3 · Valle del Fresno
+
+El cruce sigue siendo el espacio más despejado. El bosque se abre a la izquierda y en primer término para que se lean las raíces, la madera caída y los rebrotes. Se agrupan tonos de otoño entre masas de oliva. La orilla intercala zonas de grava vista, juncos y tramos de tierra. El turquesa se oscurece en profundidad. Se reservan los blancos para la caída, las rompientes y las pequeñas flores. Se mantiene la escala de edificios y unidades.
+
+La [serie de capturas](evidence/m04-r3/) muestra el ajuste desde la cámara del piloto. Frente al boceto quedan diferencias en el recorte de las ramas, los planos diagonales de la pared y la transición de la cortina de agua a la espuma.

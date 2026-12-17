@@ -75,3 +75,19 @@ Compilación con 0 errores y 4 avisos; build-result.json y los levelN-stats.txt 
 Con Alto en primer plano y a 1600 × 900 se ejecutó tools/check-valley-motion.ps1. Entre first.png y second.png, con dos segundos de espera y la cámara fija, cambiaron 1872 de 2500 píxeles en la caída (centro 1090,200), 1601 en el cauce (1070,535) y 65 junto a los aldeanos (775,466), con el mismo umbral RGB > 12. La caída y el cauce muestran más cambio que en M03; el recorte de aldeanos queda por debajo del de la primera pasada M04 (115), compatible con cambios de partículas y sombras. Después se enviaron Pan y Pinch con tools/invoke-android-multitouch.ps1 y el script confirmó el foco de com.mojantino.valle. Las capturas de movimiento, Pan y Pinch están en evidence/m04.
 
 Para reducir el APK sin sacrificar follaje, el siguiente experimento debería separar importación de las tarjetas de copa (1024) de los mapas de musgo, roca, RockNormal y empedrado (512 con compresión) y medir el efecto en tamaño y en las mismas tres muestras. No se hizo en esta ronda para no mezclar cambios visuales con optimización de empaquetado. El siguiente muestreo de rendimiento debería cubrir además el zoom máximo en Medio y Alto con el nuevo umbral LOD0.
+
+## Android · M04 R3 · 17 de diciembre de 2026
+
+APK de desarrollo OpenEmpires-M04-20261217-205008.apk de 180150758 bytes. [Hashes de los seis APK](evidence/m04-r3/hashes.txt) y [resultado de compilación](evidence/m04-r3/build-result.json). Los cinco anteriores coinciden con la comprobación previa. Instalación limpia del piloto com.mojantino.valle en BlueStacks, GLES3, Android 16. Tras descartar la ventana inicial de 900 × 458, se repitió test-valley.ps1 -M04 -Apk builds\OpenEmpires-M04-20261217-205008.apk -Installed a 1600 × 900.
+
+| Perfil | Fotogramas de la capa en 20 s | FPS R3 | FPS R2 | PSS R3 en KB | Intervalos de 33 ms |
+|---|---:|---:|---:|---:|---:|
+| Bajo | 1198 | 59,90 | 60,10 | 589551 | 4 |
+| Medio | 1160 | 58,00 | 58,10 | 595489 | 42 |
+| Alto | 1194 | 59,70 | 53,40 | 600646 | 8 |
+
+Se divide totalFrames de SurfaceView entre los 20 segundos de cada muestra. El campo averageFPS de SurfaceFlinger usa intervalos redondeados. No hubo fotogramas perdidos ni intervalos de 50 ms o superiores en estas muestras. Una ejecución por nivel en orden Medio, Bajo y Alto. La memoria PSS subió entre 8504 y 11956 KB sobre R2. La variación entre pasadas impide atribuir la mejora de Alto a una optimización concreta.
+
+Con Alto activo, check-valley-motion.ps1 capturó first.png y second.png separados por una espera de dos segundos. Para reproducir el análisis se ejecuta tools/measure-valley-motion.ps1 -Folder docs/evidence/m04-r3. En cuadrados de 50 × 50, la diferencia absoluta acumulada de RGB superó 12 en 1979 píxeles de la caída, 1322 del cauce y 121 junto a los personajes. Esto comprueba actividad, sin medir el realismo. Se verificaron visualmente el desplazamiento y el acercamiento en Pan.png y Pinch.png. Después del zoom, zoom-stats.txt registró 1208 fotogramas y cero perdidos en una ventana de 21 s según sus marcas enteras.
+
+El informe de Unity cuenta cinco avisos y cero errores. Entre los mensajes aparecen la obsolescencia de OpenGL ES para Entities Graphics y la omisión de un tipo auxiliar de EntitySelectionProxy en IL2CPP. No se identificó de forma concluyente qué aviso explica la diferencia de uno frente a R2. Los registros levelN.txt incluyen la excepción previa de AssetPackManager y el aviso del sensor de orientación. El piloto llegó a Valley ready en los tres perfiles. Sin prueba térmica, teléfono físico ni batalla.
