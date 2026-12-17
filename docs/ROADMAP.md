@@ -1,7 +1,10 @@
 # OpenEmpires Android Roadmap
 
 > **M01 status: complete.** M01 APK validated on BlueStacks; see `docs/HANDOFF.md` and
-> `docs/evidence/m01/`. The next milestone is M02 below.
+> `docs/evidence/m01/`. The M02/M03 Valley art pilots are also complete, and the current
+> visual iteration is **M04 (ronda artística)** in this file and in `docs/HANDOFF.md`.
+> The later "M04 — Online multiplayer" heading is the older future platform plan and was
+> not part of this art pass.
 
 Upstream reference: Chilly5/OpenEmpires `main` at `f0390e2` (tag
 `upstream-original-f0390e2`). M01 scope is deliberately a *working first Android APK*, not
@@ -36,6 +39,21 @@ services, changes to the old 0 A.D. project, online multiplayer validation, iOS.
 - [x] Iteraciones con cámara RTS, tres perfiles y APK independiente observado en BlueStacks.
 - [ ] Refinar materiales, coníferas y espuma, separar lagos y afluentes, medir en teléfono ARM64.
 - [ ] En una fase posterior, validar huellas, selección y rutas para la integración con partidas.
+
+## M04 (ronda artística) — Calidad visual del Valle del Fresno
+
+Iteración sobre el piloto ValleyM03. No añade funciones, escenarios, personajes, edificios ni sistemas; no inicia GameBootstrapper ni toca los mapas jugables. Usa el mismo paquete com.mojantino.valle y conserva M01, M02 y M03.
+
+- [x] Reconstruir follaje de frondosos, abeto y pino con tarjetas Blender de 1024, dos LOD, corteza y raíces; actualizar arbustos, juncos y helechos.
+- [x] Rehacer cragas y frente de acantilado con lechos parciales, repisas, grietas, cierres, musgo y materiales de roca; empedrado irregular y musgo en el suelo.
+- [x] Mejorar cascada, poza, espuma, vetas y bruma; conservar la transparencia y el contacto con las rocas.
+- [x] Enriquecer pradera (matas altas, espigas, flores), transiciones de terreno e iluminación cálida/fría con posproceso ACES.
+- [x] Añadir vistas de revisión (forest, rocks, water, zoomout, zoomin), generadores reproducibles y aliases -M04.
+- [x] Compilar y observar M04 a 1600 × 900 en BlueStacks; pruebas EditMode 17/17; movimiento y Pan/Pinch.
+- [ ] Medir en teléfono ARM64 real durante dos minutos con zoom: térmica, GPU/CPU, lotes y estabilidad.
+- [ ] Reducir el APK (texturas de detalle 512/comprimidas) sin perder calidad de follaje.
+- [ ] Revisar a máximo acercamiento la construcción de tarjetas y los cierres del acantilado; valorar AO/normales horneados.
+- [ ] En una fase posterior, integrar adornos con huellas y rutas validadas solo tras decisión de producto.
 
 ## Usable mobile control pass (deferred)
 
@@ -72,3 +90,9 @@ M03.3 Dos capas en la caída y corriente revisadas en dos encuadres.
 M03.4 Prado y luz revisados. Comandos de compilación independiente en GRAPHICS_PIPELINE.
 M03.5 Vistas inicial y cercana revisadas, pendiente validación Android.
 M03.6 APK de piloto validado en BlueStacks. Pendientes el perfilado en ARM64 físico, los tiempos de cuadro en movimiento y la revisión de LOD a zoom máximo.
+M04.1 Tarjetas de follaje, coníferas propias, arbustos, juncos y helechos con textura.
+M04.2 Gneiss de lechos parciales y frente de acantilado continuo; se conserva la secuencia aleatoria del resto de la escena.
+M04.3 Shaders de roca y suelo con musgo, cavidades, empedrado irregular y más variación.
+M04.4 Cascada más vertical, sombreado de láminas, espuma rota y bruma; vistas forest/rocks/water/zoomout/zoomin.
+M04.5 Iluminación cálida/fría, ACES, split toning y mayor variedad de pradera.
+M04.6 APK M04 observado a pantalla completa 1600 × 900: 1201/1167/1081 fotogramas por 20 s, movimiento y gestos. Pendientes el teléfono ARM64 físico, el tamaño del APK y el perfilado de lotes/sombras.

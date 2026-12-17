@@ -51,3 +51,27 @@ M02 rondó 60 FPS en los tres perfiles. En M03, medio y alto presentan un coste 
 Compilación con 0 errores y 5 avisos. Se repiten la excepción de arranque AssetPackManager y el aviso de orientación del emulador de M02. Los tres procesos alcanzan Valley ready y renderizan. Evidencias en evidence/m03/levelN.png, levelN.txt, levelN-stats.txt y build-result.json. Comparación local en evidence/m03/comparar.html.
 
 Para comprobar el movimiento, ejecutar tools/check-valley-motion.ps1 con M03 en primer plano. Se guardaron first.png y second.png con la cámara fija en alto y dos segundos de espera entre capturas. De 2500 píxeles por recorte de 50 × 50, cambiaron 1405 en la caída (centro 1090,200), 1430 en el cauce (1070,535) y 122 junto a los aldeanos (775,466), con suma de diferencias absolutas RGB superior a 12. Pan.png y Pinch.png documentan los dos gestos posteriores.
+
+## M04 · Editor y BlueStacks a pantalla completa
+
+La pasada de editor con ValleyPreview.Render (cinco Camera.Render más lectura a 1600 × 900) dio 91 ms en la comprobación final con el alias -M04; durante la ronda se observaron 71–91 ms. Son muestras únicas del editor, no FPS de juego. El render valida 327 celdas de río, 134 de acantilado, el centro transitable y la malla de colisión compartida.
+
+### BlueStacks · M04
+
+Paquete com.mojantino.valle, etiqueta Valle del Fresno M04, build de desarrollo, Android 16, ARM64 traducido, GLES 3. Se descartó una primera pasada en ventana 900 × 458; las cifras que siguen son las del proceso completo a 1600 × 900 con la app en Pantalla completa, cuatro segundos de calentamiento y 20 s de SurfaceFlinger por perfil. Se conserva la convención M03: fotogramas de la capa SurfaceView divididos por 20 s. El campo averageFPS de SurfaceFlinger fue 62,500 / 60,677 / 55,906, respectivamente; se indican aparte para no mezclar definiciones.
+
+| Perfil | Fotogramas en 20 s | FPS medios | 16 / 33 / 50 ms | Perdidos | PSS KB |
+|---|---:|---:|---:|---:|---:|
+| Bajo | 1201 | 60,05 | 1201 / 0 / 0 | 0 | 578999 |
+| Medio | 1167 | 58,35 | 1134 / 33 / 0 | 0 | 584125 |
+| Alto | 1081 | 54,05 | 961 / 120 / 0 | 0 | 591736 |
+
+En esta muestra Bajo queda igual que en M03 (60,05 frente a 59,85) y Medio/Alto suben frente a los 48,90 y 46,90 registrados entonces. No es un A/B controlado: cambian el APK, la sesión del emulador y la carga del host, y el APK M04 creció de 148,9 MB a 180,1 MB. La sustitución de las rocas grandes por el frente continuo y la reducción de mallas de roca son la explicación más probable; confirmarlo exige perfilar lotes y sombras. No se observaron intervalos de 50 ms ni fotogramas perdidos en estas muestras, pero siguen siendo tomas fijas de 20 s.
+
+Compilación con 0 errores y 4 avisos; build-result.json y los levelN-stats.txt están en evidence/m04. El arranque sigue mostrando la excepción AssetPackManager ya conocida. La validación de M04 no cubre teléfono ARM64 físico, uso prolongado, temperatura, batalla ni HUD.
+
+### Movimiento y gestos · M04
+
+Con Alto en primer plano se ejecutó tools/check-valley-motion.ps1. Entre first.png y second.png, con dos segundos de espera y la cámara fija, cambiaron 1818 de 2500 píxeles en la caída (centro 1090,200), 1555 en el cauce (1070,535) y 115 junto a los aldeanos (775,466), con el mismo umbral RGB > 12. La caída y el cauce muestran más cambio que en M03; el recorte de aldeanos es casi idéntico. Después se enviaron Pan y Pinch con tools/invoke-android-multitouch.ps1 y el script confirmó el foco de com.mojantino.valle. Las capturas de movimiento, Pan y Pinch están en evidence/m04.
+
+Para reducir el APK sin sacrificar follaje, el siguiente experimento debería separar importación de las tarjetas de copa (1024) de los mapas de musgo, roca y empedrado (512 con compresión) y medir el efecto en tamaño y en las mismas tres muestras. No se hizo en esta ronda para no mezclar cambios visuales con optimización de empaquetado.

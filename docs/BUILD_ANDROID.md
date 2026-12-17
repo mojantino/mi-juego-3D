@@ -339,3 +339,20 @@ logcat excerpt and screenshots.
   "Connect to Android at 127.0.0.1" under Settings > Advanced, which maps to per-instance ADB
   access on BlueStacks Desktop 16):
   <https://support.bluestacks.com/hc/en-us/articles/50160237316237-How-to-Use-BlueStacks-Desktop-with-AI-Agents>
+
+## 10. Valley art pilot builds (M02–M04)
+
+The graphic pilots have their own wrappers and do not initialize gameplay; see
+`docs/GRAPHICS_PIPELINE.md` for the scene, texture and Blender workflow. From the repository
+root:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\preview-valley.ps1 -M04
+powershell -ExecutionPolicy Bypass -File tools\build-valley.ps1 -M04
+powershell -ExecutionPolicy Bypass -File tools\test-valley.ps1 -M04 -Apk "builds\OpenEmpires-M04-<stamp>.apk"
+```
+
+M04 uses the ValleyM03 scene and `com.mojantino.valle`; M03 build/test commands remain valid.
+For BlueStacks profiling, keep the app in “Pantalla completa” so it logs `Valley ready ... 1600x900`
+instead of the smaller windowed size, and repeat with `-Installed` when the APK is already
+installed.

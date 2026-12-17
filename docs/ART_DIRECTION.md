@@ -22,3 +22,17 @@ Las imágenes intermedias se encuentran en evidence/m03. La escena usa la misma 
 | editor.png y close.png | Se reubicó la piedra de referencia, se variaron los ángulos de las ramas y se encajó la caída entre rocas laterales. |
 
 Las copas usan tarjetas con siluetas de ramillas. A corta distancia aún se aprecia su construcción. El follaje del borde se separa de las unidades con reglas de colocación. La transparencia dinámica queda pendiente de evaluar en una partida con tropas móviles.
+
+## M04 · Ronda de calidad artística
+
+Dirección: RTS medieval fantástico en 3D, semirrealista y estilizado, con escenarios naturales, riqueza visual, profundidad y luz cinematográfica, sin perder legibilidad en móvil. La composición, los edificios, las unidades y la distribución de la vegetación se mantienen; se sustituyó la piel rocosa y se rehízo el lenguaje de follaje, agua y materiales. Evidencia en evidence/m04; la comparación orientativa M03/M04 está en comparison-m03-m04.jpg.
+
+| Captura | Lectura y decisión |
+|---|---|
+| comparison-m03-m04.jpg y editor.jpg | El acantilado pasa de un montón de bloques redondeados a un frente continuo con lechos y repisas; las copas y coníferas tienen siluetas más orgánicas. La luz cálida lateral y el relleno frío separan planos sin cambiar el encuadre. |
+| forest.jpg y zoomin.jpg | Abeto y pino ya no comparten una pila de discos: el abeto es denso y cónico y el pino tiene tronco más despejado y copa irregular. La corteza, las raíces, los arbustos, los juncos y los helechos tienen material propio. A zoom de juego se leen grupos de hojas; en máximo acercamiento aún se ve la construcción en tarjetas, que se acepta como límite del estilo y del coste móvil. |
+| rocks.jpg y water.jpg | El frente rocoso combina estratos parciales, grietas verticales, cavidades y musgo en repisas. El agua se separa en una caída más vertical con sombreado azulado, espuma rota, ondas al pie y bruma. La caída sigue siendo muy blanca en el centro y los cierres del acantilado junto al salto conservan planos demasiado rectos: son los dos puntos a vigilar en una revisión siguiente. |
+| zoomout.jpg | Con el tamaño ortográfico máximo se revisó el LOD lejano. La lectura general se mantiene; no se detectó una rotura nueva, pero tampoco se eliminó del todo el cruce de tarjetas. No se cambió el umbral de LOD para no penalizar el rendimiento sin medición en teléfono. |
+| android-medium.jpg y android-high.jpg de evidence/m04 | Las capturas Android a 1600 × 900 reproducen el resultado del editor, sin texturas ausentes. El APK M04 añade 32 MB por las texturas 1024/512; el coste de rendimiento medido en BlueStacks no empeoró en esta muestra. |
+
+Prioridades artísticas abiertas: reducir el aspecto de lámina en la caída con más contraste entre espuma y agua profunda; romper los cierres rectos del acantilado en el hueco del salto; hornear oclusión/normales para el frente rocoso; y revisar sobre un teléfono real el equilibrio entre densidad de tarjetas y LOD lejano. No se propone añadir especies, edificios ni adornos nuevos: la mejora debe seguir dentro de los elementos existentes.
