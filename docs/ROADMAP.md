@@ -52,7 +52,8 @@ Iteración sobre el piloto ValleyM03. No añade funciones, escenarios, personaje
 - [x] Compilar y observar M04 a 1600 × 900 en BlueStacks; pruebas EditMode 17/17; movimiento y Pan/Pinch.
 - [ ] Medir en teléfono ARM64 real durante dos minutos con zoom: térmica, GPU/CPU, lotes y estabilidad.
 - [ ] Reducir el APK (texturas de detalle 512/comprimidas) sin perder calidad de follaje.
-- [ ] Revisar a máximo acercamiento la construcción de tarjetas y los cierres del acantilado; valorar AO/normales horneados.
+- [x] Revisar el LOD lejano, añadir RockNormal e importarlo lineal y subir el detalle de la tarjeta frondosa; mantener LOD0 hasta 0,15 en Medio/Alto.
+- [ ] Revisar a máximo acercamiento la construcción de tarjetas y los cierres del acantilado; valorar AO horneado y medir el zoom máximo en Android.
 - [ ] En una fase posterior, integrar adornos con huellas y rutas validadas solo tras decisión de producto.
 
 ## Usable mobile control pass (deferred)
@@ -96,3 +97,4 @@ M04.3 Shaders de roca y suelo con musgo, cavidades, empedrado irregular y más v
 M04.4 Cascada más vertical, sombreado de láminas, espuma rota y bruma; vistas forest/rocks/water/zoomout/zoomin.
 M04.5 Iluminación cálida/fría, ACES, split toning y mayor variedad de pradera.
 M04.6 APK M04 observado a pantalla completa 1600 × 900: 1201/1167/1081 fotogramas por 20 s, movimiento y gestos. Pendientes el teléfono ARM64 físico, el tamaño del APK y el perfilado de lotes/sombras.
+M04.7 CanopyBroadleaf más fina, LOD0 0,15 en Medio/Alto, RockNormal lineal, cascada con más contraste. APK 175729 observado a 1600 × 900: 1202/1162/1068 fotogramas por 20 s, movimiento y gestos, 0 errores y 4 avisos. Pendiente el zoom máximo en dispositivo.

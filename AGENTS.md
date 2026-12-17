@@ -158,7 +158,8 @@ Notes:
 - Build/check tools: `tools/preview-valley.ps1`, `build-valley.ps1`, `test-valley.ps1`
   and `check-valley-motion.ps1`; pass `-M03` for the Codex M03 pilot or `-M04` for the
   current art pass. M04 keeps the M03 scene and package and changes only the Android
-  product label.
+  product label. `RockNormal.png` is kept linear by `Assets/Editor/ValleyTextureImport.cs`;
+  `make-valley-textures.py` and `render-foliage.py` regenerate the source maps/cards.
 - Documentation: `docs/GRAPHICS_PIPELINE.md` (scene, textures, commands),
   `docs/ART_DIRECTION.md` (visual decisions), `docs/PERFORMANCE.md` (samples),
   `docs/ASSET_INVENTORY.md` (assets), `docs/HANDOFF.md` (top section) and
@@ -166,13 +167,14 @@ Notes:
 
 ## Current state
 
-**Latest active work: M04 art pass, validated on BlueStacks at 1600 × 900.** APK:
-`builds/OpenEmpires-M04-20261217-172519.apk`, label `Valle del Fresno M04`, package
-`com.mojantino.valle`, 180,127,994 bytes, SHA-256
-`A938369EF4D4E2222977FAF38D3563D71E05298590E5028D36AA23BF6E4D6A13`. Unity EditMode tests:
-17/17. Full-screen samples counted 1201/1167/1081 frames per 20 s (Bajo/Medio/Alto);
-water motion and Pan/Pinch were verified. M01, M02 and M03 APKs are preserved. See
-`docs/HANDOFF.md` top and `docs/evidence/m04/` for limits and evidence.
+**Latest active work: M04.7 art pass, validated on BlueStacks at 1600 × 900.** APK:
+`builds/OpenEmpires-M04-20261217-175729.apk`, label `Valle del Fresno M04`, package
+`com.mojantino.valle`, 180,129,570 bytes, SHA-256
+`D0468FFB9F4F8F9CE09D7FBF711E092D5002FD0EA3CD5569F24885E1566E45FC`. Unity EditMode tests:
+17/17. Full-screen samples counted 1202/1162/1068 frames per 20 s (Bajo/Medio/Alto);
+water motion and Pan/Pinch were verified. The first M04 APK (`...172519.apk`) and the
+M01, M02 and M03 APKs are preserved. See `docs/HANDOFF.md` top and `docs/evidence/m04/`
+for limits and evidence.
 
 **M01 is complete and device-validated on BlueStacks.** Delivered APK:
 `builds/OpenEmpires-M01.apk` (141.9 MB, SHA-256 `FEB82793A8A431AE3829A14F6DE6A904EC83572967AC3193C7122AD21672DD4D`).

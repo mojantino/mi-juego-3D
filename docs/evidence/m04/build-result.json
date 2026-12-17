@@ -1,10 +1,10 @@
 {
   "result": "Succeeded",
-  "timestampUtc": "2026-12-17T16:29:53.2914031Z",
+  "timestampUtc": "2026-12-17T17:00:10.8625083Z",
   "unityVersion": "6000.5.9f1",
-  "apkPath": "C:\\Users\\Betto\\Desktop\\juego 3D\\OpenEmpires\\builds\\OpenEmpires-M04-20261217-172519.apk",
+  "apkPath": "C:\\Users\\Betto\\Desktop\\juego 3D\\OpenEmpires\\builds\\OpenEmpires-M04-20261217-175729.apk",
   "apkExists": true,
-  "apkBytes": 180127994,
+  "apkBytes": 180129570,
   "development": true,
   "bundleIdentifier": "com.mojantino.valle",
   "versionName": "0.1.0",
@@ -18,5 +18,5 @@
   "androidQualityName": "Mobile",
   "totalErrors": 0,
   "totalWarnings": 4,
-  "totalTimeSeconds": 240.7
+  "totalTimeSeconds": 132.9
 }
