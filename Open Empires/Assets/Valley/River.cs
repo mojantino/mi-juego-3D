@@ -37,11 +37,15 @@ public partial class ValleyPilot
             float z=(j-160)*.1875f,u=(i-24)/24f;
             float x=Channel(z)+u*(Width(z)+.19f);
             float lip=refined?.21f*Sin(u*6)+.14f*Sin(u*11):0;
-            float y=3.25f*S(7.21f,8.48f,z+lip)-.39f;
+            // The refined pilot lets the river detach into a faster, steeper
+            // free-fall face instead of sliding down the whole shelf slope.
+            float y=3.25f*(refined?S(7.32f,8.04f,z+lip):S(7.21f,8.48f,z+lip))-.39f;
             if(refined) x+=.13f*Sin(z*4+u*5)*S(7,8,z)*S(10,9,z);
             v[k]=new Vector3(x,y,z);
             uv[k]=new Vector2(2*u,z+y);
-            color[k]=new Color(Clamp01((y-H(x,z))*.91f),S(7.25f,8,z)*S(10,9.4f,z),Exp(-Pow((z-7.5f)*1.85f,2)),1);
+            color[k]=new Color(Clamp01((y-H(x,z))*.91f),
+                refined?S(7.26f,7.55f,z)*S(8.82f,8.16f,z):S(7.25f,8,z)*S(10,9.4f,z),
+                Exp(-Pow((z-(refined?7.40f:7.5f))*(refined?2.2f:1.85f),2)),1);
             if(i==0||j==0) continue;
             tris[t++]=k-cols-1;tris[t++]=k-1;tris[t++]=k;
             tris[t++]=k;tris[t++]=k-cols;tris[t++]=k-cols-1;

@@ -41,6 +41,13 @@ public partial class ValleyPilot
             Particle(Point(Channel(z)-Width(z)-.66f,z)+Up*.46f,.022f,Tint("fffaba"),5);
             if(j%9==0) Particle(Point(x*.36f,z)+Up*.56f,.095f,Tint("ffac38"),6);
         }
+        // A wider, slower plume of mist billows out of the plunge pool.
+        for(int j=0;j<7*scale;j++)
+        {
+            float z=Range(6.80f,7.55f);
+            Particle(new Vector3(Channel(z)+Range(-1.45f,1.45f),-.34f+Range(0f,.50f),z),
+                Range(.22f,.46f),new Color(.82f,.90f,.98f),1);
+        }
         for(int j=0;j<3;j++) Particle(new Vector3(j*1.5f,6,j*.64f),.34f,Tint("36303a"),7);
         Show(motes.Bake("Wildlife and spray"),new Material(air)).GetComponent<MeshRenderer>()
             .shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;

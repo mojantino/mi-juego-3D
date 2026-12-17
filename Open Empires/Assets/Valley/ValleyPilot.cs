@@ -65,26 +65,46 @@ public partial class ValleyPilot : MonoBehaviour
         Aim();
         var sun=new GameObject("Afternoon").AddComponent<Light>();
         sun.type=LightType.Directional;
-        sun.transform.rotation=Quaternion.Euler(48,38,0);
-        sun.color=new Color(1,.89f,.72f);
-        sun.intensity=refined?1.48f:1.35f;
+        sun.transform.rotation=Quaternion.Euler(refined?42f:48f,refined?41f:38f,0);
+        sun.color=refined?new Color(1f,.84f,.64f):new Color(1,.89f,.72f);
+        sun.intensity=refined?1.75f:1.35f;
         sun.shadows=detail==Detail.Low?LightShadows.Hard:LightShadows.Soft;
-        sun.shadowStrength=.68f;
+        sun.shadowStrength=refined?.80f:.68f;
         sun.shadowBias=.04f;
         sun.shadowNormalBias=.24f;
         RenderSettings.sun=sun;
         RenderSettings.ambientMode=AmbientMode.Flat;
         RenderSettings.ambientLight=new Color(.64f,.69f,.8f);
+        // Vale/Surface uses a two-colour hemisphere fill so undersides stay warm
+        // while upward faces pick up cooler sky light.
+        Shader.SetGlobalColor("_ValleyAmbientSky",new Color(.27f,.33f,.47f,1f));
+        Shader.SetGlobalColor("_ValleyAmbientGround",new Color(.16f,.14f,.12f,1f));
         var volume=eye.gameObject.AddComponent<Volume>();
         volume.isGlobal=true;
         var profile=ScriptableObject.CreateInstance<VolumeProfile>();
         volume.sharedProfile=profile;
         var grade=profile.Add<ColorAdjustments>();
-        grade.contrast.Override(refined?9:6);
-        grade.saturation.Override(refined?-4:-7);
+        grade.contrast.Override(refined?13:6);
+        grade.saturation.Override(refined?5:-7);
+        if(refined)
+        {
+            grade.postExposure.Override(-.06f);
+            var tone=profile.Add<Tonemapping>();
+            tone.mode.Override(TonemappingMode.ACES);
+            var white=profile.Add<WhiteBalance>();
+            white.temperature.Override(4f);
+            white.tint.Override(1f);
+            var split=profile.Add<SplitToning>();
+            split.shadows.Override(new Color(.84f,.92f,1.00f));
+            split.highlights.Override(new Color(1.00f,.95f,.86f));
+            split.balance.Override(4f);
+            var vignette=profile.Add<Vignette>();
+            vignette.intensity.Override(.15f);
+            vignette.smoothness.Override(.42f);
+        }
         var glow=profile.Add<Bloom>();
-        glow.intensity.Override(detail==Detail.High?.14f:.08f);
-        glow.threshold.Override(1.05f);
+        glow.intensity.Override(refined?(detail==Detail.High?.16f:.10f):(detail==Detail.High?.14f:.08f));
+        glow.threshold.Override(refined?.98f:1.05f);
         eye.GetUniversalAdditionalCameraData().renderPostProcessing=detail!=Detail.Low;
         RenderSettings.fog=true;
         RenderSettings.fogMode=FogMode.Linear;
@@ -96,6 +116,12 @@ public partial class ValleyPilot : MonoBehaviour
         ground.mainTexture=Resources.Load<Texture2D>("GroundTiles/Tile_Grass_2");
         ground.SetTexture("_Stone",Resources.Load<Texture2D>("GroundTiles/Tile_RockyDirt_1"));
         ground.SetTexture("_Loam",Resources.Load<Texture2D>("GroundTiles/Tile_ForestFloor_4"));
+        if(refined)
+        {
+            ground.SetTexture("_Moss",ValleyTexture("Moss"));
+            ground.SetTexture("_RockDetail",ValleyTexture("RockDetail"));
+            ground.SetTexture("_Cobble",ValleyTexture("Cobble"));
+        }
         TerrainMesh();
         Populate();
         Atmosphere();

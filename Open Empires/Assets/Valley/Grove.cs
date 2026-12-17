@@ -11,6 +11,13 @@ public partial class ValleyPilot
     {
         var mat=new Material(surface){mainTexture=texture};
         mat.SetFloat("_Kind",kind);
+        if(refined)
+        {
+            mat.SetTexture("_NormalTile",ground.GetTexture("_NormalTile"));
+            mat.SetTexture("_Moss",ValleyTexture("Moss"));
+            mat.SetTexture("_RockDetail",ValleyTexture("RockDetail"));
+            mat.SetTexture("_Cobble",ValleyTexture("Cobble"));
+        }
         return mat;
     }
     // Draw leaf clusters or blades once. One card represents an entire spray.
@@ -139,8 +146,10 @@ public partial class ValleyPilot
         }
         Show(wood.Bake("Bark"),Paint(ground.GetTexture("_Loam"),1));
         if(!refined) Show(rock.Bake("Schist"),Paint(ground.GetTexture("_Stone"),1));
-        Show(crowns.Bake("Grove"),Paint(Spray(false),2));
-        Show(herbs.Bake("Sedges"),Paint(Spray(true),2));
+        Texture2D groveSpray=refined?ValleyTexture("CanopyBroadleaf"):null;
+        Texture2D sedgeSpray=refined?ValleyTexture("SedgeSpray"):null;
+        Show(crowns.Bake("Grove"),Paint(groveSpray?groveSpray:Spray(false),2));
+        Show(herbs.Bake("Sedges"),Paint(sedgeSpray?sedgeSpray:Spray(true),2));
         if(refined) Meadow();
         Landmark("BuildingSprites/TownCenter",-5,.6f,6.6f);
         Landmark("BuildingSprites/EnglishHouseFeudal",1,2,4.7f);

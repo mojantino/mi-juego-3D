@@ -23,6 +23,7 @@ namespace OpenEmpires.EditorTools
     ///   OPENEMPIRES_APK               output APK path (absolute, default &lt;repo&gt;/builds/OpenEmpires-M01.apk)
     ///   OPENEMPIRES_DEV_BUILD         1 = development player (default 1)
     ///   OPENEMPIRES_ALLOW_DEBUGGING   1 = add BuildOptions.AllowDebugging (default 0)
+    ///   OPENEMPIRES_M04               1 = M04 art pass on ValleyM03 (same com.mojantino.valle package)
     ///   OPENEMPIRES_KEYSTORE          dev keystore path (default &lt;repo&gt;/tools/keystore/openempires-dev.keystore)
     ///   OPENEMPIRES_KEYSTORE_PASS     keystore password (default "openempires", dev only)
     ///   OPENEMPIRES_KEYALIAS          key alias (default "openempires")
@@ -34,7 +35,8 @@ namespace OpenEmpires.EditorTools
     public static class AndroidBuild
     {
         public const string ProjectName = "Open Empires";
-        private static bool Refined => GetBool("OPENEMPIRES_M03", false);
+        private static bool ArtM04 => GetBool("OPENEMPIRES_M04", false);
+        private static bool Refined => ArtM04 || GetBool("OPENEMPIRES_M03", false);
         private static bool Valley => Refined || GetBool("OPENEMPIRES_VALLEY", false);
         public static string BundleIdentifier => Refined ? "com.mojantino.valle" : Valley ? "com.openempires.valley" : "com.openempires.game";
         public const string VersionName = "0.1.0";
@@ -256,7 +258,7 @@ namespace OpenEmpires.EditorTools
                 Debug.LogWarning("[AndroidBuild] SwitchActiveBuildTarget(Android) returned false.");
 
             PlayerSettings.companyName = "OpenEmpires";
-            PlayerSettings.productName = Refined ? "Valle del Fresno M03" : Valley ? "Open Empires Valley" : ProjectName;
+            PlayerSettings.productName = Refined ? (ArtM04 ? "Valle del Fresno M04" : "Valle del Fresno M03") : Valley ? "Open Empires Valley" : ProjectName;
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, BundleIdentifier);
             PlayerSettings.bundleVersion = VersionName;
             PlayerSettings.Android.bundleVersionCode = VersionCode;

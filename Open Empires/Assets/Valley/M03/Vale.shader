@@ -1,12 +1,13 @@
 Shader "Vale/Surface"
 {
- Properties { _MainTex("Grass",2D)="white"{} _Stone("Gravel",2D)="white"{} _Loam("Leaves",2D)="white"{} _NormalTile("Detail",2D)="bump"{} _Shade("Occlusion",2D)="black"{} _Kind("Kind",Float)=0 }
+ Properties { _MainTex("Grass",2D)="white"{} _Stone("Gravel",2D)="white"{} _Loam("Leaves",2D)="white"{} _NormalTile("Detail",2D)="bump"{} _Shade("Occlusion",2D)="black"{} _Moss("Moss",2D)="gray"{} _RockDetail("Rock detail",2D)="gray"{} _Cobble("Cobble",2D)="gray"{} _Kind("Kind",Float)=0 }
  SubShader {
  Tags {"RenderPipeline"="UniversalPipeline" "RenderType"="Opaque"}
  Cull Off
  HLSLINCLUDE
  #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
- sampler2D _MainTex,_Stone,_Loam,_NormalTile,_Shade;
+ sampler2D _MainTex,_Stone,_Loam,_NormalTile,_Shade,_Moss,_RockDetail,_Cobble;
+ half4 _ValleyAmbientSky,_ValleyAmbientGround;
  CBUFFER_START(UnityPerMaterial)
  float _Kind;
  CBUFFER_END
@@ -18,61 +19,133 @@ Shader "Vale/Surface"
     V o;
     float4 p=input.p;float3 n=input.n;float2 uv=input.uv;half4 c=input.c;
     o.world=TransformObjectToWorld(p.xyz);
-    if(_Kind==2||_Kind==5) o.world.x+=sin(_Time.y*1.6+o.world.x+o.world.z)*.036*uv.y;
+    // Leaves, needles and blades anchor at the base and float at the tip.
+    if(_Kind==2||_Kind==5)
+    {
+        float phase=_Time.y*1.45+o.world.x*.71+o.world.z*.93;
+        float amount=uv.y*uv.y;
+        o.world.x+=(sin(phase)*.032+sin(phase*1.73+uv.x*4.1)*.008)*amount;
+        o.world.z+=cos(phase*.81+uv.x*2.7)*.020*amount;
+    }
     o.pos=TransformWorldToHClip(o.world);
     o.uv=uv;o.c=c;o.n=TransformObjectToWorldNormal(n);
     return o;
  }
  half4 frag(V i):SV_Target
  {
-    half4 tex=tex2D(_MainTex,i.uv);
-    half3 base=tex.rgb*i.c.rgb;
     half3 n=normalize(i.n);
+    half4 tex=half4(1,1,1,1);
+    if(_Kind!=0&&_Kind!=4) tex=tex2D(_MainTex,i.uv);
+    half3 base=tex.rgb*i.c.rgb;
+
     if(_Kind==0)
     {
         float2 p=i.uv;
+        half4 bumpDetail=tex2D(_NormalTile,p*.31);
+        half2 bump=bumpDetail.rg-.5;
+        half clump=bumpDetail.b;
         half3 grass=tex2D(_MainTex,p*.27).rgb;
         half3 dirt=tex2D(_Stone,p*.34).rgb;
         half3 leaf=tex2D(_Loam,p*.28).rgb;
-        half dry=tex2D(_NormalTile,p*.083).b*.82;
-        grass*=.79+.41*tex2D(_NormalTile,p*.79).b;
-        base=grass*lerp(half3(.42,.89,.54),half3(1.32,1.1,.72),saturate(dry*2));
-        base=lerp(base,leaf*.68,i.c.g*.57);
-        half3 trail=dirt*half3(1.25,1,.78);
-        half2 bump=tex2D(_NormalTile,p*.31).rg-.5;
-        float2 grid=p*float2(2.1,3.2)+bump*.19;
-        grid.x+=floor(grid.y)*.5;
-        half2 q=abs(frac(grid)-.5);
-        half stone=1-smoothstep(.35,.52,length(q*q)*2);
-        trail=lerp(trail,lerp(dirt*.44,half3(.39,.32,.28)*(.67+dirt.g),stone),i.c.a);
-        base=lerp(base,trail,saturate(i.c.r+(bump.x+bump.y)*i.c.r*(1-i.c.r)*2));
-        n=normalize(n+half3(bump.x,0,bump.y)*.46);
-        base=lerp(base,lerp(dirt*1.55,dirt*.46,smoothstep(.55,1,i.c.b)),i.c.b);
-        base=lerp(base,tex2D(_Stone,float2(p.x,i.world.y)*.34).rgb*half3(.61,.74,.85),smoothstep(.19,.62,1-n.y));
+        half macro=tex2D(_NormalTile,p*.057+float2(.13,.27)).b;
+        half micro=tex2D(_NormalTile,p*.79).b;
+        half3 grassTint=lerp(half3(.58,.78,.58),half3(1.12,1.06,.82),saturate(macro*1.15+.15*micro-.05));
+        grassTint=lerp(grassTint,half3(1.06,.99,.70),saturate((macro-.55)*1.7)*(1-saturate(i.c.g*.6))*.45);
+        grassTint*=.86+.28*clump;
+        grass*=grassTint;
+        base=grass;
+        base=lerp(base,leaf*.62,saturate(i.c.g*.60));
+
+        half3 moss=tex2D(_Moss,p*.43+float2(.07,.19)).rgb;
+        half mossField=saturate(macro*.70+clump*.45-.24);
+        half mossBase=saturate(i.c.g*.42+smoothstep(.30,.9,i.c.b)*.25+.04);
+        base=lerp(base,moss*half3(.82,.92,.80),smoothstep(.12,.55,mossField)*mossBase*.60);
+
+        half4 cobble=tex2D(_Cobble,p*.33+bump*.035);
+        half3 trail=dirt*half3(1.18,1.02,.80);
+        half joint=1-smoothstep(.15,.55,cobble.a);
+        half3 pavers=cobble.rgb*half3(.92,.90,.84);
+        pavers=lerp(pavers,dirt*.52,joint*.50);
+        half3 path=lerp(trail,pavers,i.c.a);
+        base=lerp(base,path,saturate(i.c.r));
+
+        base=lerp(base,lerp(dirt*1.16,dirt*.50,smoothstep(.35,.9,i.c.b)),i.c.b);
+        half3 rockFace=dirt*half3(.70,.78,.84)*(.72+.35*macro);
+        base=lerp(base,rockFace,smoothstep(.19,.62,1-n.y));
+
+        n=normalize(n+half3(bump.x,0,bump.y)*.52);
+        half contact=tex2D(_Shade,i.uv/64+.5).r;
+        base*=(1-.28*contact)*(1-.22*smoothstep(.24,.83,i.c.g));
     }
     else if(_Kind==4)
     {
         float3 w=i.world;
+        half up=saturate(n.y);
         float2 wall=float2(w.x*.72+w.z*.69,w.y+.16*w.x-.08*w.z);
-        half3 grit=tex2D(_MainTex,wall*.45).rgb;
-        half3 grain=tex2D(_NormalTile,wall*.29).rgb;
-        float layer=wall.y*1.43+.64*grain.b+.24*sin(w.x*1.5+w.z)+.31*cos(w.z*3.1+w.x);
-        float edge=abs(frac(layer)-.5);
-        half seam=1-smoothstep(.02,.095,edge);
-        half joints=1-smoothstep(.006,.036,abs(frac(w.x*.78+w.z*.54+w.y*.21+.095*grain.r)-.5));
-        half3 granite=lerp(half3(.067,.046,.039),half3(.32,.233,.185),saturate(grit.g*.82+grain.b*.56));
-        granite*=(1-.28*seam-.42*joints)*(.73+.54*tex2D(_NormalTile,wall*2.7).b);
-        half moss=smoothstep(.66,1.04,n.y+.48*(grain.b-.5)+.22*sin(w.x+w.z));
-        base=lerp(granite,tex2D(_Loam,w.xz*.58).rgb*half3(.59,.78,.62),moss*.71);
-        n=normalize(n+half3(grain.r-.5,-seam*.25,grain.g-.5)*.49);
-        half roughness=.56+.38*grain.b;
-        base+=.036*pow(saturate(dot(n,normalize(half3(-.4,.85,-.6)))),lerp(24,5,roughness));
+        float2 top=w.xz;
+        float2 uv=lerp(wall,top,smoothstep(.52,.90,up));
+        half4 rd=tex2D(_RockDetail,uv*.43);
+        half3 grainTex=tex2D(_NormalTile,wall*.37).rgb;
+        half3 gravel=tex2D(_MainTex,wall*.45).rgb;
+        half3 mossField=tex2D(_Moss,uv*.40).rgb;
+
+        half tone=saturate(.18+.34*rd.g+.22*gravel.g+.18*grainTex.b);
+        half3 granite=lerp(half3(.045,.036,.030),half3(.30,.238,.185),tone);
+        granite*=lerp(half3(.56,.54,.51),half3(1.08,1.00,.90),saturate(rd.r*1.30));
+
+        // Sedimentary beds with thickness that changes across the face, plus
+        // two crossing fracture sets. The changing bed thickness breaks the
+        // horizontal stripes that previously read as stacked discs.
+        float bed=w.y*(.95+.30*rd.g+.18*sin(w.x*.47+w.z*.39))
+            +.30*sin(w.x*.61+w.z*.73+rd.g*2.7)+.18*sin(w.z*1.9+w.x*.27)
+            +.34*(rd.b-.5)+.16*grainTex.b;
+        half seam=1-smoothstep(.0,.052,abs(frac(bed)-.5));
+        half bedColor=smoothstep(.12,.88,frac(bed+.37));
+        float jf=w.x*.47+w.z*.39+.13*sin(w.y*1.4+rd.g*3.1)+.08*grainTex.r;
+        half joint=1-smoothstep(.0,.034,abs(frac(jf)-.5));
+        float jf2=w.x*.28-w.z*.35+.10*sin(w.y*2.1+rd.b*2.4)+.06*grainTex.g;
+        half joint2=1-smoothstep(.0,.030,abs(frac(jf2)-.5));
+        half wallMask=1-up*.65;
+        half crevice=saturate((seam*.38+joint*.85+joint2*.55)*wallMask+(1-rd.a)*.42);
+
+        granite*=lerp(half3(.84,.84,.84),half3(1.10,1.02,.90),bedColor);
+        granite*=(1-.40*crevice);
+        granite*=lerp(.80,1.14,saturate(rd.a*1.1));
+
+        half patch=.5+.5*sin(w.x*.43+w.z*.27+1.3*sin(w.x*.17+w.z*.21));
+        half patch2=.5+.5*sin(w.x*1.17-w.z*.93+2.0*sin(w.x*.31+w.z*.43));
+        half mossUp=smoothstep(.62,.92,up*.72+patch*.38+(rd.g-.5)*.20+patch2*.18-.08);
+        half mossJoint=crevice*smoothstep(.30,.72,patch2*.77+patch*.31);
+        half sideMoss=saturate((joint*1.10+joint2*.75+seam*.30)*mossJoint);
+        half mossAmount=saturate(mossUp+.55*sideMoss+.30*mossJoint);
+        mossAmount*=.80+.35*smoothstep(.20,.80,mossField.g);
+        half3 mossCol=mossField*lerp(half3(.62,.80,.58),half3(.95,.95,.74),patch);
+        granite=lerp(granite,mossCol,saturate(mossAmount*.82));
+
+        half2 micro=grainTex.rg-.5;
+        n=normalize(n+half3(micro.x*.80,-crevice*.24,micro.y*.80));
+        base=granite;
     }
-    else if(_Kind>=2) clip(tex.a-(_Kind==3?.76:.43));
+    else if(_Kind==6)
+    {
+        half3 bark=tex2D(_MainTex,i.uv).rgb*i.c.rgb;
+        half2 grain=tex2D(_NormalTile,i.uv*float2(1.30,.23)+float2(.11,.37)).rg-.5;
+        n=normalize(n+half3(grain.x,0,grain.y)*.32);
+        base=bark*(.82+.28*tex.g);
+    }
+    else if(_Kind>=2)
+    {
+        if(_Kind==2) clip(tex.a-.43);
+        else if(_Kind==3) clip(tex.a-.76);
+        base=tex.rgb*i.c.rgb;
+    }
+
     Light sun=GetMainLight(TransformWorldToShadowCoord(i.world));
-    if(_Kind==2||_Kind==5) n=normalize(half3(n.x*.56,1,n.z*.52)); if(_Kind==3) n=half3(0,1,0); half lit=saturate(dot(n,sun.direction))*sun.shadowAttenuation;
-    half3 result=base*(half3(.255,.317,.425)+sun.color*lit);
-    if(_Kind==0) result*=(1-.24*smoothstep(.24,.83,i.c.g))*(1-tex2D(_Shade,i.uv/64+.5).r);
+    if(_Kind==2||_Kind==5) n=normalize(half3(n.x*.50,1,n.z*.50));
+    else if(_Kind==3) n=half3(0,1,0);
+    half lit=saturate(dot(n,sun.direction))*sun.shadowAttenuation;
+    half3 ambient=lerp(_ValleyAmbientGround.rgb,_ValleyAmbientSky.rgb,saturate(n.y*.5+.5));
+    half3 result=base*(ambient+sun.color*lit);
     return half4(lerp(result,half3(.38,.44,.53),.086*smoothstep(6,23,i.world.z)),1);
  }
  ENDHLSL
@@ -99,5 +172,3 @@ Shader "Vale/Surface"
  }
  }
 }
-
-

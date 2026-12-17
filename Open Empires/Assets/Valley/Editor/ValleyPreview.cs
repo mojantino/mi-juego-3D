@@ -68,12 +68,12 @@ public static class ValleyPreview
             File.WriteAllBytes("../logs/valley.png", shot.EncodeToPNG());
             if(M03)
             {
-                cam.orthographicSize=6.9f;
-                cam.transform.position+=new Vector3(3.2f,0,2.7f);
-                cam.Render();
-                RenderTexture.active=rt;
-                shot.ReadPixels(new Rect(0,0,1600,900),0,0);
-                File.WriteAllBytes("../logs/close.png",shot.EncodeToPNG());
+                SaveShot(cam, shot, rt, "close", 6.9f, new Vector3(3.2f,0,2.7f));
+                SaveShot(cam, shot, rt, "forest", 6.2f, new Vector3(-6.6f,0,-5.2f));
+                SaveShot(cam, shot, rt, "rocks", 6.0f, new Vector3(-2.8f,0,6.4f));
+                SaveShot(cam, shot, rt, "water", 6.0f, new Vector3(4.9f,0,7.8f));
+                SaveShot(cam, shot, rt, "zoomout", 13.0f, Vector3.zero);
+                SaveShot(cam, shot, rt, "zoomin", 5.0f, new Vector3(-6.6f,0,-5.2f));
             }
             cam.targetTexture = null;
         }
@@ -88,6 +88,22 @@ public static class ValleyPreview
             else
                 EditorSceneManager.OpenScene(ScenePath);
         }
+    }
+
+    // Additional review frames used to inspect foliage, crags and the falls at
+    // close range. The RTS frame (valley.png) remains the composition reference.
+    static void SaveShot(Camera cam, Texture2D shot, RenderTexture rt, string name, float size, Vector3 offset)
+    {
+        Vector3 basePosition = cam.transform.position;
+        float baseSize = cam.orthographicSize;
+        cam.orthographicSize = size;
+        cam.transform.position = basePosition + offset;
+        cam.Render();
+        RenderTexture.active = rt;
+        shot.ReadPixels(new Rect(0, 0, 1600, 900), 0, 0);
+        File.WriteAllBytes("../logs/" + name + ".png", shot.EncodeToPNG());
+        cam.transform.position = basePosition;
+        cam.orthographicSize = baseSize;
     }
 }
 
