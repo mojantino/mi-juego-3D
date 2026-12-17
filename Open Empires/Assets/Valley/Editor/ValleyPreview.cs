@@ -1,0 +1,71 @@
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using System.IO;
+
+public static class ValleyPreview
+{
+    const string ScenePath = "Assets/Scenes/Valley.unity";
+
+    [MenuItem("OpenEmpires/Valley/Render pilot")]
+    public static void Render()
+    {
+        if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        var setup = EditorSceneManager.GetSceneManagerSetup();
+        int previous = QualitySettings.GetQualityLevel();
+        var originalTarget = RenderTexture.active;
+        var rt = RenderTexture.GetTemporary(1600, 900, 24);
+        Texture2D shot = null;
+        try
+        {
+            EditorSceneManager.OpenScene(ScenePath);
+            var pilot = Object.FindFirstObjectByType<ValleyPilot>();
+            if (!pilot || !pilot.surface || !pilot.air || !pilot.water || !pilot.villager)
+                throw new InvalidDataException("Valley scene has missing references.");
+
+            QualitySettings.SetQualityLevel(0);
+            var cam = pilot.Generate();
+            var map = pilot.Map;
+            var floor = pilot.GetComponentInChildren<MeshCollider>();
+            if (!floor || floor.sharedMesh != floor.GetComponent<MeshFilter>().sharedMesh)
+                throw new InvalidDataException("Terrain mesh and collision differ.");
+            int river = 0, cliffs = 0;
+            for (int i = 18; i < 78; i++)
+            for (int j = 18; j < 78; j++)
+            {
+                var tile = map.Tiles[i, j];
+                if (tile == OpenEmpires.TileType.River) river++;
+                else if (tile == OpenEmpires.TileType.Cliff) cliffs++;
+                else continue;
+                if (map.IsWalkable(i, j) || map.IsBuildable(i, j))
+                    throw new InvalidDataException($"Accessible hazard at {i},{j}");
+            }
+            if (river == 0 || cliffs == 0 || !map.IsWalkable(48, 48))
+                throw new InvalidDataException("Check the channel, slope thresholds and village clearing.");
+            Debug.Log($"Valley stats: {river} river and {cliffs} cliff cells checked");
+
+            cam.targetTexture = rt;
+            cam.Render();
+            var timer = System.Diagnostics.Stopwatch.StartNew();
+            for (int i = 0; i < 5; i++) cam.Render();
+            RenderTexture.active = rt;
+            shot = new Texture2D(rt.width, rt.height, TextureFormat.RGB24, false);
+            shot.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0);
+            Debug.Log("Valley stats: 5 renders plus readback ms " + timer.ElapsedMilliseconds);
+            Directory.CreateDirectory("../logs");
+            File.WriteAllBytes("../logs/valley.png", shot.EncodeToPNG());
+            cam.targetTexture = null;
+        }
+        finally
+        {
+            RenderTexture.active = originalTarget;
+            RenderTexture.ReleaseTemporary(rt);
+            if (shot) Object.DestroyImmediate(shot);
+            QualitySettings.SetQualityLevel(previous);
+            if (setup.Length > 0 && !string.IsNullOrEmpty(setup[0].path))
+                EditorSceneManager.RestoreSceneManagerSetup(setup);
+            else
+                EditorSceneManager.OpenScene(ScenePath);
+        }
+    }
+}

@@ -1,0 +1,17 @@
+﻿Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=OpenEmpires Development, OU=Development, O=OpenEmpires, L=Dev, ST=Dev, C=ES
+Signer #1 certificate SHA-256 digest: 856932bd5f8a82e240dc82aaa6ceb51879f27ab360f8c666c1a47ba2dedd1652
+Signer #1 certificate SHA-1 digest: 8cfe5be6e1580b907cabfe5bbc7f63104d956302
+Signer #1 certificate MD5 digest: ec6444ed651d9102eb530fac62656fa6
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 1138bbaef4d2f3ce09d0f9538a8fe8efe37396679d1d85e1483fd1689388a7a1
+Signer #1 public key SHA-1 digest: f8b64e9523a133c5b6b4c677fe43ae59ab951b07
+Signer #1 public key MD5 digest: 1191a576aaac135c00e434d68725b7f5

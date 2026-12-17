@@ -1,0 +1,13 @@
+﻿package: name='com.openempires.game' versionCode='1' versionName='0.1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='com.openempires.game.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'Open Empires'
+launchable-activity: name='com.unity3d.player.UnityPlayerGameActivity'  label='' icon=''
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+native-code: 'arm64-v8a'
+A: http://schemas.android.com/apk/res/android:minSdkVersion(0x0101020c)=26
+A: http://schemas.android.com/apk/res/android:targetSdkVersion(0x01010270)=36
+A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.unity3d.player.UnityPlayerGameActivity" (Raw: "com.unity3d.player.UnityPlayerGameActivity")
+A: http://schemas.android.com/apk/res/android:screenOrientation(0x0101001e)=0
+A: http://schemas.android.com/apk/res/android:resizeableActivity(0x010104f6)=true

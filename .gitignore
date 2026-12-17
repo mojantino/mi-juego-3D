@@ -1,0 +1,71 @@
+# Unity generated
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+*.utmp/
+!docs/Build/
+[Ll]ogs/
+[Uu]serSettings/
+[Mm]emoryCaptures/
+[Rr]ecording/
+[Aa]sset/
+
+# Unity meta files for non-asset files
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# Unity crash reports
+sysinfo.txt
+crashlytics-buildid.txt
+
+# IDE / generated project files
+*.csproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.unityproj
+*.booproj
+.vs/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Builds
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local configuration, signing material and optional server data
+/.claude/
+/.codex/config.toml
+/.mcp.json
+/tools/keystore/
+*.keystore
+*.jks
+/backend/data/GeoLite2-City.mmdb
+
+# Archived deployment and promotional files from the original project
+/.github/workflows/build-and-deploy.yml
+/docs/Build/
+/docs/CNAME
+/docs/index.html
+/docs/docs/index.html
+/aoe_style_combat.gif
+/build_a_civilization.gif
+/openempirescover.png
+/resourcegathering.gif
+/supportfor4v4.gif

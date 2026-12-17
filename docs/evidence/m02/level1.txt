@@ -1,0 +1,5 @@
+12-17 15:53:07.488  4131  4154 E Unity   : java.lang.ClassNotFoundException: Didn't find class "com.google.android.play.core.assetpacks.AssetPackManager" on path: DexPathList[[zip file "/data/app/~~_jiYLveU72w63geYu78Htg==/com.openempires.valley-MSgOwFOkOE7k2Btsv5B3_Q==/base.apk"],nativeLibraryDirectories=[/data/app/~~_jiYLveU72w63geYu78Htg==/com.openempires.valley-MSgOwFOkOE7k2Btsv5B3_Q==/lib/arm64, /data/app/~~_jiYLveU72w63geYu78Htg==/com.openempires.valley-MSgOwFOkOE7k2Btsv5B3_Q==/base.apk!/lib/arm64-v8a, /system/lib64]]
+12-17 15:53:08.110  4131  4154 D Unity   : Created framebuffer: resolution[1600x900], rgba[8/8/8/8], depth+stencil[24/8], samples[0]
+12-17 15:53:08.772  4131  4154 W Unity   : Orientation Listener cannot detect orientation.
+12-17 15:53:10.517  4131  4154 I Unity   : Valley ready Medium 1600x900
+           TOTAL PSS:   593702            TOTAL RSS:   730100      TOTAL SWAP (KB):        0

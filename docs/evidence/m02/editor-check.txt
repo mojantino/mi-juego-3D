@@ -1,0 +1,2 @@
+Valley stats: 327 river and 134 cliff cells checked
+Valley stats: 5 renders plus readback ms 56

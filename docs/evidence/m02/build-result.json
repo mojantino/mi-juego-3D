@@ -1,0 +1,22 @@
+{
+  "result": "Succeeded",
+  "timestampUtc": "2026-12-17T14:47:25.9176656Z",
+  "unityVersion": "6000.5.9f1",
+  "apkPath": "C:\\Users\\Betto\\Desktop\\juego 3D\\OpenEmpires\\builds\\OpenEmpires-M02-20261217-154214.apk",
+  "apkExists": true,
+  "apkBytes": 148816636,
+  "development": true,
+  "bundleIdentifier": "com.openempires.valley",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "scriptingBackend": "IL2CPP",
+  "targetArchitectures": "ARM64",
+  "signing": "custom keystore=C:/Users/Betto/Desktop/juego 3D/OpenEmpires/tools/keystore/openempires-dev.keystore alias=openempires (password hidden)",
+  "graphicsApi": "OpenGLES3",
+  "renderPipeline": "Mobile_RPAsset",
+  "androidQualityLevel": 0,
+  "androidQualityName": "Mobile",
+  "totalErrors": 0,
+  "totalWarnings": 5,
+  "totalTimeSeconds": 280.4
+}
