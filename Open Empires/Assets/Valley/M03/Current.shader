@@ -49,10 +49,10 @@ Shader "Vale/Current"
     half3 jet=tex2D(_Wave,float2(lane*1.05,p.y*.09+rate*1.43)).rgb;
     half strength=smoothstep(.25,.79,streams*.70+veil.b*.40+jet.g*.30-.14);
     half fallTone=smoothstep(.22,.80,.55*veil.b+.45*jet.g);
-    col=lerp(col,half3(.070,.265,.305),fall*.74);
-    col=lerp(col,half3(.16,.43,.45),fall*.24*fallTone);
-    foam+=fall*(.016+.40*strength+.08*fallTone+.06*(jet.b-.5));
-    foam+=fall*.15*smoothstep(.64,.87,jet.r+.4*(veil.b-.5));
+    col=lerp(col,half3(.060,.235,.280),fall*.76);
+    col=lerp(col,half3(.15,.41,.43),fall*.22*fallTone);
+    foam+=fall*(.014+.36*strength+.07*fallTone+.05*(jet.b-.5));
+    foam+=fall*.13*smoothstep(.66,.88,jet.r+.4*(veil.b-.5));
     // Turbulent foam and broken ripples at the plunge.
     float dist=length(float2(p.x*.68,i.w.z-7.40));
     foam+=i.data.b*(.16+.52*smoothstep(.30,.78,.55*veil.b+.45*jet.g));
@@ -62,14 +62,14 @@ Shader "Vale/Current"
     if(_Detail>1) foam+=.18*smoothstep(.74,.93,jet.r)*fall;
     // Deeper channels between the falling sheets read as blue shadow.
     half fallVeil=fall*smoothstep(.30,.82,veil.b);
-    col*=lerp(1.0,.72,fallVeil*.62);
+    col*=lerp(1.0,.62,fallVeil*.68);
     half opacity=saturate(.18+.60*depth+foam*.55+fall*.08);
     if(i.data.a<.5)
     {
-        opacity=fall*smoothstep(.38,.82,jet.b+.20*veil.g)*.42;
-        foam=.68;
+        opacity=fall*smoothstep(.38,.82,jet.b+.20*veil.g)*.36;
+        foam=.62;
     }
-    return half4(lerp(col,half3(.79,.925,.94),saturate(foam)),opacity);
+    return half4(lerp(col,half3(.76,.90,.93),saturate(foam)),opacity);
  }
  ENDHLSL
  }

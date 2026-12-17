@@ -1,12 +1,12 @@
 Shader "Vale/Surface"
 {
- Properties { _MainTex("Grass",2D)="white"{} _Stone("Gravel",2D)="white"{} _Loam("Leaves",2D)="white"{} _NormalTile("Detail",2D)="bump"{} _Shade("Occlusion",2D)="black"{} _Moss("Moss",2D)="gray"{} _RockDetail("Rock detail",2D)="gray"{} _Cobble("Cobble",2D)="gray"{} _Kind("Kind",Float)=0 }
+ Properties { _MainTex("Grass",2D)="white"{} _Stone("Gravel",2D)="white"{} _Loam("Leaves",2D)="white"{} _NormalTile("Detail",2D)="bump"{} _Shade("Occlusion",2D)="black"{} _Moss("Moss",2D)="gray"{} _RockDetail("Rock detail",2D)="gray"{} _RockNormal("Rock normal",2D)="bump"{} _Cobble("Cobble",2D)="gray"{} _Kind("Kind",Float)=0 }
  SubShader {
  Tags {"RenderPipeline"="UniversalPipeline" "RenderType"="Opaque"}
  Cull Off
  HLSLINCLUDE
  #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
- sampler2D _MainTex,_Stone,_Loam,_NormalTile,_Shade,_Moss,_RockDetail,_Cobble;
+ sampler2D _MainTex,_Stone,_Loam,_NormalTile,_Shade,_Moss,_RockDetail,_RockNormal,_Cobble;
  half4 _ValleyAmbientSky,_ValleyAmbientGround;
  CBUFFER_START(UnityPerMaterial)
  float _Kind;
@@ -123,7 +123,11 @@ Shader "Vale/Surface"
         granite=lerp(granite,mossCol,saturate(mossAmount*.82));
 
         half2 micro=grainTex.rg-.5;
-        n=normalize(n+half3(micro.x*.80,-crevice*.24,micro.y*.80));
+        half2 rn=tex2D(_RockNormal,uv*.58).rg*2-1;
+        half topBlend=smoothstep(.55,.90,up);
+        half3 tangentU=normalize(lerp(half3(.72,0,.69),half3(1,0,0),topBlend));
+        half3 tangentV=normalize(lerp(half3(0,1,0),half3(0,0,1),topBlend));
+        n=normalize(n+tangentU*rn.x*.76+tangentV*rn.y*.76+half3(micro.x*.38,-crevice*.20,micro.y*.38));
         base=granite;
     }
     else if(_Kind==6)

@@ -286,7 +286,9 @@ public partial class ValleyPilot
             foliage.transform.SetParent(group.transform,false);
             return new Renderer[]{stem.GetComponent<Renderer>(),foliage.GetComponent<Renderer>()};
         }
-        group.SetLODs(new[]{new LOD(detail==Detail.Low?.31f:.171f,Level(false)),new LOD(.034f,Level(true))});
+        // The improved LOD0 now stays in use through the maximum RTS zoom for
+        // medium/high quality; the low profile keeps the cheaper far LOD.
+        group.SetLODs(new[]{new LOD(detail==Detail.Low?.31f:.15f,Level(false)),new LOD(.034f,Level(true))});
         group.RecalculateBounds();
         group.transform.SetPositionAndRotation(p,Quaternion.Euler(Range(-6f,6f),Range(0,360),Range(-5f,5f)));
         group.transform.localScale=Vector3.one*h;

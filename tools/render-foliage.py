@@ -197,18 +197,18 @@ def broadleaf():
                 points[i][1] + (points[i + 1][1] - points[i][1]) * k)
 
     # Darker background leaves fill the crown interior and show through the gaps.
-    for j in range(150):
+    for j in range(210):
         a = rng.uniform(0.0, math.tau)
         r = math.sqrt(rng.random())
-        x = math.cos(a) * 0.325 * r
-        z = 0.115 + math.sin(a) * 0.335 * r
-        length = rng.uniform(0.028, 0.052)
-        b.leaf((x, z), rng.uniform(0.0, math.tau), length, length * rng.uniform(0.30, 0.46),
-               rng.uniform(0.24, 0.52), rng.uniform(0.115, 0.155), rng.uniform(-0.2, 0.2), rng.uniform(-0.25, 0.25))
+        x = math.cos(a) * 0.305 * r
+        z = 0.115 + math.sin(a) * 0.315 * r
+        length = rng.uniform(0.022, 0.044)
+        b.leaf((x, z), rng.uniform(0.0, math.tau), length, length * rng.uniform(0.30, 0.45),
+               rng.uniform(0.22, 0.50), rng.uniform(0.115, 0.155), rng.uniform(-0.2, 0.2), rng.uniform(-0.25, 0.25))
 
     branches = []
     # Primary branches alternate left/right; lower ones are longer, upper ones short.
-    primary_count = 10
+    primary_count = 12
     for j in range(primary_count):
         t = 0.12 + 0.78 * (j + 0.35) / primary_count
         start = point_on(main_pts, t)
@@ -244,17 +244,17 @@ def broadleaf():
     # Leaves: attach them at intervals along every branch/twig, alternating sides.
     for points in branches:
         seg_length = sum(math.hypot(points[k + 1][0] - points[k][0], points[k + 1][1] - points[k][1]) for k in range(len(points) - 1))
-        count = max(7, int(seg_length / 0.0165))
+        count = max(8, int(seg_length / 0.0125))
         for j in range(count):
             t = (j + 0.5) / count
             bp = point_on(points, min(0.98, 0.12 + 0.88 * t))
             tang = math.atan2(points[-1][1] - points[0][1], points[-1][0] - points[0][0])
             side_sign = 1 if j % 2 == 0 else -1
             angle = tang + side_sign * rng.uniform(0.35, 1.15) + rng.uniform(-0.15, 0.15)
-            length = rng.uniform(0.033, 0.071) * (1.0 - 0.26 * max(0.0, t - 0.6))
-            width = length * rng.uniform(0.33, 0.50)
+            length = rng.uniform(0.026, 0.056) * (1.0 - 0.26 * max(0.0, t - 0.6))
+            width = length * rng.uniform(0.30, 0.46)
             depth = rng.uniform(-0.16, 0.20)
-            lum = rng.uniform(0.44, 0.99)
+            lum = rng.uniform(0.42, 0.99)
             if depth > 0.07:
                 lum *= 0.67
             elif depth < -0.06:
@@ -263,22 +263,22 @@ def broadleaf():
         # A few leaves at the very tip for a rounded silhouette.
         tip = points[-1]
         tang = math.atan2(points[-1][1] - points[-2][1], points[-1][0] - points[-2][0])
-        for k in range(5):
+        for k in range(6):
             depth = rng.uniform(-0.10, 0.18)
-            lum = rng.uniform(0.48, 0.99) * (0.7 if depth > 0.07 else 1.0)
-            b.leaf((tip[0] - math.cos(tang) * rng.uniform(0.0, 0.025), tip[1] - math.sin(tang) * rng.uniform(0.0, 0.025)),
-                   tang + rng.uniform(-1.25, 1.25), rng.uniform(0.030, 0.061), rng.uniform(0.012, 0.026),
+            lum = rng.uniform(0.46, 0.99) * (0.7 if depth > 0.07 else 1.0)
+            b.leaf((tip[0] - math.cos(tang) * rng.uniform(0.0, 0.022), tip[1] - math.sin(tang) * rng.uniform(0.0, 0.022)),
+                   tang + rng.uniform(-1.25, 1.25), rng.uniform(0.023, 0.050), rng.uniform(0.010, 0.022),
                    lum, depth, rng.uniform(-0.25, 0.25), rng.uniform(-0.1, 0.45))
 
     # Leaves along the upper main stem to close the central gap.
-    for j in range(36):
+    for j in range(46):
         t = rng.uniform(0.10, 0.95)
         bp = point_on(main_pts, t)
         angle = math.pi / 2.0 + rng.uniform(-1.35, 1.35)
-        length = rng.uniform(0.030, 0.065)
+        length = rng.uniform(0.025, 0.052)
         depth = rng.uniform(-0.13, 0.17)
-        lum = rng.uniform(0.45, 0.99) * (0.70 if depth > 0.07 else 1.0)
-        b.leaf(bp, angle, length, length * rng.uniform(0.33, 0.48), lum, depth, rng.uniform(-0.25, 0.25), rng.uniform(-0.2, 0.35))
+        lum = rng.uniform(0.44, 0.99) * (0.70 if depth > 0.07 else 1.0)
+        b.leaf(bp, angle, length, length * rng.uniform(0.30, 0.46), lum, depth, rng.uniform(-0.25, 0.25), rng.uniform(-0.2, 0.35))
     finish(b, "CanopyBroadleaf")
 
 

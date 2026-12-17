@@ -189,9 +189,33 @@ def cobble():
     save_rgba("Cobble.png", rgb, height, "Cobble-preview.jpg")
 
 
+def rock_normal():
+    """Tileable rock normal map (stored linear; see ValleyTextureImport.cs)."""
+    n = 512
+    a = periodic_noise(n, 1501, beta=1.8, ax=1.0, ay=1.0)
+    b = periodic_noise(n, 1502, beta=1.1, ax=1.2, ay=1.0)
+    c = periodic_noise(n, 1503, beta=0.6, ax=1.0, ay=1.2)
+    field_a = a * 0.70 + b * 0.30
+    field_b = b * 0.65 - a * 0.35
+    crack_a = 1.0 - smoothstep(0.02, 0.10, np.abs(field_a))
+    crack_b = 1.0 - smoothstep(0.015, 0.075, np.abs(field_b))
+    crack = np.clip(crack_a + 0.55 * crack_b, 0.0, 1.0)
+    height = 0.55 + 0.22 * np.tanh(a) + 0.12 * np.tanh(b) + 0.05 * np.tanh(c) - 0.30 * crack
+    dx = np.roll(height, -1, 1) - np.roll(height, 1, 1)
+    dy = np.roll(height, -1, 0) - np.roll(height, 1, 0)
+    strength = 2.8
+    nx = -dx * strength
+    ny = -dy * strength
+    nz = np.ones_like(nx)
+    length = np.sqrt(nx * nx + ny * ny + nz * nz)
+    rgb = np.stack([0.5 + 0.5 * nx / length, 0.5 + 0.5 * ny / length, 0.5 + 0.5 * nz / length], axis=-1)
+    save_rgb("RockNormal.png", rgb, "RockNormal-preview.jpg")
+
+
 if __name__ == "__main__":
     bark()
     moss()
     rock_detail()
+    rock_normal()
     cobble()
     print("VALLEY TEXTURES DONE ->", OUT)

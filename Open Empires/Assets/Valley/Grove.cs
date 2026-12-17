@@ -16,6 +16,7 @@ public partial class ValleyPilot
             mat.SetTexture("_NormalTile",ground.GetTexture("_NormalTile"));
             mat.SetTexture("_Moss",ValleyTexture("Moss"));
             mat.SetTexture("_RockDetail",ValleyTexture("RockDetail"));
+            mat.SetTexture("_RockNormal",ValleyTexture("RockNormal"));
             mat.SetTexture("_Cobble",ValleyTexture("Cobble"));
         }
         return mat;
