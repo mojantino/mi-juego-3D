@@ -45,6 +45,14 @@ public sealed class ValleyBatch
             indices.Add(start+1);indices.Add(start+j*2-1);indices.Add(start+j*2+1);
         }
     }
+    public void Blade(Vector3 a,Vector3 tip,Vector3 halfWidth,Color tint)
+    {
+        int k=points.Count;
+        Vertex(a-halfWidth,0,0,tint*.47f);
+        Vertex(a+halfWidth,1,0,tint*.52f);
+        Vertex(tip,.5f,1,tint*1.17f);
+        indices.Add(k);indices.Add(k+2);indices.Add(k+1);
+    }
     public Mesh Bake(string name)
     {
         var m=new Mesh{name=name,indexFormat=points.Count>65535?

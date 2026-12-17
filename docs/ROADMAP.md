@@ -69,3 +69,4 @@ services, changes to the old 0 A.D. project, online multiplayer validation, iOS.
 M03.1 Refinamiento artístico en ValleyM03, primera revisión del arbolado.
 M03.2 Seis rocas importadas, primera revisión del frente del acantilado.
 M03.3 Dos capas en la caída y corriente revisadas en dos encuadres.
+M03.4 Prado y luz revisados. Comandos de compilación independiente en GRAPHICS_PIPELINE.

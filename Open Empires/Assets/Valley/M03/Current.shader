@@ -34,11 +34,13 @@ Shader "Vale/Current"
     half3 b=tex2D(_Wave,p*float2(.42,.51)+float2(t*.11,t*.82)+a.rg*.18).rgb;
     half2 normal=(a.rg+b.gr-1);
     half reflection=smoothstep(.15,.55,normal.y+normal.x*.56);
-    half3 col=lerp(half3(.137,.449,.335),half3(.012,.115,.162),saturate(depth*.83+a.b*.29));
-    col+=half3(.12,.27,.25)*(b.b-.42)+half3(.24,.34,.37)*reflection;
+    half3 col=lerp(half3(.137,.449,.335),half3(.019,.191,.229),saturate(depth*.83+a.b*.29));
+    col+=half3(.064,.14,.12)*(b.b-.42)+half3(.13,.24,.28)*reflection;
     half rock=tex2D(_Contact,i.w.xz*(6./256.)+.5+normal*.002).r;
     half foam=(1-smoothstep(.025,.25,depth))*.44+rock*.88;
-    foam*=smoothstep(.24,.83,b.b+normal.g*.6);
+    foam*=.74*smoothstep(.24,.83,b.b+normal.g*.6);
+    half2 fine=tex2D(_Wave,p*float2(.85,1.96)+float2(t*.15,t*1.4)).rg;
+    col+=smoothstep(.72,.91,fine.y+normal.x*.4)*half3(.24,.38,.42)*(1-fall);
     float lane=p.x+.13*(a.b-.5);
     float streams=tex2D(_Wave,float2(lane*.165,.18)).b;
     float rate=t*1.6;
@@ -46,7 +48,7 @@ Shader "Vale/Current"
     float3 jet=tex2D(_Wave,float2(lane*1.05,p.y*.09+rate*1.43)).rgb;
     float strength=smoothstep(.25,.79,streams*.73+veil.b*.41+jet.g*.28-.13);
     col=lerp(col,half3(.155,.41,.42),fall*.78);
-    foam+=fall*(.11+.77*strength+.26*(jet.b-.5));
+    foam+=fall*(.08+.72*strength+.26*(jet.b-.5));
     float2 dist=float2(p.x*.68,i.w.z-7.18);
     float radius=length(dist)+.075*(b.b-.5);
     float ring=frac(radius*.96-t*1.55);

@@ -20,7 +20,7 @@ public static class ValleyPreview
         try
         {
             EditorSceneManager.OpenScene(ScenePath);
-            var pilot = Object.FindFirstObjectByType<ValleyPilot>();
+            var pilot = Object.FindAnyObjectByType<ValleyPilot>();
             if (!pilot || !pilot.surface || !pilot.air || !pilot.water || !pilot.villager)
                 throw new InvalidDataException("Valley scene has missing references.");
 

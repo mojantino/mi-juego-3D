@@ -34,8 +34,9 @@ namespace OpenEmpires.EditorTools
     public static class AndroidBuild
     {
         public const string ProjectName = "Open Empires";
-        private static bool Valley => GetBool("OPENEMPIRES_VALLEY", false);
-        public static string BundleIdentifier => Valley ? "com.openempires.valley" : "com.openempires.game";
+        private static bool Refined => GetBool("OPENEMPIRES_M03", false);
+        private static bool Valley => Refined || GetBool("OPENEMPIRES_VALLEY", false);
+        public static string BundleIdentifier => Refined ? "com.mojantino.valle" : Valley ? "com.openempires.valley" : "com.openempires.game";
         public const string VersionName = "0.1.0";
         private const int VersionCode = 1;
         private const string ScenePath = "Assets/Scenes/SampleScene.unity";
@@ -90,7 +91,7 @@ namespace OpenEmpires.EditorTools
                 .Where(s => s.enabled)
                 .Select(s => s.path)
                 .ToArray();
-            if (Valley) scenes = new[] { "Assets/Scenes/Valley.unity" };
+            if (Valley) scenes = new[] { Refined ? "Assets/Scenes/ValleyM03.unity" : "Assets/Scenes/Valley.unity" };
             if (scenes.Length == 0)
             {
                 if (!File.Exists(ScenePath))
@@ -255,7 +256,7 @@ namespace OpenEmpires.EditorTools
                 Debug.LogWarning("[AndroidBuild] SwitchActiveBuildTarget(Android) returned false.");
 
             PlayerSettings.companyName = "OpenEmpires";
-            PlayerSettings.productName = Valley ? "Open Empires Valley" : ProjectName;
+            PlayerSettings.productName = Refined ? "Valle del Fresno M03" : Valley ? "Open Empires Valley" : ProjectName;
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, BundleIdentifier);
             PlayerSettings.bundleVersion = VersionName;
             PlayerSettings.Android.bundleVersionCode = VersionCode;

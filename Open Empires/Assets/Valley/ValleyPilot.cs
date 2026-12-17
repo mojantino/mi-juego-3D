@@ -67,7 +67,7 @@ public partial class ValleyPilot : MonoBehaviour
         sun.type=LightType.Directional;
         sun.transform.rotation=Quaternion.Euler(48,38,0);
         sun.color=new Color(1,.89f,.72f);
-        sun.intensity=1.35f;
+        sun.intensity=refined?1.48f:1.35f;
         sun.shadows=detail==Detail.Low?LightShadows.Hard:LightShadows.Soft;
         sun.shadowStrength=.68f;
         sun.shadowBias=.04f;
@@ -80,8 +80,8 @@ public partial class ValleyPilot : MonoBehaviour
         var profile=ScriptableObject.CreateInstance<VolumeProfile>();
         volume.sharedProfile=profile;
         var grade=profile.Add<ColorAdjustments>();
-        grade.contrast.Override(6);
-        grade.saturation.Override(-7);
+        grade.contrast.Override(refined?9:6);
+        grade.saturation.Override(refined?-4:-7);
         var glow=profile.Add<Bloom>();
         glow.intensity.Override(detail==Detail.High?.14f:.08f);
         glow.threshold.Override(1.05f);
@@ -129,7 +129,7 @@ public partial class ValleyPilot : MonoBehaviour
             float x=i*.25f-30,z=j*.25f-30;
             positions[k]=Point(x,z);
             float grit=Noise(2*x,2*z), bank=Bank(x,z);
-            float path=S(1.1f,.42f,Road(x,z)+S(3,6,x)+Shelf(x,z)+.45f*(grit-.5f));
+            float path=S(refined?1.32f:1.1f,refined?.25f:.42f,Road(x,z)+S(3,6,x)+Shelf(x,z)+(refined?.83f:.45f)*(grit-.5f));
             colors[k]=new Color(path,Forest(x,z),S(1.65f,0,bank),S(2,0,Abs(z+2))*path);
             uv[k]=new Vector2(x,z);
             if(i==0||j==0) continue;

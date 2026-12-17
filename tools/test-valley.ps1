@@ -1,11 +1,11 @@
 #Requires -Version 5.1
-param([Parameter(Mandatory=$true)][string]$Apk,[string]$Serial="127.0.0.1:6610",[int]$Seconds=20,[switch]$Installed,[ValidateRange(0,2)][int[]]$Levels=@(1,0,2))
+param([Parameter(Mandatory=$true)][string]$Apk,[string]$Serial="127.0.0.1:6610",[int]$Seconds=20,[switch]$Installed,[switch]$M03,[ValidateRange(0,2)][int[]]$Levels=@(1,0,2))
 $adb="$env:LOCALAPPDATA\OpenEmpires\AndroidTools\SDK\platform-tools\adb.exe"
-$pkg="com.openempires.valley"
+$pkg=if($M03){'com.mojantino.valle'}else{'com.openempires.valley'}
 $aapt="$env:LOCALAPPDATA\OpenEmpires\AndroidTools\SDK\build-tools\36.0.0\aapt2.exe"
 $description=& $aapt dump badging $Apk
-if($LASTEXITCODE -ne 0 -or !($description -match "^package: name='com\.openempires\.valley'")){
-    throw "Not the M02 pilot APK"
+if($LASTEXITCODE -ne 0 -or !($description -match "^package: name='$([regex]::Escape($pkg))'")){
+    throw "Not the selected pilot APK"
 }
 $folder=Join-Path (Split-Path $PSScriptRoot) ("logs\valley-"+(Get-Date -Format yyyyMMdd-HHmmss))
 New-Item -ItemType Directory -Path $folder -ErrorAction Stop | Out-Null

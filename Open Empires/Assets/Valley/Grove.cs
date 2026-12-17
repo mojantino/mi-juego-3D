@@ -123,24 +123,25 @@ public partial class ValleyPilot
             float size=Range(.12f,.43f)*(Bank(x,z)<1.3f?2:1);
             Color c=Tint(value<.3f?"d2c658":"94b641");
             herbs.Card(Point(x,z)-Up*.04f,Vector3.right*size*.8f,Up*size,c);
-            if(j%24==0 && (Forest(x,z)>.18f || Abs(z)>4 || Bank(x,z)<2))
+            if(j%(refined?44:24)==0 && (Forest(x,z)>.18f || Abs(z)>4 || Bank(x,z)<2))
             {
                 for(int k=0;k<4;k++)
                     crowns.Card(Point(x,z)+Radial(k*1.57f)*.29f,Radial(k)*.49f,Up*Range(.42f,.93f),Tint("86af3a"));
             }
-            if(j%17==0) crowns.Card(Point(x,z)+Up*.15f,Vector3.right*.14f,Up*.21f,Tint(value<.5f?"ff6735":"fff5ae")*2);
+            if(!refined && j%17==0) crowns.Card(Point(x,z)+Up*.15f,Vector3.right*.14f,Up*.21f,Tint(value<.5f?"ff6735":"fff5ae")*2);
         }
         for(int j=0;j<20;j++)
         {
             float x=Range(-15f,-11f),z=Range(-11f,7f);
             var p=Point(x,z);
-            if(j%4==0) wood.Limb(p+Up*.13f,Point(x+1.6f,z+.75f)+Up*.15f,.19f,.13f,Tint("b28156"));
+            if(j%4==0 && (!refined||z<2)) wood.Limb(p+Up*.13f,Point(x+1.6f,z+.75f)+Up*.15f,.19f,.13f,Tint("b28156"));
             for(int k=0;k<8;k++) crowns.Card(p,Radial(k+PI*.5f)*.1f,Up*.35f+Radial(k)*.6f,Tint("79ae48"));
         }
         Show(wood.Bake("Bark"),Paint(ground.GetTexture("_Loam"),1));
         if(!refined) Show(rock.Bake("Schist"),Paint(ground.GetTexture("_Stone"),1));
         Show(crowns.Bake("Grove"),Paint(Spray(false),2));
         Show(herbs.Bake("Sedges"),Paint(Spray(true),2));
+        if(refined) Meadow();
         Landmark("BuildingSprites/TownCenter",-5,.6f,6.6f);
         Landmark("BuildingSprites/EnglishHouseFeudal",1,2,4.7f);
         Landmark("BuildingSprites/EnglishHouseDarkAge",-7,-5,4.3f);

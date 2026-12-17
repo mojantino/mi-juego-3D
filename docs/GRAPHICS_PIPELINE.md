@@ -27,3 +27,19 @@ Cada grupo comparte material y malla. Esto reduce envíos pero limita el descart
 
 ### Repetición a pantalla completa
 Si Valley ready indica 900x458, abrir el selector de ventana de BlueStacks y escoger Pantalla completa. Repetir test-valley.ps1 con el mismo -Apk y -Installed para conservar ese ajuste. Usar -Levels 1 para repetir solo medio. El modo -Installed presupone que se conserva el APK instalado en la ejecución limpia. Para las capturas Pan.png y Pinch.png se ejecutó en ese orden el script invoke-android-multitouch.ps1 con -Gesture Pan o Pinch, -Serial 127.0.0.1:6610 -PanX -150 -PanY 90 -ZoomDelta 125.
+
+## M03 — Valle del Fresno
+
+Abrir Assets/Scenes/ValleyM03.unity y pulsar Play. Valley.unity conserva M02. M03 usa refined para seleccionar la generación y un par de shaders específicos. La escena guarda referencias a los seis OBJ y comparte el generador de alturas con M02. No hay integración de partidas. Las rocas y la hierba son visuales. Los controles se conservan.
+
+Desde la raíz en Windows PowerShell, con el editor cerrado, ejecutar
+
+    powershell -ExecutionPolicy Bypass -File tools/preview-valley.ps1 -M03
+    powershell -ExecutionPolicy Bypass -File tools/build-valley.ps1 -M03
+    powershell -ExecutionPolicy Bypass -File tools/test-valley.ps1 -M03 -Apk "builds\OpenEmpires-M03-<marca>.apk"
+
+Las capturas del editor son logs/valley.png y logs/close.png. El paquete independiente com.mojantino.valle se prueba en BlueStacks. Si se abre en ventana, elegir Pantalla completa en el marco del emulador y repetir la última orden con -Installed. La compilación normal y la de M02 no usan la opción -M03.
+
+Para regenerar los modelos desde Blender 5.3, ejecutar en la raíz con el editor cerrado. Esto vuelve a escribir los seis OBJ y el archivo editable. Mantener los nombres y los .meta para conservar las referencias.
+
+    & "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup --python-exit-code 1 --python tools/sculpt-crags.py
