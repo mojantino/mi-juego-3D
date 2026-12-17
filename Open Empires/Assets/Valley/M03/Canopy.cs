@@ -68,7 +68,7 @@ public partial class ValleyPilot
         bool fir=species==2;
         bool pine=species==3;
         bool broadleaf=species<2;
-        Color leaf=Tint(new[]{"7fa847","c78f38","3f6e58","6e8c42"}[species])*Range(.88f,1.14f);
+        Color leaf=Tint(new[]{"7fa847","c78f38","73944c","92a64c"}[species])*Range(.88f,1.14f);
         Color trunk=Tint("b99b76");
         var stems=new ValleyBatch();
         var crown=new ValleyBatch();
@@ -109,9 +109,9 @@ public partial class ValleyPilot
         {
             Vector3 outwards=Radial(angle);
             Vector3 riseDir=(outwards+Up*droop).normalized;
-            Vector3 rise=riseDir*length;
+            Vector3 rise=riseDir*length*1.14f;
             Vector3 sideBase=Vector3.Cross(Up,outwards).normalized;
-            Vector3 side=Quaternion.AngleAxis(roll,riseDir)*(sideBase*(length*Range(.30f,.38f)));
+            Vector3 side=Quaternion.AngleAxis(roll,riseDir)*(sideBase*(length*Range(.55f,.74f)));
             crown.Card(root,side,rise,Shade(leaf,brightness));
         }
 
@@ -165,7 +165,7 @@ public partial class ValleyPilot
             Vector3 mid=Up*Range(.34f,.42f)+Radial(variant*.7f+Range(-.3f,.3f))*Range(.015f,.03f);
             Vector3 top=Up*Range(.92f,.96f)+Radial(variant*.5f+Range(-.3f,.3f))*Range(.02f,.04f);
             stems.Limb(-Up*.04f,mid,.055f,.034f,trunk,7,.13f);
-            stems.Limb(mid,top,.034f,.010f,trunk,6,.13f);
+            stems.Limb(mid,Vector3.Lerp(mid,top,.87f),.029f,.005f,trunk,6,.13f);
             RootFlare(cheap?3:5);
             if(!cheap)
             for(int j=0;j<4;j++)
@@ -183,7 +183,7 @@ public partial class ValleyPilot
                 {
                     float t=(l+.5f)/levels;
                     float rootH=Lerp(.19f,.925f,t)+Range(-.018f,.018f);
-                    float len=(.345f*(1f-.88f*t)+.04f)*Range(.84f,1.13f);
+                    float len=(.36f*(1f-.86f*t)+.067f)*Range(.84f,1.13f);
                     int boughs=cheap?4:(t<.70f?6:4);
                     float offset=l*2.399f+Range(-.32f,.32f);
                     for(int b=0;b<boughs;b++)
@@ -192,9 +192,9 @@ public partial class ValleyPilot
                         Vector3 outwards=Radial(a);
                         float droop=Lerp(-.28f,.10f,t)+Range(-.07f,.07f);
                         float blen=len*Range(.86f,1.13f);
-                        float bright=Lerp(.66f,1.06f,t)*Range(.86f,1.14f);
+                        float bright=Lerp(.73f,1.41f,t)*Range(.86f,1.14f);
                         Bough(Up*rootH+outwards*.02f,a,blen,droop,Range(-24f,24f),bright);
-                        if(!cheap&&t<.68f&&b%2==0)
+                        if(!cheap&&t<.85f&&b%2==0)
                             Bough(Up*rootH+outwards*.02f,a,blen*.78f,droop,64f+Range(-16f,16f),bright*.86f);
                     }
                     if(!cheap)
@@ -211,7 +211,7 @@ public partial class ValleyPilot
                     Vector3 dir=(Up*Range(.88f,1.10f)+outwards*Range(.18f,.35f)).normalized;
                     float len=Range(.17f,.24f);
                     Vector3 rise=dir*len;
-                    Vector3 side=Vector3.Cross(Up,outwards).normalized*(len*Range(.18f,.24f));
+                    Vector3 side=Vector3.Cross(Up,outwards).normalized*(len*Range(.34f,.45f));
                     crown.Card(Up*(top.y-Range(.02f,.07f)),side,rise,Shade(leaf,Range(.9f,1.1f)));
                 }
             }
@@ -221,9 +221,9 @@ public partial class ValleyPilot
                 for(int l=0;l<levels;l++)
                 {
                     float t=(l+.5f)/levels;
-                    float rootH=Lerp(.43f,.94f,t)+Range(-.025f,.025f);
+                    float rootH=Lerp(.31f,.96f,t)+Range(-.025f,.025f);
                     float cone=1f-.66f*t;
-                    float len=(.31f*cone+.035f)*Range(.80f,1.25f);
+                    float len=(.35f*cone+.068f)*Range(.80f,1.25f);
                     int boughs=cheap?3:(value<.35f?5:4);
                     float offset=l*2.1f+variant*.6f+Range(-.5f,.5f);
                     for(int b=0;b<boughs;b++)
@@ -233,7 +233,7 @@ public partial class ValleyPilot
                         Vector3 outwards=Radial(a);
                         float droop=Lerp(-.12f,.12f,t)+Range(-.10f,.10f);
                         float blen=len*Range(.82f,1.22f);
-                        float bright=Lerp(.72f,1.06f,t)*Range(.86f,1.14f);
+                        float bright=Lerp(.72f,1.36f,t)*Range(.86f,1.14f);
                         Bough(Up*rootH+outwards*.025f,a,blen,droop,Range(-30f,30f),bright);
                         if(!cheap&&value<.45f)
                             Bough(Up*rootH+outwards*.025f,a+Range(-.3f,.3f),blen*.72f,droop+.12f,
@@ -247,7 +247,7 @@ public partial class ValleyPilot
                     Vector3 outwards=Radial(a);
                     Vector3 dir=(Up*Range(.70f,.95f)+outwards*Range(.35f,.60f)).normalized;
                     float len=Range(.15f,.22f);
-                    Vector3 side=Vector3.Cross(Up,outwards).normalized*(len*Range(.22f,.30f));
+                    Vector3 side=Vector3.Cross(Up,outwards).normalized*(len*Range(.38f,.46f));
                     crown.Card(Up*(top.y-Range(.03f,.10f)),side,dir*len,Shade(leaf,Range(.86f,1.08f)));
                 }
             }
@@ -265,8 +265,8 @@ public partial class ValleyPilot
             // The 1024px cards are rendered offline by tools/render-foliage.py.
             // BranchTexture remains the fallback for checkouts without the Resources.
             leaves=Paint(ValleyTexture("CanopyBroadleaf") ?? BranchTexture(false),2);
-            needles=Paint(ValleyTexture("CanopyFir") ?? BranchTexture(true),2);
-            pineNeedles=Paint(ValleyTexture("CanopyPine") ?? BranchTexture(true),2);
+            needles=Paint(ValleyTexture("CanopyFir") ?? BranchTexture(true),7);
+            pineNeedles=Paint(ValleyTexture("CanopyPine") ?? BranchTexture(true),7);
             bark=Paint(ValleyTexture("Bark") ?? ground.GetTexture("_Loam"),6);
             leaves.enableInstancing=needles.enableInstancing=pineNeedles.enableInstancing=bark.enableInstancing=true;
             state=saved;

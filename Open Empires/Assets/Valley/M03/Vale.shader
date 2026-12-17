@@ -7,6 +7,7 @@ Shader "Vale/Surface"
  HLSLINCLUDE
  #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
  sampler2D _MainTex,_Stone,_Loam,_NormalTile,_Shade,_Moss,_RockDetail,_RockNormal,_Cobble;
+ float _ReferenceSampling;
  half4 _ValleyAmbientSky,_ValleyAmbientGround;
  CBUFFER_START(UnityPerMaterial)
  float _Kind;
@@ -20,7 +21,7 @@ Shader "Vale/Surface"
     float4 p=input.p;float3 n=input.n;float2 uv=input.uv;half4 c=input.c;
     o.world=TransformObjectToWorld(p.xyz);
     // Leaves, needles and blades anchor at the base and float at the tip.
-    if(_Kind==2||_Kind==5)
+    if(_Kind==2||_Kind==5||_Kind==7)
     {
         float phase=_Time.y*1.45+o.world.x*.71+o.world.z*.93;
         float amount=uv.y*uv.y;
@@ -139,13 +140,22 @@ Shader "Vale/Surface"
     }
     else if(_Kind>=2)
     {
+        if(_Kind==7) clip(tex.a-.145);
         if(_Kind==2) clip(tex.a-.43);
-        else if(_Kind==3) clip(tex.a-.76);
+        else if(_Kind==3)
+        {
+            if(_ReferenceSampling<.5)
+            {
+                tex=tex2Dbias(_MainTex,float4(i.uv,0,-.64));
+                tex.rgb*=half3(1.34,1.26,1.15);
+            }
+            clip(tex.a-.69);
+        }
         base=tex.rgb*i.c.rgb;
     }
 
     Light sun=GetMainLight(TransformWorldToShadowCoord(i.world));
-    if(_Kind==2||_Kind==5) n=normalize(half3(n.x*.50,1,n.z*.50));
+    if(_Kind==2||_Kind==5||_Kind==7) n=normalize(half3(n.x*.50,1,n.z*.50));
     else if(_Kind==3) n=half3(0,1,0);
     half lit=saturate(dot(n,sun.direction))*sun.shadowAttenuation;
     half3 ambient=lerp(_ValleyAmbientGround.rgb,_ValleyAmbientSky.rgb,saturate(n.y*.5+.5));
@@ -171,7 +181,7 @@ Shader "Vale/Surface"
  #pragma multi_compile_instancing
  #pragma vertex vert
  #pragma fragment shadow
- half4 shadow(V i):SV_Target {if(_Kind==2||_Kind==3) clip(tex2D(_MainTex,i.uv).a-.43); return 0;}
+ half4 shadow(V i):SV_Target {if(_Kind==7) clip(tex2D(_MainTex,i.uv).a-.145);if(_Kind==2||_Kind==3) clip(tex2D(_MainTex,i.uv).a-.43); return 0;}
  ENDHLSL
  }
  }

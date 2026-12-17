@@ -98,3 +98,4 @@ M04.4 Cascada más vertical, sombreado de láminas, espuma rota y bruma; vistas 
 M04.5 Iluminación cálida/fría, ACES, split toning y mayor variedad de pradera.
 M04.6 APK M04 observado a pantalla completa 1600 × 900: 1201/1167/1081 fotogramas por 20 s, movimiento y gestos. Pendientes el teléfono ARM64 físico, el tamaño del APK y el perfilado de lotes/sombras.
 M04.7 CanopyBroadleaf más fina, LOD0 0,15 en Medio/Alto, RockNormal lineal, cascada con más contraste. APK 175729 observado a 1600 × 900: 1202/1162/1068 fotogramas por 20 s, movimiento y gestos, 0 errores y 4 avisos. Pendiente el zoom máximo en dispositivo.
+M04 R3.1 Comparación de nitidez y primer ajuste de coníferas.

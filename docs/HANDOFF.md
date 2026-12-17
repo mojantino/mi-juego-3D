@@ -1,3 +1,7 @@
+# M04 R3 · Naturalización
+
+Base DeepSeek 06a44b4, etiquetas m04-art-pass-r2 y m04-before-naturalization. Se conserva ValleyM03.unity. Primera comparación de muestreo y siluetas en curso.
+
 # M04 — Ronda de calidad artística del Valle del Fresno · 17 de diciembre de 2026
 
 Estado validado en BlueStacks a pantalla completa 1600 × 900. Código del jugador d5905dd, sobre el piloto M03 ee73db0. La escena sigue siendo ValleyM03.unity y el paquete com.mojantino.valle; no se tocó la simulación, los mapas jugables ni la partida principal. Se conservan los APK M01, M02, M03 y la primera compilación M04 (172519). La composición, los edificios, las unidades y la distribución de árboles se mantienen; la pared rocosa se reconstruyó como un frente continuo en la misma franja y ahora lleva microsuperficie normal.
@@ -245,3 +249,4 @@ Notes:
 4. Native keyboard support for name/chat fields; touch-friendly UI sizes if needed.
 5. Triage the 75 build warnings, profile memory/FPS, test Vulkan vs GLES3.
 6. Online multiplayer on Android (only if desired) and release signing/CI.
+R3.1 Muestreo: 2048 ASTC 6x6, bilineal, 12 mips. Comparación de referencia y sesgo -0,64 en cámara idéntica. 79 ms en editor. Coníferas demasiado juntas. Siguiente: claros y orillas.

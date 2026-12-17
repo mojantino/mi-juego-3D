@@ -90,6 +90,7 @@ public partial class ValleyPilot
     void Landmark(string path,float x,float z,float width)
     {
         var tex=Resources.Load<Texture2D>(path);
+        if(refined) Debug.Log($"Valley texture {path} {tex.width}x{tex.height} {tex.format} mip={tex.mipmapCount} filter={tex.filterMode} aniso={tex.anisoLevel}");
         Shadow(Point(x,z),width*.59f,.61f);
         var cards=new ValleyBatch();
         cards.Card(Point(x,z)-Up*.06f,Vector3.right*width*.5f,

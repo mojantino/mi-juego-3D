@@ -68,6 +68,9 @@ public static class ValleyPreview
             File.WriteAllBytes("../logs/valley.png", shot.EncodeToPNG());
             if(M03)
             {
+                Shader.SetGlobalFloat("_ReferenceSampling",1);
+                try { SaveShot(cam,shot,rt,"reference",11.4f,Vector3.zero); }
+                finally { Shader.SetGlobalFloat("_ReferenceSampling",0); }
                 SaveShot(cam, shot, rt, "close", 6.9f, new Vector3(3.2f,0,2.7f));
                 SaveShot(cam, shot, rt, "forest", 6.2f, new Vector3(-6.6f,0,-5.2f));
                 SaveShot(cam, shot, rt, "rocks", 6.0f, new Vector3(-2.8f,0,6.4f));
