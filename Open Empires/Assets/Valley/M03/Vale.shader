@@ -55,17 +55,17 @@ Shader "Vale/Surface"
         float2 wall=float2(w.x*.72+w.z*.69,w.y+.16*w.x-.08*w.z);
         half3 grit=tex2D(_MainTex,wall*.45).rgb;
         half3 grain=tex2D(_NormalTile,wall*.29).rgb;
-        float layer=wall.y*2.7+.34*grain.b+.27*sin(w.x*2.1+w.z);
+        float layer=wall.y*1.43+.64*grain.b+.24*sin(w.x*1.5+w.z)+.31*cos(w.z*3.1+w.x);
         float edge=abs(frac(layer)-.5);
         half seam=1-smoothstep(.02,.095,edge);
         half joints=1-smoothstep(.006,.036,abs(frac(w.x*.78+w.z*.54+w.y*.21+.095*grain.r)-.5));
-        half3 granite=lerp(half3(.145,.116,.107),half3(.52,.435,.346),saturate(grit.g*1.28+grain.b*.42));
-        granite*=1-.38*seam-.36*joints;
+        half3 granite=lerp(half3(.067,.046,.039),half3(.32,.233,.185),saturate(grit.g*.82+grain.b*.56));
+        granite*=1-.28*seam-.42*joints;
         half moss=smoothstep(.59,.94,n.y+.48*(grain.b-.5)+.22*sin(w.x+w.z));
-        base=lerp(granite,tex2D(_Loam,w.xz*.58).rgb*half3(.59,.78,.62),moss*.87);
+        base=lerp(granite,tex2D(_Loam,w.xz*.58).rgb*half3(.59,.78,.62),moss*.66);
         n=normalize(n+half3(grain.r-.5,-seam*.25,grain.g-.5)*.49);
         half roughness=.56+.38*grain.b;
-        base+=.072*pow(saturate(dot(n,normalize(half3(-.4,.85,-.6)))),lerp(24,5,roughness));
+        base+=.036*pow(saturate(dot(n,normalize(half3(-.4,.85,-.6)))),lerp(24,5,roughness));
     }
     else if(_Kind>=2) clip(tex.a-(_Kind==3?.76:.43));
     Light sun=GetMainLight(TransformWorldToShadowCoord(i.world));

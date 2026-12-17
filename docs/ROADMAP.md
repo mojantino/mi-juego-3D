@@ -68,3 +68,4 @@ services, changes to the old 0 A.D. project, online multiplayer validation, iOS.
 - Automated CI (Unity license required) for Android builds and smoke tests.
 M03.1 Refinamiento artístico en ValleyM03, primera revisión del arbolado.
 M03.2 Seis rocas importadas, primera revisión del frente del acantilado.
+M03.3 Dos capas en la caída y corriente revisadas en dos encuadres.

@@ -38,12 +38,15 @@ public partial class ValleyPilot
     {
         for(float x=-25;x<25;x+=Range(.81f,1.82f))
         {
-            float z=Range(6.6f,7.65f);
+            float z=Range(6.28f,7.33f);
             float r=Range(1.18f,2.38f);
             if(Bank(x,z)<r*.82f) continue;
             float height=H(x,10.5f)-H(x,z);
             var p=Point(x,z);
-            Outcrop(p,r,Max(1,height+Range(-.3f,.68f)));
+            float ledge=Max(1,height+Range(-.62f,.34f));
+            Outcrop(p,r*1.22f,ledge*.58f);
+            Outcrop(p+new Vector3(.26f,ledge*.51f,.51f),r*1.12f,ledge*.46f);
+            if(value<.61f) Outcrop(p+new Vector3(-.2f,ledge*.87f,.88f),r*.96f,ledge*.28f);
             for(int j=0;j<4;j++)
             {
                 float xx=x+Range(-r,r),zz=z-Range(.55f,1.38f);
@@ -60,7 +63,7 @@ public partial class ValleyPilot
             var p=Point(x,z);
             if(z>7 && z<9.5f)
             {
-                p.y=Max(p.y,3.25f*S(7.21f,8.48f,z)-.63f);
+                if(Bank(x,z)<.57f) continue;
                 r*=1.33f;
             }
             Outcrop(p,r,r*Range(.54f,1.32f));

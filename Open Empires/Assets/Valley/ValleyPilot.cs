@@ -92,7 +92,7 @@ public partial class ValleyPilot : MonoBehaviour
         RenderSettings.fogEndDistance=168;
         RenderSettings.fogColor=new Color(.68f,.72f,.77f);
         ground=new Material(surface);
-        ground.SetTexture("_NormalTile",NormalTile());
+        ground.SetTexture("_NormalTile",refined?FlowNormals():NormalTile());
         ground.mainTexture=Resources.Load<Texture2D>("GroundTiles/Tile_Grass_2");
         ground.SetTexture("_Stone",Resources.Load<Texture2D>("GroundTiles/Tile_RockyDirt_1"));
         ground.SetTexture("_Loam",Resources.Load<Texture2D>("GroundTiles/Tile_ForestFloor_4"));

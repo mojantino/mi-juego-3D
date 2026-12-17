@@ -36,7 +36,9 @@ public partial class ValleyPilot
             int k=j*cols+i;
             float z=(j-160)*.1875f,u=(i-24)/24f;
             float x=Channel(z)+u*(Width(z)+.19f);
-            float y=3.25f*S(7.21f,8.48f,z)-.39f;
+            float lip=refined?.21f*Sin(u*6)+.14f*Sin(u*11):0;
+            float y=3.25f*S(7.21f,8.48f,z+lip)-.39f;
+            if(refined) x+=.13f*Sin(z*4+u*5)*S(7,8,z)*S(10,9,z);
             v[k]=new Vector3(x,y,z);
             uv[k]=new Vector2(2*u,z+y);
             color[k]=new Color(Clamp01((y-H(x,z))*.91f),S(7.25f,8,z)*S(10,9.4f,z),Exp(-Pow((z-7.5f)*1.85f,2)),1);
@@ -47,6 +49,7 @@ public partial class ValleyPilot
         var mat=new Material(water);
         mat.SetFloat("_Detail",(int)detail);
         mat.SetTexture("_Wave",ground.GetTexture("_NormalTile"));
+        if(refined) Rapids(mat,v,uv,color,tris,cols);
         Show(new Mesh{name="Falls and pool",vertices=v,uv=uv,colors=color,triangles=tris},mat)
             .GetComponent<MeshRenderer>().shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
     }
