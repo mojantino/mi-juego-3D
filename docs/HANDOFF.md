@@ -250,3 +250,4 @@ Notes:
 5. Triage the 75 build warnings, profile memory/FPS, test Vulkan vs GLES3.
 6. Online multiplayer on Android (only if desired) and release signing/CI.
 R3.1 Muestreo: 2048 ASTC 6x6, bilineal, 12 mips. Comparación de referencia y sesgo -0,64 en cámara idéntica. 79 ms en editor. Coníferas demasiado juntas. Siguiente: claros y orillas.
+R3.2 Succession.cs y RiverGarden.cs: claros, madera muerta, grupos de setas, juncos, nenúfares, playas y grava sumergida. 70 ms. Se aprecia un tocón sobre el sendero y estiramiento en el frente rocoso. Próxima revisión: materiales y márgenes.

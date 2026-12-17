@@ -32,6 +32,13 @@ public partial class ValleyPilot : MonoBehaviour
         float upland=hill+peak+Forest(x,z)*(Noise(x*.28f,z*.28f)-.35f);
         return 3.25f*Shelf(x,z)+Lerp(-1.45f,upland,S(-1.1f,1.2f,Bank(x,z)));
     }
+    static float Littoral(float x,float z)
+    {
+        float bank=Bank(x,z), shore=Strand(z,Sign(x-Channel(z)));
+        float baseHeight=Relief(x,z);
+        float shallows=-.62f+.32f*bank+.12f*(Noise(x*2,z*2)-.5f);
+        return Lerp(baseHeight,shallows,S(-1.65f,-.5f,bank)*S(1.05f,.3f,bank)*shore*S(7,4,z));
+    }
     float H(float x,float z) => Map.SampleHeight(x+Origin,z+Origin)*8;
     Vector3 Point(float x,float z) => new(x,H(x,z),z);
     static Color Tint(string hex) {ColorUtility.TryParseHtmlString("#"+hex,out var c); return c.linear;}
@@ -136,7 +143,7 @@ public partial class ValleyPilot : MonoBehaviour
         for(int j=0;j<96;j++)
         {
             float x=i-Origin+.5f,z=j-Origin+.5f;
-            Map.Heights[i,j]=Relief(x,z)/8;
+            Map.Heights[i,j]=(refined?Littoral(x,z):Relief(x,z))/8;
             Map.Tiles[i,j]=Bank(x,z)<.65f?TileType.River:
                 Abs(Relief(x,z+.5f)-Relief(x,z-.5f))>.8f ||
                 Abs(Relief(x+.5f,z)-Relief(x-.5f,z))>.8f?TileType.Cliff:TileType.Grass;

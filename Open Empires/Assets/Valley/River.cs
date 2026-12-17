@@ -36,6 +36,7 @@ public partial class ValleyPilot
             int k=j*cols+i;
             float z=(j-160)*.1875f,u=(i-24)/24f;
             float x=Channel(z)+u*(Width(z)+.19f);
+            if(refined) x+=u*.16f*Sin(z*2.7f+u*2)*S(7,5,z);
             float lip=refined?.21f*Sin(u*6)+.14f*Sin(u*11):0;
             // The refined pilot lets the river detach into a faster, steeper
             // free-fall face instead of sliding down the whole shelf slope.

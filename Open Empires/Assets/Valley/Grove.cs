@@ -113,12 +113,18 @@ public partial class ValleyPilot
             if(z>6 && z<10) continue;
             Boulder(Point(x,z),Range(.16f,.74f),Range(.17f,.68f));
         }
+        var trunks=new System.Collections.Generic.List<Vector2>();
         for(int j=0;j<360+quality*140;j++)
         {
             float x=Range(-23f,23f),z=Range(-21f,19f);
             if((z>-5 && z<10 && Bank(x,z)<3.15f) || (x<-3 && x>-10 && z>-8 && z<4) || Forest(x,z)<.27f || Bank(x,z)<1.25f || Abs(z-8)<1.5f || (z<0 && Abs(x)<6 && z>-14)) continue;
             if(Noise(x*.22f,z*.22f)<.32f) continue;
             if(refined) {
+                if(Glade(x,z)) continue;
+                var pos=new Vector2(x,z);
+                float spacing=1.6f+.54f*Noise(x*.35f,z*.35f);
+                if(trunks.Exists(t=>(t-pos).sqrMagnitude<spacing*spacing)) continue;
+                trunks.Add(pos);
                 if(z<0 && z>-11 && Abs(x)<8 || Abs(x+8.6f)<1.9f && Abs(z-3.1f)<2.1f) continue;
                 Tree(Point(x,z),Noise(x*.115f,z*.115f)>.56f?Range(2,4):value<.76f?0:1,Range(2.8f,5.1f));
             } else Tree(Point(x,z),value<.58f?0:Range(1,4),Range(2.7f,5.4f));
@@ -152,7 +158,7 @@ public partial class ValleyPilot
         Texture2D sedgeSpray=refined?ValleyTexture("SedgeSpray"):null;
         Show(crowns.Bake("Grove"),Paint(groveSpray?groveSpray:Spray(false),2));
         Show(herbs.Bake("Sedges"),Paint(sedgeSpray?sedgeSpray:Spray(true),2));
-        if(refined) Meadow();
+        if(refined) { Meadow(); Succession(); RiverGarden(); ShowHabitats(); }
         Landmark("BuildingSprites/TownCenter",-5,.6f,6.6f);
         Landmark("BuildingSprites/EnglishHouseFeudal",1,2,4.7f);
         Landmark("BuildingSprites/EnglishHouseDarkAge",-7,-5,4.3f);

@@ -68,7 +68,7 @@ public partial class ValleyPilot
         bool fir=species==2;
         bool pine=species==3;
         bool broadleaf=species<2;
-        Color leaf=Tint(new[]{"7fa847","c78f38","73944c","92a64c"}[species])*Range(.88f,1.14f);
+        Color leaf=Tint(new[]{"7fa847","c78f38","658952","92a64c"}[species])*Range(.88f,1.14f);
         Color trunk=Tint("b99b76");
         var stems=new ValleyBatch();
         var crown=new ValleyBatch();
@@ -109,9 +109,9 @@ public partial class ValleyPilot
         {
             Vector3 outwards=Radial(angle);
             Vector3 riseDir=(outwards+Up*droop).normalized;
-            Vector3 rise=riseDir*length*1.14f;
+            Vector3 rise=riseDir*length*1.06f;
             Vector3 sideBase=Vector3.Cross(Up,outwards).normalized;
-            Vector3 side=Quaternion.AngleAxis(roll,riseDir)*(sideBase*(length*Range(.55f,.74f)));
+            Vector3 side=Quaternion.AngleAxis(roll,riseDir)*(sideBase*(length*Range(.48f,.64f)));
             crown.Card(root,side,rise,Shade(leaf,brightness));
         }
 
@@ -272,8 +272,8 @@ public partial class ValleyPilot
             state=saved;
         }
         int variant=species+4*Range(0,3);
-        h*=species<2?.83f:1.04f;
-        Shadow(p,h*.53f,.68f);
+        h*=species<2?.83f:1.09f;
+        Shadow(p,h*.45f,.86f);
         Shadow(p+new Vector3(.9f,0,.8f),h*.68f,.4f);
         var group=new GameObject("Woodland").AddComponent<LODGroup>();
         group.transform.SetParent(transform,false);

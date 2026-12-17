@@ -230,7 +230,7 @@ public partial class ValleyPilot
                 // Keep half of the seed rocks visible; the other half still
                 // consume their random stream but no longer pile up in front of
                 // the continuous cliff.
-                Outcrop(Point(xx,zz),scale,scale*Range(.54f,1.68f),j<2);
+                Outcrop(Point(xx,zz),scale,scale*Range(.54f,1.68f),j<2 && Abs(xx+3.1f)>1.65f);
             }
         }
         CliffFace();
@@ -245,7 +245,7 @@ public partial class ValleyPilot
                 if(Bank(x,z)<.57f) continue;
                 r*=1.33f;
             }
-            Outcrop(p,r,r*Range(.54f,1.32f));
+            Outcrop(p,r,r*Range(.54f,1.32f),false);
         }
         // Anchor ledges below the water line so the fall splits around uneven banks.
         var saved=state;

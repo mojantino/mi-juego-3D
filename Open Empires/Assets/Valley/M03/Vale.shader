@@ -76,7 +76,8 @@ Shader "Vale/Surface"
 
         n=normalize(n+half3(bump.x,0,bump.y)*.52);
         half contact=tex2D(_Shade,i.uv/64+.5).r;
-        base*=(1-.28*contact)*(1-.22*smoothstep(.24,.83,i.c.g));
+        base=lerp(base,leaf*.49,contact*.38*i.c.g);
+        base*=(1-.61*contact)*(1-.22*smoothstep(.24,.83,i.c.g));
     }
     else if(_Kind==4)
     {
@@ -140,14 +141,14 @@ Shader "Vale/Surface"
     }
     else if(_Kind>=2)
     {
-        if(_Kind==7) clip(tex.a-.145);
+        if(_Kind==7) clip(tex.a-.216);
         if(_Kind==2) clip(tex.a-.43);
         else if(_Kind==3)
         {
             if(_ReferenceSampling<.5)
             {
-                tex=tex2Dbias(_MainTex,float4(i.uv,0,-.64));
-                tex.rgb*=half3(1.34,1.26,1.15);
+                tex=tex2Dbias(_MainTex,float4(i.uv,0,-.52));
+                tex.rgb*=half3(1.29,1.22,1.12);
             }
             clip(tex.a-.69);
         }
@@ -181,7 +182,7 @@ Shader "Vale/Surface"
  #pragma multi_compile_instancing
  #pragma vertex vert
  #pragma fragment shadow
- half4 shadow(V i):SV_Target {if(_Kind==7) clip(tex2D(_MainTex,i.uv).a-.145);if(_Kind==2||_Kind==3) clip(tex2D(_MainTex,i.uv).a-.43); return 0;}
+ half4 shadow(V i):SV_Target {if(_Kind==7) clip(tex2D(_MainTex,i.uv).a-.216);if(_Kind==2||_Kind==3) clip(tex2D(_MainTex,i.uv).a-.43); return 0;}
  ENDHLSL
  }
  }
