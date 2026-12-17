@@ -94,8 +94,8 @@ public partial class ValleyPilot
                 if(!cheap) stems.Limb(fork,center,.018f,.004f,trunk,4);
                 for(int k=0;k<(cheap?2:4);k++)
                 {
-                    float phi=a+k*1.57f;
-                    var slope=(Up*.75f+Radial(phi)*.81f)*(cheap?.37f:.35f);
+                    float phi=a+k*1.57f+.31f*Sin(5*j+variant);
+                    var slope=(Up*(.57f+.24f*Sin(j+k))+Radial(phi)*.86f)*(cheap?.37f:.35f);
                     crown.Card(center-slope*.39f,Radial(phi+PI*.5f)*(cheap?.224f:.19f),slope,leaf*(.52f+.79f*t));
                 }
             }

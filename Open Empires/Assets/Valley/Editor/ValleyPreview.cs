@@ -24,6 +24,7 @@ public static class ValleyPreview
             if (!pilot || !pilot.surface || !pilot.air || !pilot.water || !pilot.villager)
                 throw new InvalidDataException("Valley scene has missing references.");
 
+            if(M03 && !pilot.refined) throw new InvalidDataException("M03 is disabled");
             if(M03 && (pilot.crags==null || pilot.crags.Length==0))
             {
                 pilot.crags=new Mesh[6];

@@ -68,6 +68,19 @@ public partial class ValleyPilot
             }
             Outcrop(p,r,r*Range(.54f,1.32f));
         }
+        // Anchor ledges below the water line so the fall splits around uneven banks.
+        var saved=state;
+        for(int bank=-1;bank<=1;bank+=2)
+        for(int j=0;j<5;j++)
+        {
+            float z=7.12f+j*.52f;
+            float x=Channel(z)+bank*(Width(z)+.18f+.3f*Sin(2*j+bank));
+            float height=3.25f*S(7.21f,8.48f,z)+.48f;
+            float radius=.68f+.31f*Cos(3*j+bank);
+            Outcrop(new Vector3(x,-.51f,z),radius*1.14f,height*.68f);
+            Outcrop(new Vector3(x+bank*.12f,height*.51f-.51f,z),radius,height*.53f);
+        }
+        state=saved;
         for(int j=0;j<48;j++)
         {
             float z=Range(9.4f,14),x=Range(-12f,4f);

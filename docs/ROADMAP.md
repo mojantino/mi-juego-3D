@@ -70,3 +70,4 @@ M03.1 Refinamiento artístico en ValleyM03, primera revisión del arbolado.
 M03.2 Seis rocas importadas, primera revisión del frente del acantilado.
 M03.3 Dos capas en la caída y corriente revisadas en dos encuadres.
 M03.4 Prado y luz revisados. Comandos de compilación independiente en GRAPHICS_PIPELINE.
+M03.5 Vistas inicial y cercana revisadas, pendiente validación Android.

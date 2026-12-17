@@ -110,7 +110,7 @@ public partial class ValleyPilot
             if((z>-5 && z<10 && Bank(x,z)<3.15f) || (x<-3 && x>-10 && z>-8 && z<4) || Forest(x,z)<.27f || Bank(x,z)<1.25f || Abs(z-8)<1.5f || (z<0 && Abs(x)<6 && z>-14)) continue;
             if(Noise(x*.22f,z*.22f)<.32f) continue;
             if(refined) {
-                if(z<0 && z>-11 && Abs(x)<8) continue;
+                if(z<0 && z>-11 && Abs(x)<8 || Abs(x+8.6f)<1.9f && Abs(z-3.1f)<2.1f) continue;
                 Tree(Point(x,z),Noise(x*.115f,z*.115f)>.56f?Range(2,4):value<.76f?0:1,Range(2.8f,5.1f));
             } else Tree(Point(x,z),value<.58f?0:Range(1,4),Range(2.7f,5.4f));
             Map.ForestDensity[FloorToInt(x)+Origin,FloorToInt(z)+Origin]=1;
@@ -146,7 +146,7 @@ public partial class ValleyPilot
         Landmark("BuildingSprites/EnglishHouseFeudal",1,2,4.7f);
         Landmark("BuildingSprites/EnglishHouseDarkAge",-7,-5,4.3f);
         Landmark("ResourceSprites/Gold_Deposit_B1",1,-6,3.3f);
-        Landmark("ResourceSprites/Stone_Deposit1",-7,5,3.1f);
+        Landmark("ResourceSprites/Stone_Deposit1",refined?-8.6f:-7,refined?3.1f:5,3.1f);
         for(int j=0;j<5;j++)
         {
             Shadow(Point(-2+j*.81f,-.2f-j%2*.9f),.58f,.66f);

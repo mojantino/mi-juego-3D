@@ -41,19 +41,19 @@ Shader "Vale/Current"
     foam*=.74*smoothstep(.24,.83,b.b+normal.g*.6);
     half2 fine=tex2D(_Wave,p*float2(.85,1.96)+float2(t*.15,t*1.4)).rg;
     col+=smoothstep(.72,.91,fine.y+normal.x*.4)*half3(.24,.38,.42)*(1-fall);
-    float lane=p.x+.13*(a.b-.5);
+    float lane=p.x+.19*(a.b-.5)+.055*sin(p.y*1.58+p.x*4+t*3);
     float streams=tex2D(_Wave,float2(lane*.165,.18)).b;
     float rate=t*1.6;
     float3 veil=tex2D(_Wave,float2(lane*.53,p.y*.057+rate)).rgb;
     float3 jet=tex2D(_Wave,float2(lane*1.05,p.y*.09+rate*1.43)).rgb;
     float strength=smoothstep(.25,.79,streams*.73+veil.b*.41+jet.g*.28-.13);
     col=lerp(col,half3(.155,.41,.42),fall*.78);
-    foam+=fall*(.08+.72*strength+.26*(jet.b-.5));
+    foam+=fall*(.063+.66*strength+.26*(jet.b-.5));
     float2 dist=float2(p.x*.68,i.w.z-7.18);
     float radius=length(dist)+.075*(b.b-.5);
     float ring=frac(radius*.96-t*1.55);
     float impact=smoothstep(0,.19,1-abs(ring-.5)*2);
-    foam+=i.data.b*(.25+b.b*.77)+.31*(1-impact)*(1-smoothstep(.45,2.38,radius));
+    foam+=i.data.b*(.27+b.b*.72)+.31*(1-impact)*(1-smoothstep(.45,2.38,radius));
     if(_Detail>1) foam+=.25*smoothstep(.72,.93,jet.r)*fall;
     half opacity=saturate(.19+.62*depth+foam*.55+fall*.15);
     if(i.data.a<.5)
