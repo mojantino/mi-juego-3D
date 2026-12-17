@@ -59,7 +59,7 @@ for index in range(12):
                 stream.write('f %d %d %d\n'%tuple(i+1 for i in tri.vertices))
         src.to_mesh_clear()
     sub.show_viewport=disp.show_viewport=bevel.show_viewport=True;bevel.segments=2
-srcdir=root/'Art/Talus'
+srcdir=root/'art/Talus'
 srcdir.mkdir(parents=True,exist_ok=True)
 bpy.context.preferences.filepaths.save_version=0
 bpy.ops.wm.save_as_mainfile(filepath=str(srcdir/'Quarry.blend'),compress=True)
@@ -82,9 +82,9 @@ def png(name,channels):
 a,b,c,d,e=[field(n,n) for n in (4,13,44,138,430)]
 grit=rand.random((N,N))
 bed=field(8,78)
-warp=.135*a+.054*b+.018*c+.005*d
+warp=.295*a+.094*b+.032*c+.011*d
 crack=np.minimum(abs((y*3+x+.9*warp)%1-.5),abs((x*4-y+warp*2)%1-.5))
-cut=np.clip(1-crack*46,0,1)**2
+cut=np.clip(1-crack*39,0,1)**2*np.clip((.65*b+.35*c-.43)*3.1,0,1)*.52
 h=.28*a+.16*b+.10*c+.047*d+.025*e+.055*bed-.105*cut
 dx,dy=np.gradient(h)
 ao=1-.46*cut-np.maximum(0,(np.roll(h,9,0)+np.roll(h,-9,0)-2*h)*1.6)

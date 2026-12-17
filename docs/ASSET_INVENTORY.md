@@ -26,3 +26,10 @@ Origen local en Assets/Resources: GroundTiles, TreeSprites, BuildingSprites, Res
 ## M04 R3 · Recursos del piloto
 
 En Assets/Valley/M03, Succession.cs genera árboles secos y parcialmente vivos, raíces, ramas, troncos, tocones, setas, hojarasca, rebrotes y fragmentos del camino. RiverGarden.cs agrupa depósitos de ribera y vegetación acuática. Canopy.cs modela las coníferas y Gneiss.cs añade detalle en las repisas. Las mallas se agrupan por función y reutilizan materiales del valle y texturas como Bark y CanopyBroadleaf. Se conserva el sistema de detalle de árboles. No se ha añadido una descarga, licencia externa ni dependencia de Blender.
+
+## M04 R4 · Cantera
+
+- Original editable [Quarry.blend](../art/Talus/Quarry.blend) creado con Blender 5.3.1. Doce mallas base con bisel, subdivisión simple y desplazamiento de erosión no aplicados. Bed0 a Bed5 son paredes y cornisas, Bed6 a Bed11 son fragmentos. La escala de instancia da los tamaños finales.
+- Exportación en Assets/Valley/Resources/Talus. Sufijo _0 con bisel, _1 simplificado. Entre 176 y 608 triángulos en el primer nivel, 68 a 230 en el segundo. [Recuento por módulo](evidence/m04-r4/mesh-counts.txt).
+- Regenerar desde la raíz con Blender en segundo plano y los argumentos -b --factory-startup --python-exit-code 1 --python tools/talus.py. El generador sobrescribe el .blend, las mallas y los tres mapas. Guardar cambios manuales en otra copia antes de regenerar. Las mallas de juego proceden del generador, no de ediciones manuales del .blend.
+- Se preservan las mallas Gneiss, el generador CliffFace y los mapas anteriores. No se han importado recursos externos.

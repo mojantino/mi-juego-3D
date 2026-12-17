@@ -158,7 +158,7 @@ public partial class ValleyPilot
         Texture2D sedgeSpray=refined?ValleyTexture("SedgeSpray"):null;
         Show(crowns.Bake("Grove"),Paint(groveSpray?groveSpray:Spray(false),2));
         Show(herbs.Bake("Sedges"),Paint(sedgeSpray?sedgeSpray:Spray(true),2));
-        if(refined) { Meadow(); Succession(); RiverGarden(); ShowHabitats(); }
+        if(refined) { Meadow(); Sward(); Succession(); RiverGarden(); ShowHabitats(); }
         Landmark("BuildingSprites/TownCenter",-5,.6f,6.6f);
         Landmark("BuildingSprites/EnglishHouseFeudal",1,2,4.7f);
         Landmark("BuildingSprites/EnglishHouseDarkAge",-7,-5,4.3f);

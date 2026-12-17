@@ -294,7 +294,8 @@ public partial class ValleyPilot
         for(int j=0;j<48;j++)
         {
             float z=Range(9.4f,14),x=Range(-12f,4f);
-            Outcrop(Point(x,z),Range(1.4f,3.2f),Range(.65f,2.15f));
+            float width=Range(1.4f,3.2f),rise=Range(.65f,2.15f);
+            Outcrop(Point(x,z)-Up*rise*.38f,width*.51f,rise*.89f);
         }
     }
 }

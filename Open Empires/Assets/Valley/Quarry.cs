@@ -5,7 +5,7 @@ using static UnityEngine.Random;
 public partial class ValleyPilot
 {
     public bool laboratory;
-    bool QuarryEnabled => laboratory;
+    bool QuarryEnabled => refined;
     readonly Mesh[,] slabs=new Mesh[12,2];
     Mesh Slab(int i,int lod)
     {
@@ -26,21 +26,21 @@ public partial class ValleyPilot
         InitState(473);
         for(float x=-26;x<26;)
         {
-            float span=Range(1.08f,3.21f);
+            float span=Range(1.03f,2.78f);
             float mid=x+span*.5f;
             x+=span;
             float lip=EdgeZ(mid);
             if(Bank(mid,lip)<.85f) continue;
-            float foot=H(mid,lip-1.6f);
+            float foot=H(mid,lip-1.66f)-.15f;
             float crest=H(mid,lip+1.12f);
-            float height=Max(1,crest-foot+Range(-.48f,.78f));
+            float height=Max(1,crest-foot+Range(-.44f,.56f));
             var p=new Vector3(mid,foot,lip-.11f+Range(-.25f,.2f));
             var block=Show(Slab(Range(0,6),detail==Detail.Low?1:0),StoneMaterial());
             block.transform.SetPositionAndRotation(p,Quaternion.Euler(Range(-7f,6f),Range(-19f,19f),Range(-9f,10f)));
             block.transform.localScale=new Vector3(span*.63f,height,Range(1.24f,1.66f));
             Shadow(Point(mid,lip-1.42f),span*1.22f,.86f);
             // Lower benches bridge the gap to the slope without a row of boulders.
-            if(value<.66f)
+            if(value<.77f)
             {
                 var bench=Show(Slab(Range(0,6),1),StoneMaterial());
                 bench.transform.SetPositionAndRotation(p+new Vector3(span*.24f,-.21f,-.75f),Quaternion.Euler(0,Range(-22f,22f),0));
@@ -51,6 +51,15 @@ public partial class ValleyPilot
             {
                 var root=p+new Vector3(Range(-.39f,.39f)*span,height*.925f,-1.03f);
                 var dir=Vector3.back*.39f-Up*Range(.21f,.85f);
+                if(j%3==0)
+                {
+                    for(int t=0;t<4;t++)
+                    {
+                        var shoot=Radial(t*1.73f+j);
+                        brush.Card(root-Up*.16f,Radial(t*1.73f+j+PI*.5f)*.38f,
+                            shoot*.48f+Up*.57f,Tint(j==3?"bfa33b":"809735"));
+                    }
+                }
                 for(int s=0;s<11;s++)
                 {
                     float t=s*.091f;

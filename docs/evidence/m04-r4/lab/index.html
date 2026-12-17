@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cantera · Valle del Fresno</title>
+<style>
+*{box-sizing:border-box}body{max-width:1440px;margin:auto;padding:3vw;background:#131916;color:#eeeada;font:16px/1.5 system-ui}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font:normal clamp(28px,4vw,48px) Georgia;margin:.4em 0}a,small{color:#d9bd77}small{letter-spacing:.14em}
+nav{justify-content:start;margin:1.6em 0}button{background:#263029;border:1px solid #49574d;font:inherit;color:inherit;padding:.45em 1em;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{color:#1d2118;background:#d9bd77}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:18px}figure{margin:0}img{width:100%;border-radius:5px;display:block;margin-bottom:8px}p{color:#c3ceb9;max-width:82ch}figcaption{font-size:.92em}#early{max-width:660px;margin-top:24px}
+</style>
+<header><small>VALLE DEL FRESNO · M04 R4</small><a href="../comparar.html">Comparar en el valle →</a></header>
+<h1>Laboratorio de materiales</h1>
+<p>Segunda prueba en Unity antes de integrar los módulos. Abre cada captura a tamaño completo para revisar las siluetas y la superficie.</p>
+<nav aria-label="Muestras" id="tabs"></nav>
+<main><figure id="detail"></figure><figure id="wide"></figure></main>
+<p id="note"></p><figure id="early"></figure>
+<script>
+const samples=[
+['cliff','Pared','Las fracturas separan bloques de alturas distintas. La retícula visible en esta prueba se rompió en la siguiente revisión del relieve.'],
+['material','Piedra','Las muestras en fila permiten comparar las aristas con la misma luz. En el valle se semienterraron las piezas de la ladera.'],
+['moss','Musgo','La cobertura se concentra en caras orientadas hacia arriba. Las agrupaciones tridimensionales dan relieve a las cornisas.'],
+['grass','Pradera','La altura varía por manchas y baja junto al camino. El perfil Bajo utiliza una sola cara por brizna.'],
+['tree','Arbolado','Se ajustaron la caída y la anchura de las ramas de las coníferas y la silueta de las copas caducas.'],
+['bank','Ribera','Los cambios de transparencia se revisaron de nuevo después de esta prueba para aclarar los depósitos sumergidos.']];
+function frame(id,src,text){
+ const f=document.getElementById(id); f.replaceChildren();if(!src)return;
+ const a=document.createElement('a'),im=new Image(),c=document.createElement('figcaption');
+ im.alt=text;im.src=a.href=src+'.png';c.textContent=text;a.append(im);f.append(a,c);
+}
+for(const [id,title,note] of samples){
+ const button=document.createElement('button');button.textContent=title;
+ button.onclick=()=>{
+ for(const b of tabs.children)b.setAttribute('aria-pressed',String(b===button));
+ frame('detail','lab-'+id,'Cerca · '+title);frame('wide','lab-'+id+'-rts','Altura RTS · '+title);
+ frame('early',['cliff','tree','bank'].includes(id)?'first-'+id:null,'Primera prueba · '+title);
+ document.getElementById('note').textContent=note;
+ };tabs.append(button)
+}
+tabs.firstElementChild.click()
+</script></html>

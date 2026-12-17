@@ -76,7 +76,7 @@ Shader "Vale/Current"
     // Preserve narrow shaded channels even where shore and spray masks overlap.
     half channel=smoothstep(.15,.83,chute*.52+strength*.23+.32*sin(13*lane+3*streams+veil.g));
     foam=lerp(foam,.035+.68*channel+.10*fallTone,fall*(1-i.data.b));
-    half opacity=saturate(.06+.83*smoothstep(.09,.96,depth)+foam*.47+fall*.08);
+    half opacity=saturate(.05+.82*smoothstep(.18,1.08,depth)+foam*.47+fall*.08);
     opacity=max(opacity,fall*.94);
     if(i.data.a<.5)
     {

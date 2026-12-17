@@ -259,3 +259,4 @@ Notes:
 5. Triage the 75 build warnings, profile memory/FPS, test Vulkan vs GLES3.
 6. Online multiplayer on Android (only if desired) and release signing/CI.
 R4 · Laboratorio separado en Assets/Scenes/QuarryLab.unity. Original art/Talus/Quarry.blend. Las primeras dos pasadas de laboratorio (73 y 71 ms por cinco renders con lectura) revelan un patrón cuadriculado en la roca que se corregirá antes de publicar el APK.
+R4 · Integración en ValleyM03.unity mediante el código de ValleyPilot. Tercera y cuarta pasadas de 90 y 82 ms por cinco renders y lectura. Rehorneado del relieve, semienterrado de la ladera superior y ajuste de cornisas. En compilación Android.
