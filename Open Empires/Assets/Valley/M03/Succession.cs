@@ -86,11 +86,12 @@ public partial class ValleyPilot
     {
         var keep=state;
         InitState(813);
-        OldTree(Point(-10.2f,-.89f),4.4f,false);
+        Roadside();
+        OldTree(Point(-10.2f,.17f),4.4f,false);
         OldTree(Point(-13.3f,-11.2f),4.8f,true);
         OldTree(Point(14.8f,-5.7f),3.7f,true);
         Fallen(Point(-12.2f,-10.6f)+Up*.32f,Point(-8.8f,-12.1f)+Up*.31f,.37f);
-        foreach(var p in new[]{Point(-4.4f,-10.5f),Point(-11.9f,-3.3f),Point(3,-9.6f),Point(-9.7f,-11.9f)})
+        foreach(var p in new[]{Point(-2.51f,-10.02f),Point(-11.9f,-3.3f),Point(3,-9.6f),Point(-9.7f,-11.9f)})
         {
             Roots(p,.27f);
             snags.Limb(p-Up*.1f,p+Up*.62f,.34f,.25f,Tint("bb8959"),8);
@@ -103,7 +104,10 @@ public partial class ValleyPilot
                 caps.Card(root,Radial(k)*.048f,Radial(k+PI*.5f)*.16f,Tint(k%2==0?"cb8833":"a46d33"));
             }
         }
-        for(int j=0;j<24;j++)
+        Plant(Point(-8.81f,-5.7f),2,3.8f);
+        Plant(Point(-5.94f,-10.4f),2,3.1f);
+        Plant(Point(-12.2f,1.3f),2,5.63f);
+        for(int j=0;j<18;j++)
         {
             float x=Range(-16f,16f), z=Range(-13f,-7f);
             if(Bank(x,z)>1.65f&&!Glade(x,z)) Plant(Point(x,z),Range(0,4),Range(1.3f,2.45f));
@@ -135,6 +139,38 @@ public partial class ValleyPilot
         }
     }
 
+        void Roadside()
+    {
+        var saved=state;
+        InitState(588);
+        var gravel=new ValleyBatch();
+        for(int j=0;j<320;j++)
+        {
+            float x=Range(-14f,4.4f);
+            float z=-2-.7f*Sin(.52f*x);
+            float side=value<.5f?-1:1;
+            z+=side*Range(.47f,1.14f);
+            if(Bank(x,z)<.77f||Noise(x*1.6f,z)<.43f) continue;
+            var p=Point(x,z);
+            float size=Range(.034f,.156f);
+            var col=Color.Lerp(Tint("926e50"),Tint("d6ba8b"),value);
+            gravel.Limb(p-Up*.04f,p+Up*size*.48f,size,size*.71f,col,6,.24f);
+            Shadow(p,size*2.7f,.56f);
+            if(value<.22f)
+                for(int k=0;k<6;k++)
+                    understory.Blade(p,p+Up*Range(.08f,.23f)+Radial(k)*.14f,Radial(k+PI*.5f)*.023f,Tint("9db244"));
+        }
+        for(int j=0;j<50;j++)
+        {
+            float z=Range(-14f,-3.3f),x=-3-1.5f*Sin(.45f*z)+Range(-.61f,.61f);
+            var p=Point(x,z);
+            float r=Range(.042f,.19f);
+            gravel.Limb(p-Up*.053f,p+Up*.04f,r,r*.79f,Tint("d0ab81"),7,.25f);
+            Shadow(p,r*2,.4f);
+        }
+        Show(gravel.Bake("Trail fragments"),Paint(Texture2D.whiteTexture,1));
+        state=saved;
+    }
     void ShowHabitats()
     {
         Show(snags.Bake("Deadwood"),Paint(ValleyTexture("Bark"),6));

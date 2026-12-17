@@ -251,3 +251,4 @@ Notes:
 6. Online multiplayer on Android (only if desired) and release signing/CI.
 R3.1 Muestreo: 2048 ASTC 6x6, bilineal, 12 mips. Comparación de referencia y sesgo -0,64 en cámara idéntica. 79 ms en editor. Coníferas demasiado juntas. Siguiente: claros y orillas.
 R3.2 Succession.cs y RiverGarden.cs: claros, madera muerta, grupos de setas, juncos, nenúfares, playas y grava sumergida. 70 ms. Se aprecia un tocón sobre el sendero y estiramiento en el frente rocoso. Próxima revisión: materiales y márgenes.
+R3.3 y R3.4 · Se retiró el tocón del sendero, se separaron proyecciones en roca y se ajustó el contraste de la espuma tras revisar el primer plano. 68 y 97 ms por cinco renders con lectura. Falta validar en Android.

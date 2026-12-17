@@ -74,7 +74,7 @@ public partial class ValleyPilot : MonoBehaviour
         sun.type=LightType.Directional;
         sun.transform.rotation=Quaternion.Euler(refined?42f:48f,refined?41f:38f,0);
         sun.color=refined?new Color(1f,.84f,.64f):new Color(1,.89f,.72f);
-        sun.intensity=refined?1.75f:1.35f;
+        sun.intensity=refined?1.63f:1.35f;
         sun.shadows=detail==Detail.Low?LightShadows.Hard:LightShadows.Soft;
         sun.shadowStrength=refined?.80f:.68f;
         sun.shadowBias=.04f;
@@ -84,15 +84,15 @@ public partial class ValleyPilot : MonoBehaviour
         RenderSettings.ambientLight=new Color(.64f,.69f,.8f);
         // Vale/Surface uses a two-colour hemisphere fill so undersides stay warm
         // while upward faces pick up cooler sky light.
-        Shader.SetGlobalColor("_ValleyAmbientSky",new Color(.27f,.33f,.47f,1f));
-        Shader.SetGlobalColor("_ValleyAmbientGround",new Color(.16f,.14f,.12f,1f));
+        Shader.SetGlobalColor("_ValleyAmbientSky",new Color(.24f,.30f,.39f,1f));
+        Shader.SetGlobalColor("_ValleyAmbientGround",new Color(.135f,.119f,.112f,1f));
         var volume=eye.gameObject.AddComponent<Volume>();
         volume.isGlobal=true;
         var profile=ScriptableObject.CreateInstance<VolumeProfile>();
         volume.sharedProfile=profile;
         var grade=profile.Add<ColorAdjustments>();
-        grade.contrast.Override(refined?13:6);
-        grade.saturation.Override(refined?5:-7);
+        grade.contrast.Override(refined?16:6);
+        grade.saturation.Override(refined?-3:-7);
         if(refined)
         {
             grade.postExposure.Override(-.06f);

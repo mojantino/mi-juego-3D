@@ -107,7 +107,8 @@ public partial class ValleyPilot
             for(int i=0;i<boundaries;i++)
             {
                 float u=t[i];
-                float neutral=Lerp(zFront,zFaceTop,u)+.05f*Sin(x*1.1f+i*2.4f)+.035f*Sin(x*2.7f-i*1.3f);
+                float fault=.48f*(Noise(block*7.2f,i*.18f)-.5f)+.23f*Sin(block*2.7f);
+                float neutral=fault+Lerp(zFront,zFaceTop,u)+.05f*Sin(x*1.1f+i*2.4f)+.035f*Sin(x*2.7f-i*1.3f);
                 float wobble=.17f*Sin(u*PI)*(Noise(x*.47f+i*3.7f,2.3f)-.5f)*2f;
                 if(i==boundaries-1) wobble+=.20f*(Noise(x*.93f+3.4f,7.1f)-.5f)*2f;
                 yb[i,j]=Lerp(baseY,topY,u)+wobble;
@@ -124,10 +125,38 @@ public partial class ValleyPilot
             {
                 float step=0f;
                 if(steps[i]!=null) foreach(var s in steps[i]) if(x>=s.x&&x<=s.y) step+=s.z;
-                zUpper[i,j]=zLower[i,j]-Clamp(step,-.24f,.24f);
+                zUpper[i,j]=zLower[i,j]-Clamp(step+.23f*Sin(i*3.1f+xs[j]*1.3f),-.29f,.29f);
             }
         }
 
+                // Attach plants to the generated ledges, independent of the terrain below.
+        var floraState=state;
+        InitState(283);
+        for(int j=2;j<n-2;j++)
+        {
+            if(!ok[j]||!ok[j-1]||!ok[j+1]) continue;
+            for(int i=1;i<boundaries;i++)
+            {
+                bool rim=i==boundaries-1;
+                if(!rim && Abs(zUpper[i,j]-zLower[i,j])<.10f) continue;
+                if(value>(rim?.64f:.35f)) continue;
+                var p=new Vector3(xs[j],yb[i,j]-.08f,Min(zUpper[i,j],zLower[i,j])-.06f);
+                for(int k=0;k<4;k++)
+                {
+                    float f=Range(.18f,.54f);
+                    var rise=Up*f+Radial(k*1.57f)*.38f;
+                    brush.Card(p,Radial(k*1.57f+PI*.5f)*.36f,rise,Tint("97a83a"));
+                }
+                if(value>.38f) continue;
+                float length=Range(.32f,1.27f);
+                for(int k=0;k<5;k++)
+                {
+                    var q=p+Vector3.right*Range(-.21f,.21f);
+                    brush.Card(q,Vector3.right*Range(.14f,.29f),new Vector3(.04f,-length*Range(.46f,1.08f),-.26f),Tint("829932"));
+                }
+            }
+        }
+        state=floraState;
         var verts=new List<Vector3>();
         var tris=new List<int>();
         int[] Row(float[,] field,int boundary)
@@ -230,7 +259,7 @@ public partial class ValleyPilot
                 // Keep half of the seed rocks visible; the other half still
                 // consume their random stream but no longer pile up in front of
                 // the continuous cliff.
-                Outcrop(Point(xx,zz),scale,scale*Range(.54f,1.68f),j<2 && Abs(xx+3.1f)>1.65f);
+                Outcrop(Point(xx,zz),scale,scale*Range(.45f,1.21f),j<2 && Abs(xx+3.1f)>2.35f);
             }
         }
         CliffFace();

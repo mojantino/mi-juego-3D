@@ -111,7 +111,7 @@ public partial class ValleyPilot
             Vector3 riseDir=(outwards+Up*droop).normalized;
             Vector3 rise=riseDir*length*1.06f;
             Vector3 sideBase=Vector3.Cross(Up,outwards).normalized;
-            Vector3 side=Quaternion.AngleAxis(roll,riseDir)*(sideBase*(length*Range(.48f,.64f)));
+            Vector3 side=Quaternion.AngleAxis(roll,riseDir)*(sideBase*(length*Range(.55f,.71f)));
             crown.Card(root,side,rise,Shade(leaf,brightness));
         }
 
@@ -165,7 +165,7 @@ public partial class ValleyPilot
             Vector3 mid=Up*Range(.34f,.42f)+Radial(variant*.7f+Range(-.3f,.3f))*Range(.015f,.03f);
             Vector3 top=Up*Range(.92f,.96f)+Radial(variant*.5f+Range(-.3f,.3f))*Range(.02f,.04f);
             stems.Limb(-Up*.04f,mid,.055f,.034f,trunk,7,.13f);
-            stems.Limb(mid,Vector3.Lerp(mid,top,.87f),.029f,.005f,trunk,6,.13f);
+            stems.Limb(mid,Vector3.Lerp(mid,top,.73f),.029f,.005f,trunk,6,.13f);
             RootFlare(cheap?3:5);
             if(!cheap)
             for(int j=0;j<4;j++)
@@ -190,7 +190,7 @@ public partial class ValleyPilot
                     {
                         float a=offset+b*2*PI/boughs+Range(-.20f,.20f);
                         Vector3 outwards=Radial(a);
-                        float droop=Lerp(-.28f,.10f,t)+Range(-.07f,.07f);
+                        float droop=Lerp(-.35f,.08f,t)+Range(-.07f,.07f);
                         float blen=len*Range(.86f,1.13f);
                         float bright=Lerp(.73f,1.41f,t)*Range(.86f,1.14f);
                         Bough(Up*rootH+outwards*.02f,a,blen,droop,Range(-24f,24f),bright);
@@ -211,7 +211,7 @@ public partial class ValleyPilot
                     Vector3 dir=(Up*Range(.88f,1.10f)+outwards*Range(.18f,.35f)).normalized;
                     float len=Range(.17f,.24f);
                     Vector3 rise=dir*len;
-                    Vector3 side=Vector3.Cross(Up,outwards).normalized*(len*Range(.34f,.45f));
+                    Vector3 side=Vector3.Cross(Up,outwards).normalized*(len*Range(.51f,.68f));
                     crown.Card(Up*(top.y-Range(.02f,.07f)),side,rise,Shade(leaf,Range(.9f,1.1f)));
                 }
             }
@@ -247,7 +247,7 @@ public partial class ValleyPilot
                     Vector3 outwards=Radial(a);
                     Vector3 dir=(Up*Range(.70f,.95f)+outwards*Range(.35f,.60f)).normalized;
                     float len=Range(.15f,.22f);
-                    Vector3 side=Vector3.Cross(Up,outwards).normalized*(len*Range(.38f,.46f));
+                    Vector3 side=Vector3.Cross(Up,outwards).normalized*(len*Range(.49f,.65f));
                     crown.Card(Up*(top.y-Range(.03f,.10f)),side,dir*len,Shade(leaf,Range(.86f,1.08f)));
                 }
             }

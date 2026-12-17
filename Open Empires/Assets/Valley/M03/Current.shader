@@ -34,14 +34,18 @@ Shader "Vale/Current"
     half3 b=tex2D(_Wave,p*float2(.42,.51)+float2(t*.11,t*.82)+a.rg*.18).rgb;
     half2 normal=(a.rg+b.gr-1);
     half reflection=smoothstep(.15,.55,normal.y+normal.x*.56);
-    half3 col=lerp(half3(.115,.42,.335),half3(.014,.165,.205),saturate(depth*.84+a.b*.27));
-    col+=half3(.055,.125,.12)*(b.b-.42)+half3(.12,.22,.26)*reflection;
+    half3 col=lerp(half3(.122,.327,.278),half3(.012,.115,.157),saturate(depth*.84+a.b*.27));
+    col+=half3(.043,.078,.073)*(b.b-.42)+half3(.08,.16,.19)*reflection;
     half rock=tex2D(_Contact,i.w.xz*(6./256.)+.5+normal*.002).r;
-    half foam=(1-smoothstep(.025,.25,depth))*.44+rock*.88;
-    foam*=.74*smoothstep(.24,.83,b.b+normal.g*.6);
+    half foam=(1-smoothstep(.012,.15,depth))*.48+rock*.92;
+    float2 drift=p*float2(1.48,2.52)+float2(.036*sin(p.y),t*1.07);
+    half fleck=tex2D(_Wave,drift+normal*.093).b;
+    half thread=1-smoothstep(.017,.079,abs(fleck-.54));
+    foam*=.45+.89*thread;
+    foam*=smoothstep(.21,.72,b.b+normal.g*.38);
     half2 fine=tex2D(_Wave,p*float2(.85,1.96)+float2(t*.15,t*1.4)).rg;
     half glint=smoothstep(.72,.91,fine.y+normal.x*.4);
-    col+=glint*half3(.22,.34,.38)*(1-fall);
+    col+=glint*half3(.29,.41,.47)*(1-fall);
     float lane=p.x+.19*(a.b-.5)+.055*sin(p.y*1.58+p.x*4+t*3);
     float streams=tex2D(_Wave,float2(lane*.165,.18)).b;
     float rate=t*1.6;
@@ -51,23 +55,31 @@ Shader "Vale/Current"
     half fallTone=smoothstep(.22,.80,.55*veil.b+.45*jet.g);
     col=lerp(col,half3(.060,.235,.280),fall*.76);
     col=lerp(col,half3(.15,.41,.43),fall*.22*fallTone);
-    foam+=fall*(.014+.36*strength+.07*fallTone+.05*(jet.b-.5));
+    foam+=fall*(.012+.16*strength+.035*fallTone+.04*(jet.b-.5));
     foam+=fall*.13*smoothstep(.66,.88,jet.r+.4*(veil.b-.5));
+    float ribbons=tex2D(_Wave,float2(lane*.64+t*.015,p.y*.019+rate*.19)).b;
+    float chute=smoothstep(.34,.62,.75*ribbons+.25*jet.b);
+    foam+=fall*chute*(.34+.42*thread);
+    col*=lerp(1,.42,fall*(1-chute));
     // Turbulent foam and broken ripples at the plunge.
     float dist=length(float2(p.x*.68,i.w.z-7.40));
-    foam+=i.data.b*(.16+.52*smoothstep(.30,.78,.55*veil.b+.45*jet.g));
+    foam+=i.data.b*(.28+.68*smoothstep(.30,.78,.55*veil.b+.45*jet.g));
     float ring=frac(dist*.88-t*1.6+.15*(a.b-.5));
     float ripple=smoothstep(0,.18,1-abs(ring-.5)*2);
-    foam+=.06*ripple*smoothstep(.25,.65,veil.b)*(1-smoothstep(.9,2.5,dist));
+    foam+=.16*thread*ripple*smoothstep(.25,.65,veil.b)*(1-smoothstep(.9,2.5,dist));
     if(_Detail>1) foam+=.18*smoothstep(.74,.93,jet.r)*fall;
     // Deeper channels between the falling sheets read as blue shadow.
     half fallVeil=fall*smoothstep(.30,.82,veil.b);
     col*=lerp(1.0,.62,fallVeil*.68);
-    half opacity=saturate(.18+.60*depth+foam*.55+fall*.08);
+    // Preserve narrow shaded channels even where shore and spray masks overlap.
+    half channel=smoothstep(.15,.83,chute*.52+strength*.23+.32*sin(13*lane+3*streams+veil.g));
+    foam=lerp(foam,.035+.68*channel+.10*fallTone,fall*(1-i.data.b));
+    half opacity=saturate(.10+.78*depth+foam*.55+fall*.08);
+    opacity=max(opacity,fall*.94);
     if(i.data.a<.5)
     {
-        opacity=fall*smoothstep(.38,.82,jet.b+.20*veil.g)*.36;
-        foam=.62;
+        opacity=fall*smoothstep(.38,.82,jet.b+.20*veil.g)*.15;
+        foam=.52;
     }
     return half4(lerp(col,half3(.76,.90,.93),saturate(foam)),opacity);
  }
