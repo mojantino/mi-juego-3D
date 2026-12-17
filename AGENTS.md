@@ -18,7 +18,9 @@ This file is the entry point for any agent continuing this work (Codex, Claude, 
   The isolated Valley art pilots (M02–M04) are explicitly authorized visual experiments; they
   must stay separate from the playable game and must not start `GameBootstrapper`.
 - Do **not** move decorative Valley content into playable maps until a product decision and a
-  validated integration milestone exist.
+  validated integration milestone exist. **M05 (17 Dec 2026) is that product decision for
+  the environment library**; see `docs/evidence/m05/README.md`. It integrates environment
+  art only and must not change simulation, characters or buildings.
 - Do **not** use paid services or install paid assets.
 - Do **not** modify the old 0 A.D. project.
 - Do **not** hide errors. An APK is only "validated" when it has actually been
@@ -165,9 +167,31 @@ Notes:
   `docs/ASSET_INVENTORY.md` (assets), `docs/HANDOFF.md` (top section) and
   `docs/evidence/m03` / `docs/evidence/m04`.
 
+### M05 — Integración del entorno Valley en partidas reales (17 Dec 2026)
+
+- Overlay automático en `Assets/Valley/Map/` (instalado por `RuntimeInitializeOnLoadMethod`,
+  solo fuera del piloto), máscaras, catálogo runtime, recursos, vegetación, rocas y luz.
+- Shaders `Vale/Surface` y `Vale/MapWater` movidos a `Assets/Valley/Resources/Shaders`
+  para que Unity los incluya en Android.
+- APK final `builds/OpenEmpires-M05-20261217-231537.apk` (184 454 168 bytes, SHA-256
+  `8F4EA698526132EC1F26F30FC64556040E38564DBE86F8B762E4F87AEBABB531`), paquete
+  `com.openempires.game`, commit de código `b00beff`.
+- Validado con instalación limpia en BlueStacks (Medium), más perfiles Low/High y varias
+  semillas. FPS ~30,25–30,31 en M05 y ~30,33 en M01, limitado por el emulador. Evidencia:
+  `docs/evidence/m05/`.
+- Pendientes declarados: ríos/cascadas generados (el generador solo produce lagos/estanques
+  con orillas suaves), catálogo como asset ScriptableObject, variantes de hora/clima y
+  prueba en teléfono ARM64 físico.
+- El piloto `ValleyM03.unity` sigue siendo el laboratorio; `tools/preview-valley.ps1 -M04`
+  sigue pasando.
+
 ## Current state
 
-**Latest active work: M04.7 art pass, validated on BlueStacks at 1600 × 900.** APK:
+**Latest active work: M05 environment integration, validated in real matches on BlueStacks.**
+APK: `builds/OpenEmpires-M05-20261217-231537.apk` (package `com.openempires.game`).
+See the M05 section above, `docs/HANDOFF.md` top and `docs/evidence/m05/`.
+
+**Previous milestone: M04.7 art pass, validated on BlueStacks at 1600 × 900.** APK:
 `builds/OpenEmpires-M04-20261217-175729.apk`, label `Valle del Fresno M04`, package
 `com.mojantino.valle`, 180,129,570 bytes, SHA-256
 `D0468FFB9F4F8F9CE09D7FBF711E092D5002FD0EA3CD5569F24885E1566E45FC`. Unity EditMode tests:

@@ -1,14 +1,44 @@
 # OpenEmpires Android Roadmap
 
 > **M01 status: complete.** M01 APK validated on BlueStacks; see `docs/HANDOFF.md` and
-> `docs/evidence/m01/`. The M02/M03 Valley art pilots are also complete, and the current
-> visual iteration is **M04 (ronda artística)** in this file and in `docs/HANDOFF.md`.
-> The later "M04 — Online multiplayer" heading is the older future platform plan and was
-> not part of this art pass.
+> `docs/evidence/m01/`. M02/M03 Valley art pilots and M04 R4 are complete. The current
+> milestone is **M05 · Integración del entorno Valley en partidas reales** (see below and
+> `docs/evidence/m05/README.md`). The "M04 — Online multiplayer" and "M05 — Release readiness"
+> headings at the bottom are older future platform plans, not part of this art integration.
 
 Upstream reference: Chilly5/OpenEmpires `main` at `f0390e2` (tag
 `upstream-original-f0390e2`). M01 scope is deliberately a *working first Android APK*, not
 a mobile redesign.
+
+## M05 — Integración del entorno Valley en partidas reales · 17 Dic 2026
+
+Objetivo: llevar la biblioteca visual de Valley a mapas generados automáticamente sin copiar
+la escena piloto, sin cambiar simulación, personajes ni edificios. **Estado: núcleo validado
+en una partida real con instalación limpia.** APK:
+`builds/OpenEmpires-M05-20261217-231537.apk` (184 454 168 bytes, SHA-256
+`8F4EA698526132EC1F26F30FC64556040E38564DBE86F8B762E4F87AEBABB531`, commit de código
+`b00beff`). Evidencia y límites: `docs/evidence/m05/README.md` y la cabecera de
+`docs/HANDOFF.md`.
+
+| # | Tarea | Estado |
+|---|---|---|
+| 1 | Auditoría de generación, simulación, render y navegación | hecho; documentado en `docs/evidence/m05/README.md` |
+| 2 | Reutilizar modelos/prefabs/materiales del piloto | hecho: `ValleyTreeFactory`, catálogo runtime, shaders compartidos |
+| 3 | Catálogo centralizado de modelos, prefabs, materiales, texturas, shaders y ambiente | parcial: `ValleyMapArtCatalog` runtime; sin asset ScriptableObject ni prefabs nuevos de vegetación |
+| 4 | Sustituir árboles, rocas y recursos conservando la simulación | hecho; nodos, colliders, IDs y cantidades intactos |
+| 5 | Vegetación procedural: hierba, flores, arbustos, madera muerta, helechos, juncos y nenúfares | hecho; lotes sin colliders |
+| 6 | Materiales de terreno, transiciones y senderos | hecho; máscaras, empedrado, sendero y anillo de aldea |
+| 7 | Montañas, colinas, acantilados y desniveles compatibles con la navegación | parcial: relieve del generador + salientes Talus solo en tiles no transitables |
+| 8 | Ríos, lagos y cascadas con restricciones de simulación | parcial: agua y lagos/estanques integrados; sin ríos ni cascadas generados |
+| 9 | Iluminación, sombras, ambiente y URP | hecho; perfiles Bajo/Medio/Alto, postproceso y niebla |
+| 10 | Conservar perfiles gráficos y optimizaciones Android | hecho en BlueStacks; perfiles Low/Medium/High medidos, sin teléfono físico |
+
+Validación: instalación limpia con `tools/test-m05.ps1`; semillas -1456412324, 1681273405,
+69728872, -21370060, -419401711, 1577828823, 1988785415 (Low) y -1857814295 (High).
+M05 Medium: 30,254 FPS y PSS 845 443 KB; M01 base: 30,330 FPS y PSS 835 827 KB en el mismo
+emulador. Selección, construcción, orden de recolección, movimiento y combate con Spawn de
+depuración comprobados; la IA construyó un molino. Quedan los ríos/cascadas, el catálogo
+como asset, variantes de hora/clima y la prueba en teléfono ARM64 físico.
 
 ## M01 — First Android APK (this mission)
 

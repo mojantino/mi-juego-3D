@@ -1,0 +1,120 @@
+﻿12-17 23:48:12.617  2404  2404 W Finsky  : [2] STU: Failed to get storage stats for package 'com.android.os.statsd' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-17 23:48:12.618  2404  2404 W Finsky  : [2] STU: Failed to get storage stats for package 'com.android.uprobestats' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-17 23:48:12.620  2404  2404 W Finsky  : [2] STU: Failed to get storage stats for package 'com.android.bt' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-17 23:48:12.622  2404  2404 W Finsky  : [2] STU: Failed to get storage stats for package 'com.android.profiling' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-17 23:48:12.625  2404  2404 W Finsky  : [2] STU: Failed to get storage stats for package 'com.android.tzdata' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-17 23:48:12.637  2404  2404 W Finsky  : [2] STU: Failed to get storage stats for package 'com.android.appsearch' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-17 23:48:12.638  2404  2404 W Finsky  : [2] STU: Failed to get storage stats for package 'com.android.rkpd' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-17 23:48:12.642  2404  2404 W Finsky  : [2] STU: Failed to get storage stats for package 'com.android.scheduling' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-17 23:48:12.643  2404  2404 W Finsky  : [2] STU: Failed to get storage stats for package 'com.android.cellbroadcast' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-17 23:48:12.645  2404  2404 W Finsky  : [2] STU: Failed to get storage stats for package 'com.android.art' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-17 23:48:34.993 16152 16177 I Unity   : [ValleyMap] Masks ready 512┬▓, paths generated, water bodies=583 depth[min=0,11 avg=0,19 max=0,23]
+12-17 23:48:35.383 16152 16177 I Unity   : [ValleyMap] Catalogue loaded 12 materials, talus present
+12-17 23:48:35.394 16152 16177 I Unity   : [ValleyMap] Water object=Water active=True meshVerts=16641 shader=Vale/MapWater depthTex=True map=256
+12-17 23:48:36.732 16152 16177 I Unity   : [ValleyMap] Resource art: replaced 2296, failed 0 of 2296
+12-17 23:48:36.938 16152 16177 I Unity   : [ValleyMap] Ground cover grass=4176 sward=1497 flowers=1053 ferns=1739 shrubs=795 reeds=102 pads=69 dryTrees=19 logs=13 stumps=19 time=167ms
+12-17 23:48:36.954 16152 16177 I Unity   : [ValleyMap] Rocks outcrops=84 water=1 time=15ms
+12-17 23:48:36.962 16152 16177 I Unity   : [ValleyMap] Environment built profile=Medium seed=-1456412324 map=256x256 resources=2296 time=2206ms
+12-17 23:48:37.608 16152 16177 W Unity   : [SyncCheck] Map=Albion Lowlands MapSeed=-1456412324 Players=2 Teams=[0,1] AI=[1]
+12-17 23:48:37.614 16152 16177 W Unity   : [SyncCheck] Tick0 Checksum=00EB419C
+12-17 23:48:37.617 16152 16177 I Unity   : [SyncCheck] tick=0 units=40:1B4DF814 blds=2:00007D01 teams=00000001 resNodes=2296:F65039F9 playerRes=26CBDC38
+12-17 23:48:37.777 16152 16177 I Unity   : [SyncCheck] tick=1 checksum=88E94008
+12-17 23:48:40.505 16152 16177 I Unity   : [SyncCheck] tick=2 checksum=62FB21E5
+12-17 23:48:40.510 16152 16177 I Unity   : [SyncCheck] tick=3 checksum=D387A4F0
+12-17 23:48:40.515 16152 16177 I Unity   : [SyncCheck] tick=4 checksum=50BF9090
+12-17 23:48:40.695 16152 16177 I Unity   : [SyncCheck] tick=5 checksum=4BFBE787
+12-17 23:48:40.699 16152 16177 I Unity   : [SyncCheck] tick=6 checksum=31007F43
+12-17 23:48:40.704 16152 16177 I Unity   : [SyncCheck] tick=7 checksum=AF27A9A2
+12-17 23:48:40.788 16152 16177 I Unity   : [SyncCheck] tick=8 checksum=92895EDB
+12-17 23:48:40.789 16152 16177 I Unity   : [SyncCheck] tick=9 checksum=F07C9086
+12-17 23:48:40.871 16152 16177 I Unity   : [SyncCheck] tick=10 checksum=CB59B6E3
+12-17 23:48:40.873 16152 16177 I Unity   : [SyncCheck] tick=11 checksum=2F3198D8
+12-17 23:48:40.913 16152 16177 I Unity   : [SyncCheck] tick=12 checksum=28135C8D
+12-17 23:48:40.942 16152 16177 I Unity   : [SyncCheck] tick=13 checksum=BD3131AD
+12-17 23:48:40.944 16152 16177 I Unity   : [SyncCheck] tick=14 checksum=6606FFBA
+12-17 23:48:40.973 16152 16177 I Unity   : [SyncCheck] tick=15 checksum=E91CAED3
+12-17 23:48:41.006 16152 16177 I Unity   : [SyncCheck] tick=16 checksum=B7768385
+12-17 23:48:41.044 16152 16177 I Unity   : [SyncCheck] tick=17 checksum=123E8858
+12-17 23:48:41.080 16152 16177 I Unity   : [SyncCheck] tick=18 checksum=88CB631C
+12-17 23:48:41.107 16152 16177 I Unity   : [SyncCheck] tick=19 checksum=ED7B6662
+12-17 23:48:41.144 16152 16177 I Unity   : [SyncCheck] tick=20 checksum=1BFF7069
+12-17 23:48:41.171 16152 16177 I Unity   : [SyncCheck] tick=21 checksum=DD15313F
+12-17 23:48:41.229 16152 16177 I Unity   : [SyncCheck] tick=22 checksum=8F6B5A60
+12-17 23:48:41.272 16152 16177 I Unity   : [SyncCheck] tick=23 checksum=C7CA7AA6
+12-17 23:48:41.291 16152 16177 I Unity   : [SyncCheck] tick=24 checksum=B695D457
+12-17 23:48:41.323 16152 16177 I Unity   : [SyncCheck] tick=25 checksum=CBF12871
+12-17 23:48:41.354 16152 16177 I Unity   : [SyncCheck] tick=26 checksum=0D48B2C0
+12-17 23:48:41.388 16152 16177 I Unity   : [SyncCheck] tick=27 checksum=22CEC352
+12-17 23:48:41.429 16152 16177 I Unity   : [SyncCheck] tick=28 checksum=5A7C57F9
+12-17 23:48:41.455 16152 16177 I Unity   : [SyncCheck] tick=29 checksum=05CDBF93
+12-17 23:48:41.523 16152 16177 I Unity   : [SyncCheck] tick=30 checksum=55A022D6
+12-17 23:48:41.546 16152 16177 I Unity   : [SyncCheck] tick=31 checksum=ADBD9D70
+12-17 23:48:41.548 16152 16177 I Unity   : [SyncCheck] tick=32 checksum=A6A5F61B
+12-17 23:48:41.639 16152 16177 I Unity   : [SyncCheck] tick=33 checksum=11EA3AF4
+12-17 23:48:41.641 16152 16177 I Unity   : [SyncCheck] tick=34 checksum=1699C16C
+12-17 23:48:41.703 16152 16177 I Unity   : [SyncCheck] tick=35 checksum=A4A965FB
+12-17 23:48:41.704 16152 16177 I Unity   : [SyncCheck] tick=36 checksum=1CDBF0E5
+12-17 23:48:41.724 16152 16177 I Unity   : [SyncCheck] tick=37 checksum=0403BC02
+12-17 23:48:41.752 16152 16177 I Unity   : [SyncCheck] tick=38 checksum=6DAF8108
+12-17 23:48:41.786 16152 16177 I Unity   : [SyncCheck] tick=39 checksum=64216B54
+12-17 23:48:41.822 16152 16177 I Unity   : [SyncCheck] tick=40 checksum=A4DEAC09
+12-17 23:48:41.860 16152 16177 I Unity   : [SyncCheck] tick=41 checksum=727478F0
+12-17 23:48:41.886 16152 16177 I Unity   : [SyncCheck] tick=42 checksum=DFE6F072
+12-17 23:48:41.921 16152 16177 I Unity   : [SyncCheck] tick=43 checksum=80106A85
+12-17 23:48:41.953 16152 16177 I Unity   : [SyncCheck] tick=44 checksum=04819F96
+12-17 23:48:41.987 16152 16177 I Unity   : [SyncCheck] tick=45 checksum=1054DB1B
+12-17 23:48:42.027 16152 16177 I Unity   : [SyncCheck] tick=46 checksum=088623C0
+12-17 23:48:42.052 16152 16177 I Unity   : [SyncCheck] tick=47 checksum=3233A8AE
+12-17 23:48:42.085 16152 16177 I Unity   : [SyncCheck] tick=48 checksum=EA2B4803
+12-17 23:48:42.119 16152 16177 I Unity   : [SyncCheck] tick=49 checksum=BBACB1B6
+12-17 23:48:42.152 16152 16177 I Unity   : [SyncCheck] tick=50 checksum=9D6E5B1D
+12-17 23:48:42.192 16152 16177 I Unity   : [SyncCheck] tick=51 checksum=4C909507
+12-17 23:48:42.219 16152 16177 I Unity   : [SyncCheck] tick=52 checksum=2F472ED8
+12-17 23:48:42.252 16152 16177 I Unity   : [SyncCheck] tick=53 checksum=430FA31A
+12-17 23:48:42.286 16152 16177 I Unity   : [SyncCheck] tick=54 checksum=F2F0F933
+12-17 23:48:42.319 16152 16177 I Unity   : [SyncCheck] tick=55 checksum=78FEEA9E
+12-17 23:48:42.359 16152 16177 I Unity   : [SyncCheck] tick=56 checksum=711639AC
+12-17 23:48:42.385 16152 16177 I Unity   : [SyncCheck] tick=57 checksum=77B9A0E2
+12-17 23:48:42.421 16152 16177 I Unity   : [SyncCheck] tick=58 checksum=ACABAE8C
+12-17 23:48:42.454 16152 16177 I Unity   : [SyncCheck] tick=59 checksum=8D544D04
+12-17 23:48:42.486 16152 16177 I Unity   : [SyncCheck] tick=60 checksum=ABC215B0
+12-17 23:48:42.529 16152 16177 I Unity   : [SyncCheck] tick=61 checksum=F5BAF19F
+12-17 23:48:42.552 16152 16177 I Unity   : [SyncCheck] tick=62 checksum=B168905E
+12-17 23:48:42.585 16152 16177 I Unity   : [SyncCheck] tick=63 checksum=075074C7
+12-17 23:48:42.620 16152 16177 I Unity   : [SyncCheck] tick=64 checksum=E44A803F
+12-17 23:48:42.652 16152 16177 I Unity   : [SyncCheck] tick=65 checksum=5A93C38A
+12-17 23:48:42.692 16152 16177 I Unity   : [SyncCheck] tick=66 checksum=A978F45B
+12-17 23:48:42.719 16152 16177 I Unity   : [SyncCheck] tick=67 checksum=F97B41FE
+12-17 23:48:42.752 16152 16177 I Unity   : [SyncCheck] tick=68 checksum=53ED3A2E
+12-17 23:48:42.785 16152 16177 I Unity   : [SyncCheck] tick=69 checksum=05FBEF1C
+12-17 23:48:42.820 16152 16177 I Unity   : [SyncCheck] tick=70 checksum=5E0EC761
+12-17 23:48:42.859 16152 16177 I Unity   : [SyncCheck] tick=71 checksum=FBDD5CA9
+12-17 23:48:42.885 16152 16177 I Unity   : [SyncCheck] tick=72 checksum=7FD6552D
+12-17 23:48:42.919 16152 16177 I Unity   : [SyncCheck] tick=73 checksum=4A78B71E
+12-17 23:48:42.952 16152 16177 I Unity   : [SyncCheck] tick=74 checksum=36CEAD4B
+12-17 23:48:42.985 16152 16177 I Unity   : [SyncCheck] tick=75 checksum=591FFE92
+12-17 23:48:43.027 16152 16177 I Unity   : [SyncCheck] tick=76 checksum=08110AE7
+12-17 23:48:43.052 16152 16177 I Unity   : [SyncCheck] tick=77 checksum=70640B1D
+12-17 23:48:43.085 16152 16177 I Unity   : [SyncCheck] tick=78 checksum=745092F6
+12-17 23:48:43.119 16152 16177 I Unity   : [SyncCheck] tick=79 checksum=593EAC4D
+12-17 23:48:43.152 16152 16177 I Unity   : [SyncCheck] tick=80 checksum=B229496F
+12-17 23:48:43.192 16152 16177 I Unity   : [SyncCheck] tick=81 checksum=B9A32091
+12-17 23:48:43.220 16152 16177 I Unity   : [SyncCheck] tick=82 checksum=5E238E79
+12-17 23:48:43.252 16152 16177 I Unity   : [SyncCheck] tick=83 checksum=C719C4F0
+12-17 23:48:43.285 16152 16177 I Unity   : [SyncCheck] tick=84 checksum=4B1D91AD
+12-17 23:48:43.319 16152 16177 I Unity   : [SyncCheck] tick=85 checksum=39584B30
+12-17 23:48:43.359 16152 16177 I Unity   : [SyncCheck] tick=86 checksum=A50E8BB0
+12-17 23:48:43.385 16152 16177 I Unity   : [SyncCheck] tick=87 checksum=797252D5
+12-17 23:48:43.419 16152 16177 I Unity   : [SyncCheck] tick=88 checksum=6DD815BE
+12-17 23:48:43.452 16152 16177 I Unity   : [SyncCheck] tick=89 checksum=3683346E
+12-17 23:48:43.485 16152 16177 I Unity   : [SyncCheck] tick=90 checksum=712AD699
+12-17 23:48:43.527 16152 16177 I Unity   : [SyncCheck] tick=91 checksum=5DC7A40F
+12-17 23:48:43.552 16152 16177 I Unity   : [SyncCheck] tick=92 checksum=4550C837
+12-17 23:48:43.586 16152 16177 I Unity   : [SyncCheck] tick=93 checksum=1097622F
+12-17 23:48:43.619 16152 16177 I Unity   : [SyncCheck] tick=94 checksum=F2E0BD27
+12-17 23:48:43.652 16152 16177 I Unity   : [SyncCheck] tick=95 checksum=3C04729D
+12-17 23:48:43.692 16152 16177 I Unity   : [SyncCheck] tick=96 checksum=4D6978D4
+12-17 23:48:43.719 16152 16177 I Unity   : [SyncCheck] tick=97 checksum=EF3A6019
+12-17 23:48:43.752 16152 16177 I Unity   : [SyncCheck] tick=98 checksum=BA4645A4
+12-17 23:48:43.785 16152 16177 I Unity   : [SyncCheck] tick=99 checksum=3EE3850B
+12-17 23:48:43.819 16152 16177 I Unity   : [SyncCheck] tick=100 checksum=4BC44940

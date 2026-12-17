@@ -1,0 +1,32 @@
+M05 — muestras de perfil (BlueStacks Desktop, 1600x900, partida local 1v1)
+APK: builds/OpenEmpires-M05-20261217-231537.apk (SHA-256 8F4EA698526132EC1F26F30FC64556040E38564DBE86F8B762E4F87AEBABB531)
+Método: dumpsys SurfaceFlinger --timestats -clear -enable; espera de 20 s; -dump; -disable.
+Capa SurfaceView de com.openempires.game; PSS con dumpsys meminfo com.openempires.game.
+
+M01 base (referencia, builds/OpenEmpires-M01.apk)
+  [SyncCheck] Map=Albion Lowlands MapSeed=-1677133441 Players=2
+  averageFPS=30.330, totalFrames=603, droppedFrames=0
+  TOTAL PSS: 835827 KB
+
+M05 Medium (instalación limpia; tools/test-m05.ps1 -Reinstall -FpsSeconds 20)
+  [SyncCheck] Map=Albion Lowlands MapSeed=-1456412324 Players=2
+  [ValleyMap] Environment built profile=Medium seed=-1456412324 map=256x256 resources=2268 time=2251ms
+  averageFPS=30.254, totalFrames=599, droppedFrames=0
+  TOTAL PSS: 845443 KB
+  Captura y resumen completos en logs/captures/20261217-234601-m05/ y medium-summary.txt.
+
+M05 Low (actividad iniciada con --ei detail 0)
+  [SyncCheck] Map=Albion Lowlands MapSeed=1988785415 Players=2
+  [ValleyMap] Environment built profile=Low seed=1988785415 map=256x256 resources=2500 time=2193ms
+  averageFPS=30.228
+  TOTAL PSS: 941332 KB
+
+M05 High (actividad iniciada con --ei detail 2)
+  [SyncCheck] Map=Albion Lowlands MapSeed=-1857814295 Players=2
+  [ValleyMap] Environment built profile=High seed=-1857814295 map=256x256 resources=2209 time=2167ms
+  averageFPS=30.305
+  TOTAL PSS: 905843 KB
+
+Observación: el emulador entrega ~30,3 FPS también con M01; la muestra no mide la carga
+del arte. PSS de Low/High se tomó con semillas y estados de partida distintos, por lo que
+no es directamente comparable con Medium. No se probó en un teléfono ARM64 físico.

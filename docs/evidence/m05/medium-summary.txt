@@ -1,0 +1,11 @@
+﻿apk=C:\Users\Betto\Desktop\juego 3D\OpenEmpires\builds\OpenEmpires-M05-20261217-231537.apk
+package=com.openempires.game
+detail=-1
+seedLine=12-17 23:48:37.608 16152 16177 W Unity   : [SyncCheck] Map=Albion Lowlands MapSeed=-1456412324 Players=2 Teams=[0,1] 
+AI=[1]
+matchStarted=True
+fps=30.254
+frames=599
+dropped=0
+memory=TOTAL PSS:   845443            TOTAL RSS:   996460      TOTAL SWAP (KB):        0
+capture=C:\Users\Betto\Desktop\juego 3D\OpenEmpires\logs\captures\20261217-234601-m05

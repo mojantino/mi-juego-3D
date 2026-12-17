@@ -1,4 +1,42 @@
 # Piloto M02
+
+## M05 · Integración del entorno Valley en partidas jugables
+
+La integración vive en `Open Empires/Assets/Valley/Map/` y no requiere abrir ni copiar
+`ValleyM03.unity`. En ejecución, `ValleyMapOverlay` se registra con
+`RuntimeInitializeOnLoadMethod` (se niega a activarse si la escena contiene `ValleyPilot`),
+escucha `MapRenderer.MapInitialized` y sustituye el aspecto visual del mapa generado:
+
+- `ValleyMapMasks`: máscaras de suelo, profundidad de agua, sombra de contacto, caminos y
+  anillo de aldea derivadas de `MapData`, bases y `MapSeed`.
+- `ValleyMapArtCatalog`: carga tarjetas, texturas Talus, mallas, shaders y crea los 12
+  materiales; todos se registran para la niebla de guerra.
+- `ValleyMapResourceArt`: árboles 3D para madera y grupos Talus para comida, oro y piedra;
+  usa `ResourceNode.AttachArtVisual` y conserva los nodos de simulación.
+- `ValleyMapGroundCover` y `ValleyMapRocks`: capas de vegetación y salientes en lotes;
+  ningún collider nuevo ni escritura de tiles.
+- `ValleyMapProfile`: perfiles Bajo/Medio/Alto; Android usa Medio por defecto y acepta el
+  extra de actividad `detail=0/1/2`.
+- `FogOfWarRenderer`: activa `_FogActive` y asigna `_FogOfWarTex` a los materiales nuevos;
+  `MapRenderer.TreeMaterials` los publica para `GameSetup`.
+
+Los shaders del mapa están en `Assets/Valley/Resources/Shaders/Vale.shader` (nombre
+`Vale/Surface`) y `ValleyMapWater.shader` (nombre `Vale/MapWater`). Están ahí para que
+Unity los empaquete en Android; el primer APK de prueba los perdía porque ninguna escena
+los referenciaba. `Canopy.cs` comparte ahora `ValleyTreeFactory.cs` con las partidas
+reales; el piloto sigue usando los mismos materiales y la misma escena.
+
+Comandos:
+
+    powershell -ExecutionPolicy Bypass -File tools\preview-map.ps1 -Seed 42 -Profile 2 -Out map-final
+    powershell -ExecutionPolicy Bypass -File tools\test-m05.ps1 -Apk builds\OpenEmpires-M05-<marca>.apk -Reinstall -FpsSeconds 20
+    powershell -ExecutionPolicy Bypass -File tools\test-m05.ps1 -Detail 0
+    powershell -ExecutionPolicy Bypass -File tools\run-tests.ps1
+
+`preview-map.ps1` escribe `logs/map-<tag>-*.png` y `logs/map-<tag>-summary.txt`; el
+previsualizador de editor usa el mismo `ValleyMapOverlay.BuildForPreview`. El generador de
+mapas y sus tiles no se modificaron: siguen existiendo solo los lagos/estanques existentes,
+no ríos ni cascadas generados. Evidencia: `docs/evidence/m05/README.md`.
 MapGenerator alimenta MapData. MapRenderer usa SampleHeight por 8 y billboards. GameSimulation y la navegación consultan la cuadrícula. RTSCameraController usa ortográfica entre 5 y 40. Se conserva la malla para compartir alturas y máscara de paso. Mobile_RPAsset admite HDR, SRP Batcher, sombras principales 4096 con dos cascadas y distancia 95.
 
 

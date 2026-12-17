@@ -1,4 +1,27 @@
 # Inventario M02
+
+## M05 · Integración en partidas reales (17 Dic 2026)
+
+- `Assets/Valley/Map/ValleyMapOverlay.cs`: instalación automática, sustitución de terreno,
+  agua, recursos, vegetación, rocas y luz; volumen/URP de los perfiles.
+- `ValleyMapMasks.cs`: 512² de máscara de suelo (camino, bosque, orilla/roca, adoquín),
+  profundidad de agua, sombra de contacto, rutas y anillos de base.
+- `ValleyMapArtCatalog.cs`: catálogo en tiempo de ejecución de las tarjetas y texturas
+  Valley, mallas Talus (`Resources/Talus/Bed*`), `Vale/Surface`, `Vale/MapWater` y
+  materiales de terreno, roca, corteza, hoja, helecho, junco, brizna, hojarasca y mineral.
+  Registra 12 materiales para la niebla. No es un asset ScriptableObject.
+- `ValleyMapResourceArt.cs`: generación de árboles por nodo y modelos Talus de comida, oro
+  y piedra. `ValleyMapGroundCover.cs` y `ValleyMapRocks.cs`: vegetación y salientes en
+  lotes. `ValleyTreeFactory.cs`: fábrica de árboles compartida con `M03/Canopy.cs`.
+- `Assets/Valley/Resources/Shaders/Vale.shader`: shader del piloto generalizado con modo
+  de mapa y niebla de guerra. `ValleyMapWater.shader`: agua de lagos/estanques con
+  profundidad, espuma, reflejo y niebla.
+- `Assets/Valley/Editor/ValleyMapPreview.cs`: generación/preview de mapas y vistas
+  `base`, `base-close`, `wide`, `max`, `forest`, `water`, `cliff`; `tools/preview-map.ps1`.
+- `tools/test-m05.ps1`: instalación, partida local, captura y FPS/PSS en BlueStacks.
+- Se conservan los prefabs de recursos de `MapRenderer` y todos los nodos existentes;
+  no se añadieron prefabs de vegetación. Las texturas fuente y las tarjetas proceden de
+  `Resources/Valley` y `Resources/Talus`; no se duplican para M05.
 Origen local en Assets/Resources: GroundTiles, TreeSprites, BuildingSprites, ResourceSprites. Villager en Prefabs/Units. Blender 5.3 disponible, sin skills detectadas de Blender o Unity ni integración OhMyGame detectada.
 
 

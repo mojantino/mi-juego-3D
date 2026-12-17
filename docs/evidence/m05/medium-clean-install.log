@@ -1,0 +1,21 @@
+Success
+[m05] Installing C:\Users\Betto\Desktop\juego 3D\OpenEmpires\builds\OpenEmpires-M05-20261217-231537.apk
+Performing Streamed Install
+Success
+[m05] Launch with default profile
+[m05] Screenshot: C:\Users\Betto\Desktop\juego 3D\OpenEmpires\logs\captures\20261217-234601-m05\menu.png
+[m05] Screenshot: C:\Users\Betto\Desktop\juego 3D\OpenEmpires\logs\captures\20261217-234601-m05\match.png
+[m05] FPS=30.254 frames=599 dropped=0
+[m05] TOTAL PSS:   845443            TOTAL RSS:   996460      TOTAL SWAP (KB):        0
+[m05] apk=C:\Users\Betto\Desktop\juego 3D\OpenEmpires\builds\OpenEmpires-M05-20261217-231537.apk
+[m05] package=com.openempires.game
+[m05] detail=-1
+[m05] seedLine=12-17 23:48:37.608 16152 16177 W Unity   : [SyncCheck] Map=Albion Lowlands MapSeed=-1456412324 Players=2 Teams=[0,1] 
+AI=[1]
+[m05] matchStarted=True
+[m05] fps=30.254
+[m05] frames=599
+[m05] dropped=0
+[m05] memory=TOTAL PSS:   845443            TOTAL RSS:   996460      TOTAL SWAP (KB):        0
+[m05] capture=C:\Users\Betto\Desktop\juego 3D\OpenEmpires\logs\captures\20261217-234601-m05
+[m05] Capture: C:\Users\Betto\Desktop\juego 3D\OpenEmpires\logs\captures\20261217-234601-m05

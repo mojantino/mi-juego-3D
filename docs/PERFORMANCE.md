@@ -1,4 +1,25 @@
 # Rendimiento
+
+## M05 · Integración en partidas reales (17 Dic 2026)
+
+BlueStacks Desktop 1600 × 900, partida local 1v1, perfil por defecto Medio salvo indicación.
+Cada muestra: `dumpsys SurfaceFlinger --timestats -clear -enable`, 20 s, `-dump`, capa
+SurfaceView de `com.openempires.game`, y `dumpsys meminfo` inmediatamente después. La
+instalación de M05 fue limpia. El APK M01 se midió por separado como referencia.
+
+| Muestra | Semilla | Perfil | FPS medios | Fotogramas | PSS KB |
+|---|---:|---|---:|---:|---:|
+| M01 (referencia) | -1677133441 | — | 30,330 | 603 | 835 827 |
+| M05 | -1456412324 | Medio | 30,254 | 599 | 845 443 |
+| M05 | 1988785415 | Bajo (`detail=0`) | 30,228 | — | 941 332 |
+| M05 | -1857814295 | Alto (`detail=2`) | 30,305 | — | 905 843 |
+
+El emulador entrega ~30,3 FPS también con M01, por lo que las diferencias entre perfiles
+no miden la carga del arte. La muestra limpia M05 usa ~10 MB más de PSS que M01; las
+muestras Bajo/Alto se tomaron con otras semillas y estados de partida, por lo que su PSS no
+es comparable directamente. No se midió un teléfono ARM64 físico; el coste real de la
+proyección triplanar, los LOD y las tarjetas queda pendiente en hardware real. Detalles y
+limitaciones en `evidence/m05/README.md`.
 BlueStacks 1600x900, M01 1v1 local, captura evidence/m02/M01.png. SurfaceFlinger --timestats de SurfaceView durante el inicio de la partida, 170 frames, media 30.141 FPS. dumpsys meminfo TOTAL PSS 886341 KB. Muestra corta. El piloto sin simulación ni HUD tendrá otra carga.
 
 Editor terrain, five Camera.Render calls plus readback 31 ms, not player FPS.
