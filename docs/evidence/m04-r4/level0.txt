@@ -1,0 +1,16 @@
+12-17 21:27:20.254 11667 11691 E Unity   : java.lang.ClassNotFoundException: Didn't find class "com.google.android.play.core.assetpacks.AssetPackManager" on path: DexPathList[[zip file "/data/app/~~FhBeIaeGBmoigbgl2xXs7g==/com.mojantino.valle-6Z2K9GfBahBVomAoWUFRyg==/base.apk"],nativeLibraryDirectories=[/data/app/~~FhBeIaeGBmoigbgl2xXs7g==/com.mojantino.valle-6Z2K9GfBahBVomAoWUFRyg==/lib/arm64, /data/app/~~FhBeIaeGBmoigbgl2xXs7g==/com.mojantino.valle-6Z2K9GfBahBVomAoWUFRyg==/base.apk!/lib/arm64-v8a, /system/lib64]]
+12-17 21:27:20.857 11667 11691 D Unity   : Created framebuffer: resolution[1600x900], rgba[8/8/8/8], depth+stencil[24/8], samples[0] 
+12-17 21:27:21.570 11667 11691 W Unity   : Orientation Listener cannot detect orientation.
+12-17 21:27:23.524 11667 11691 I Unity   : Valley texture BuildingSprites/TownCenter 2048x2048 ASTC_6x6 mip=12 filter=Bilinear aniso=1
+12-17 21:27:23.531 11667 11691 I Unity   : Valley texture BuildingSprites/EnglishHouseFeudal 2048x2048 ASTC_6x6 mip=12 filter=Bilinear aniso=1
+12-17 21:27:23.538 11667 11691 I Unity   : Valley texture BuildingSprites/EnglishHouseDarkAge 2048x2048 ASTC_6x6 mip=12 filter=Bilinear aniso=1
+12-17 21:27:23.562 11667 11691 I Unity   : Valley texture ResourceSprites/Gold_Deposit_B1 2048x2048 ASTC_6x6 mip=12 filter=Bilinear aniso=1
+12-17 21:27:23.571 11667 11691 I Unity   : Valley texture ResourceSprites/Stone_Deposit1 2048x2048 ASTC_6x6 mip=12 filter=Bilinear aniso=1
+12-17 21:27:23.608 11667 11691 I Unity   : Valley ready Low 1600x900
+12-17 21:27:29.586 11667 11691 I Unity   : Valley timing CPU 126 16,667 ms main 6,708 ms GPU 126 10,401 ms
+12-17 21:27:33.744 11667 11691 I Unity   : Valley timing CPU 240 17,341 ms main 7,659 ms GPU 240 11,975 ms
+12-17 21:27:37.776 11667 11691 I Unity   : Valley timing CPU 240 16,794 ms main 6,573 ms GPU 240 10,851 ms
+12-17 21:27:41.785 11667 11691 I Unity   : Valley timing CPU 240 16,698 ms main 6,413 ms GPU 240 10,342 ms
+12-17 21:27:45.785 11667 11691 I Unity   : Valley timing CPU 240 16,667 ms main 6,398 ms GPU 240 10,323 ms
+12-17 21:27:49.936 11667 11691 I Unity   : Valley timing CPU 240 17,291 ms main 6,884 ms GPU 240 11,817 ms
+           TOTAL PSS:   604723            TOTAL RSS:   741680      TOTAL SWAP (KB):        0

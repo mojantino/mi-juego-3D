@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valle del Fresno · M04 R3 y M04 R4</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:3vw;background:#142421;color:#f6efd9;max-width:1680px;font:16px/1.5 system-ui}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font:normal clamp(27px,4vw,48px) Georgia;margin:.2em 0}
+select{font:inherit;color:inherit;background:#203731;border:1px solid #76968c;border-radius:6px;padding:.5em}
+figure{margin:1em 0;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:8px;--cut:50%}
+img{display:block;width:100%;position:absolute;inset:0}
+#before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+figure:after{content:"";position:absolute;left:var(--cut);height:100%;border-left:2px solid #fff4d5;pointer-events:none}
+input{width:100%;margin:0 0 1em;accent-color:#e4ba76;cursor:ew-resize}
+p{color:#b4ccc2;margin:.4em 0}
+b{color:#e4ba76}
+</style>
+<header><h1>Valle del Fresno</h1>
+<select aria-label="Vista comparada" id="level"><option value="0">Android · Bajo</option><option value="1">Android · Medio</option><option value="2" selected>Android · Alto</option><option value="editor">Unity · General</option><option value="rocks">Unity · Pared</option><option value="forest">Unity · Bosque</option><option value="water">Unity · Orilla</option></select></header>
+<p>Valle del Fresno · 1600 × 900 · Elige una vista y mueve la barra</p>
+<figure id="frame"><img id="after" alt="M04 R4"><img id="before" alt="M04 R3"></figure>
+<input type="range" min="0" max="100" value="50" aria-label="Porcentaje visible de M04 R3" id="slider">
+<footer><b>M04 R3 · Naturalización</b><span>Desliza para comparar</span><b>M04 R4 · Geología</b></footer>
+<script>
+const byId=id=>document.getElementById(id);
+function loadProfile(){
+ const v=byId('level').value;
+ const file=(/^[012]$/.test(v)?'level'+v:v)+'.png';
+ byId('after').src=file;
+ byId('before').src='../m04-r3/'+file;
+}
+byId('level').onchange=loadProfile;
+byId('slider').oninput=e=>byId('frame').style.setProperty('--cut',e.target.value+'%');
+loadProfile();
+</script>
+</html>
+
+
+

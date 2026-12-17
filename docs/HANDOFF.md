@@ -1,3 +1,13 @@
+# M04 R4 · Cantera y pradera · 17 de diciembre de 2026
+
+Versión actual sobre 7da1aa7. Biblioteca y laboratorio en 3a02f86 e integración en d83bca5. [Comparador](evidence/m04-r4/comparar.html), [laboratorio](evidence/m04-r4/lab/index.html) e [informe](evidence/m04-r4/README.md). Abrir los HTML desde disco. El original de Blender está en art/Talus/Quarry.blend. Las instrucciones para regenerar se encuentran en ASSET_INVENTORY.md.
+
+APK builds/OpenEmpires-M04-20261217-211951.apk, 180149706 bytes, com.mojantino.valle, SHA-256 81BC27E06D96522CCF42B6DDB37A0B37507F16404D0A3A5A0EABCBB8A0ADA8ED. Los seis APK anteriores están intactos. Unity 6000.5.9f1, 0 errores y 5 avisos. EditMode 17/17. Instalación limpia y confirmación visual en BlueStacks. Los mensajes de AssetPackManager y orientación siguen presentes.
+
+ValleyM03.unity sigue siendo el piloto. Las pruebas aisladas de QuarryLab.unity precedieron a la integración. Los módulos de Quarry.cs sustituyen visualmente a CliffFace. Sward.cs agrupa la hierba por sectores. Vale.shader usa tres mapas compartidos y Current.shader reduce la espuma de borde. Se conservaron las mallas antiguas, la simulación, los controles y la composición.
+
+Media de dos pasadas de 20 segundos por perfil a 1600 × 900 con cámara fija. Bajo 59,45 FPS, Medio 53,95 y Alto 52,88. Gestos y animación validados. Siguiente paso recomendado para DeepSeek Harness, aislar en un teléfono ARM64 el coste de las briznas y de la proyección triplanar, comparando con y sin instrumentación. Revisar juntas verticales en zoom cercano antes de llevar la biblioteca a partidas.
+
 # M04 R3 · Naturalización · 17 de diciembre de 2026
 
 Estado actual sobre DeepSeek 06a44b4 (m04-art-pass-r2). Cambios locales d857922, 22996ff y cca6af4. Se conserva ValleyM03.unity y el paquete com.mojantino.valle. Sin cambios de arquitectura, personajes, simulación ni controles. El APK de desarrollo builds/OpenEmpires-M04-20261217-205008.apk ocupa 180150758 bytes y tiene SHA-256 AA3188F8DF0BFDC71065330BFEE805CEC3CFEF6DF715AB6E1C4497F805C1F6EC. Los cinco APK anteriores siguen intactos.
@@ -258,5 +268,3 @@ Notes:
 4. Native keyboard support for name/chat fields; touch-friendly UI sizes if needed.
 5. Triage the 75 build warnings, profile memory/FPS, test Vulkan vs GLES3.
 6. Online multiplayer on Android (only if desired) and release signing/CI.
-R4 · Laboratorio separado en Assets/Scenes/QuarryLab.unity. Original art/Talus/Quarry.blend. Las primeras dos pasadas de laboratorio (73 y 71 ms por cinco renders con lectura) revelan un patrón cuadriculado en la roca que se corregirá antes de publicar el APK.
-R4 · Integración en ValleyM03.unity mediante el código de ValleyPilot. Tercera y cuarta pasadas de 90 y 82 ms por cinco renders y lectura. Rehorneado del relieve, semienterrado de la ladera superior y ajuste de cornisas. En compilación Android.

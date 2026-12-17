@@ -1,0 +1,15 @@
+12-17 21:29:42.442 12131 12156 E Unity   : java.lang.ClassNotFoundException: Didn't find class "com.google.android.play.core.assetpacks.AssetPackManager" on path: DexPathList[[zip file "/data/app/~~FhBeIaeGBmoigbgl2xXs7g==/com.mojantino.valle-6Z2K9GfBahBVomAoWUFRyg==/base.apk"],nativeLibraryDirectories=[/data/app/~~FhBeIaeGBmoigbgl2xXs7g==/com.mojantino.valle-6Z2K9GfBahBVomAoWUFRyg==/lib/arm64, /data/app/~~FhBeIaeGBmoigbgl2xXs7g==/com.mojantino.valle-6Z2K9GfBahBVomAoWUFRyg==/base.apk!/lib/arm64-v8a, /system/lib64]]
+12-17 21:29:43.038 12131 12156 D Unity   : Created framebuffer: resolution[1600x900], rgba[8/8/8/8], depth+stencil[24/8], samples[0] 
+12-17 21:29:43.741 12131 12156 W Unity   : Orientation Listener cannot detect orientation.
+12-17 21:29:45.847 12131 12156 I Unity   : Valley texture BuildingSprites/TownCenter 2048x2048 ASTC_6x6 mip=12 filter=Bilinear aniso=1
+12-17 21:29:45.854 12131 12156 I Unity   : Valley texture BuildingSprites/EnglishHouseFeudal 2048x2048 ASTC_6x6 mip=12 filter=Bilinear aniso=1
+12-17 21:29:45.860 12131 12156 I Unity   : Valley texture BuildingSprites/EnglishHouseDarkAge 2048x2048 ASTC_6x6 mip=12 filter=Bilinear aniso=1
+12-17 21:29:45.885 12131 12156 I Unity   : Valley texture ResourceSprites/Gold_Deposit_B1 2048x2048 ASTC_6x6 mip=12 filter=Bilinear aniso=1
+12-17 21:29:45.898 12131 12156 I Unity   : Valley texture ResourceSprites/Stone_Deposit1 2048x2048 ASTC_6x6 mip=12 filter=Bilinear aniso=1
+12-17 21:29:45.928 12131 12156 I Unity   : Valley ready High 1600x900
+12-17 21:29:52.484 12131 12156 I Unity   : Valley timing CPU 140 19,117 ms main 8,391 ms GPU 140 13,652 ms
+12-17 21:29:56.961 12131 12156 I Unity   : Valley timing CPU 240 18,618 ms main 8,182 ms GPU 240 13,323 ms
+12-17 21:30:01.490 12131 12156 I Unity   : Valley timing CPU 240 18,916 ms main 8,229 ms GPU 240 13,518 ms
+12-17 21:30:06.078 12131 12156 I Unity   : Valley timing CPU 240 19,128 ms main 8,391 ms GPU 240 13,712 ms
+12-17 21:30:10.784 12131 12156 I Unity   : Valley timing CPU 240 19,599 ms main 8,516 ms GPU 240 14,100 ms
+           TOTAL PSS:   630157            TOTAL RSS:   767112      TOTAL SWAP (KB):        0

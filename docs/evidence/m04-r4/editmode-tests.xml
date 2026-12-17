@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="17" result="Passed" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-17 20:30:47Z" end-time="2026-12-17 20:30:48Z" duration="0,6657271">
+  <test-suite type="TestSuite" id="1000" name="Open Empires" fullname="Open Empires" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-17 20:30:47Z" end-time="2026-12-17 20:30:48Z" duration="0.665727" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1022" name="OpenEmpires.EditModeTests.dll" fullname="C:/Users/Betto/Desktop/juego 3D/OpenEmpires/Open Empires/Library/ScriptAssemblies/OpenEmpires.EditModeTests.dll" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-17 20:30:47Z" end-time="2026-12-17 20:30:48Z" duration="0.653174" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="34720" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1023" name="OpenEmpires" fullname="OpenEmpires" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-17 20:30:47Z" end-time="2026-12-17 20:30:48Z" duration="0.652147" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1024" name="Tests" fullname="OpenEmpires.Tests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-17 20:30:47Z" end-time="2026-12-17 20:30:48Z" duration="0.651614" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1002" name="FormationFacingTests" fullname="OpenEmpires.Tests.FormationFacingTests" classname="OpenEmpires.Tests.FormationFacingTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-17 20:30:47Z" end-time="2026-12-17 20:30:47Z" duration="0.589325" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1003" name="GroupedFacingFormation_KeepsDestinationAtCentroid" fullname="OpenEmpires.Tests.FormationFacingTests.GroupedFacingFormation_KeepsDestinationAtCentroid" methodname="GroupedFacingFormation_KeepsDestinationAtCentroid" classname="OpenEmpires.Tests.FormationFacingTests" runstate="Runnable" seed="255196568" result="Passed" start-time="2026-12-17 20:30:47Z" end-time="2026-12-17 20:30:47Z" duration="0.023415" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="GroupedFacingFormation_PutsEarlierGroupsInFront" fullname="OpenEmpires.Tests.FormationFacingTests.GroupedFacingFormation_PutsEarlierGroupsInFront" methodname="GroupedFacingFormation_PutsEarlierGroupsInFront" classname="OpenEmpires.Tests.FormationFacingTests" runstate="Runnable" seed="1993281036" result="Passed" start-time="2026-12-17 20:30:47Z" end-time="2026-12-17 20:30:47Z" duration="0.007722" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="GroupedFacingFormation_RotatesRowsWithFacingDirection" fullname="OpenEmpires.Tests.FormationFacingTests.GroupedFacingFormation_RotatesRowsWithFacingDirection" methodname="GroupedFacingFormation_RotatesRowsWithFacingDirection" classname="OpenEmpires.Tests.FormationFacingTests" runstate="Runnable" seed="357278203" result="Passed" start-time="2026-12-17 20:30:47Z" end-time="2026-12-17 20:30:47Z" duration="0.001060" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="MovementArrival_CommitsRequestedFacingToSimulation" fullname="OpenEmpires.Tests.FormationFacingTests.MovementArrival_CommitsRequestedFacingToSimulation" methodname="MovementArrival_CommitsRequestedFacingToSimulation" classname="OpenEmpires.Tests.FormationFacingTests" runstate="Runnable" seed="1447635543" result="Passed" start-time="2026-12-17 20:30:47Z" end-time="2026-12-17 20:30:47Z" duration="0.018026" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="SingleUnitFacingMove_UsesUnitSpeedAndAdvances" fullname="OpenEmpires.Tests.FormationFacingTests.SingleUnitFacingMove_UsesUnitSpeedAndAdvances" methodname="SingleUnitFacingMove_UsesUnitSpeedAndAdvances" classname="OpenEmpires.Tests.FormationFacingTests" runstate="Runnable" seed="1090301553" result="Passed" start-time="2026-12-17 20:30:47Z" end-time="2026-12-17 20:30:47Z" duration="0.512414" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SyncCheck] tick=0 PRE-CMD=D1D08F91 cmds=1
+[SyncCheck] tick=0 POST-CMD=D1D08F92
+[SyncCheck] tick=0 PRE-AI-EXEC=D1D08F92 aiCmds=0
+[SyncCheck] INIT tick=1 checksum=EE54AB69 systemDetail=D1D08F92,D204B3DB,D204B3DB,D204B3DB,D204B3DB,D204B3DB,D204B3DB,D204B3DB,D204B3DB
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1008" name="UnitAttackVisualAnimatorTests" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-17 20:30:47Z" end-time="2026-12-17 20:30:48Z" duration="0.059774" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1009" name="Constructor_SeparatesVisualsFromSelectionRing" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.Constructor_SeparatesVisualsFromSelectionRing" methodname="Constructor_SeparatesVisualsFromSelectionRing" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" seed="414121505" result="Passed" start-time="2026-12-17 20:30:47Z" end-time="2026-12-17 20:30:47Z" duration="0.011648" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="MountedCharge_LowersLanceIntoChargePose" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.MountedCharge_LowersLanceIntoChargePose" methodname="MountedCharge_LowersLanceIntoChargePose" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" seed="124641814" result="Passed" start-time="2026-12-17 20:30:47Z" end-time="2026-12-17 20:30:47Z" duration="0.004930" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1010" name="SpearAttack_AnimatesWeaponWithoutMovingUnitRoot" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.SpearAttack_AnimatesWeaponWithoutMovingUnitRoot" methodname="SpearAttack_AnimatesWeaponWithoutMovingUnitRoot" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" seed="693940729" result="Passed" start-time="2026-12-17 20:30:47Z" end-time="2026-12-17 20:30:47Z" duration="0.001712" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1021" name="WeaponPrefab_CreatesAttackPivot" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.WeaponPrefab_CreatesAttackPivot" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-17 20:30:47Z" end-time="2026-12-17 20:30:48Z" duration="0.038750" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1012" name="WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Spearman.prefab&quot;,1)" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Spearman.prefab&quot;,1)" methodname="WeaponPrefab_CreatesAttackPivot" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" seed="1297490282" result="Passed" start-time="2026-12-17 20:30:47Z" end-time="2026-12-17 20:30:47Z" duration="0.009895" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1013" name="WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Archer.prefab&quot;,2)" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Archer.prefab&quot;,2)" methodname="WeaponPrefab_CreatesAttackPivot" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" seed="601580843" result="Passed" start-time="2026-12-17 20:30:47Z" end-time="2026-12-17 20:30:47Z" duration="0.002733" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1014" name="WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Horseman.prefab&quot;,3)" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Horseman.prefab&quot;,3)" methodname="WeaponPrefab_CreatesAttackPivot" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" seed="1584696376" result="Passed" start-time="2026-12-17 20:30:47Z" end-time="2026-12-17 20:30:47Z" duration="0.002680" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1015" name="WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/ManAtArms.prefab&quot;,6)" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/ManAtArms.prefab&quot;,6)" methodname="WeaponPrefab_CreatesAttackPivot" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" seed="943461691" result="Passed" start-time="2026-12-17 20:30:47Z" end-time="2026-12-17 20:30:48Z" duration="0.004205" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1016" name="WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Knight.prefab&quot;,7)" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Knight.prefab&quot;,7)" methodname="WeaponPrefab_CreatesAttackPivot" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" seed="1381956953" result="Passed" start-time="2026-12-17 20:30:48Z" end-time="2026-12-17 20:30:48Z" duration="0.005620" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1017" name="WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Crossbowman.prefab&quot;,8)" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Crossbowman.prefab&quot;,8)" methodname="WeaponPrefab_CreatesAttackPivot" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" seed="1781615347" result="Passed" start-time="2026-12-17 20:30:48Z" end-time="2026-12-17 20:30:48Z" duration="0.002864" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1018" name="WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Longbowman.prefab&quot;,10)" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Longbowman.prefab&quot;,10)" methodname="WeaponPrefab_CreatesAttackPivot" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" seed="788731885" result="Passed" start-time="2026-12-17 20:30:48Z" end-time="2026-12-17 20:30:48Z" duration="0.001998" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1019" name="WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Gendarme.prefab&quot;,11)" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Gendarme.prefab&quot;,11)" methodname="WeaponPrefab_CreatesAttackPivot" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" seed="1514925910" result="Passed" start-time="2026-12-17 20:30:48Z" end-time="2026-12-17 20:30:48Z" duration="0.002190" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1020" name="WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Landsknecht.prefab&quot;,12)" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Landsknecht.prefab&quot;,12)" methodname="WeaponPrefab_CreatesAttackPivot" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" seed="1004647639" result="Passed" start-time="2026-12-17 20:30:48Z" end-time="2026-12-17 20:30:48Z" duration="0.001970" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: C:/Users/Betto/AppData/LocalLow/OpenEmpires/Open Empires\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -42,3 +42,7 @@ Prioridades artísticas abiertas: reducir el aspecto de lámina en la caída con
 El cruce sigue siendo el espacio más despejado. El bosque se abre a la izquierda y en primer término para que se lean las raíces, la madera caída y los rebrotes. Se agrupan tonos de otoño entre masas de oliva. La orilla intercala zonas de grava vista, juncos y tramos de tierra. El turquesa se oscurece en profundidad. Se reservan los blancos para la caída, las rompientes y las pequeñas flores. Se mantiene la escala de edificios y unidades.
 
 La [serie de capturas](evidence/m04-r3/) muestra el ajuste desde la cámara del piloto. Frente al boceto quedan diferencias en el recorte de las ramas, los planos diagonales de la pared y la transición de la cortina de agua a la espuma.
+
+## M04 R4 · Acantilado
+
+Se dio prioridad a las fracturas verticales y a las cornisas dispares. La segunda revisión rompió las líneas de la piedra y el ajuste final hundió la capa superior para evitar una losa continua. La parte húmeda del cauce deja leer la grava y las plantas crecen en masas a los lados del camino. Persisten algunas aristas demasiado rectas y copas que revelan su construcción en planos al acercarse. [Comparar con R3](evidence/m04-r4/comparar.html).
