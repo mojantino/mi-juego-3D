@@ -91,13 +91,14 @@ public partial class ValleyPilot
     partial void Populate()
     {
         int quality=(int)detail;
-        for(int j=0;j<175;j++)
+        if(refined) Escarpment();
+        else for(int j=0;j<175;j++)
         {
             float x=Range(-23f,23f),z=Range(6.7f,12f);
             if(Bank(x,z)<1.17f) continue;
             Boulder(Point(x,z),Range(.78f,2.1f),Range(.04f,.68f));
         }
-        for(int j=0;j<124;j++)
+        if(!refined) for(int j=0;j<124;j++)
         {
             float z=Range(-20f,20f),x=Channel(z)+(value<.5f?-1:1)*(Width(z)+Range(-.55f,.52f));
             if(z>6 && z<10) continue;
@@ -117,6 +118,7 @@ public partial class ValleyPilot
         for(int j=0;j<3600+quality*3200;j++)
         {
             float x=Range(-21f,21f),z=Range(-17f,15f);
+            if(refined && Abs(x)<3 && Abs(z)<2.5f) continue;
             if(Road(x,z)<.81f || Bank(x,z)<.35f || Noise(x*.62f,z*.62f)<.38f) continue;
             float size=Range(.12f,.43f)*(Bank(x,z)<1.3f?2:1);
             Color c=Tint(value<.3f?"d2c658":"94b641");
@@ -136,7 +138,7 @@ public partial class ValleyPilot
             for(int k=0;k<8;k++) crowns.Card(p,Radial(k+PI*.5f)*.1f,Up*.35f+Radial(k)*.6f,Tint("79ae48"));
         }
         Show(wood.Bake("Bark"),Paint(ground.GetTexture("_Loam"),1));
-        Show(rock.Bake("Schist"),Paint(ground.GetTexture("_Stone"),1));
+        if(!refined) Show(rock.Bake("Schist"),Paint(ground.GetTexture("_Stone"),1));
         Show(crowns.Bake("Grove"),Paint(Spray(false),2));
         Show(herbs.Bake("Sedges"),Paint(Spray(true),2));
         Landmark("BuildingSprites/TownCenter",-5,.6f,6.6f);

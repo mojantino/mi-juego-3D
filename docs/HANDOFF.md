@@ -204,3 +204,4 @@ Notes:
 5. Triage the 75 build warnings, profile memory/FPS, test Vulkan vs GLES3.
 6. Online multiplayer on Android (only if desired) and release signing/CI.
 M03.1 Canopy.cs y Vale.shader. Doce variantes, dos LOD, instancing habilitado. Primer render 67 ms para cinco vistas y lectura. Corregir ápices que atraviesan la copa, estratos y cascada.
+M03.2 Blender 5.3 con tools/sculpt-crags.py produjo art/m03/Gneiss.blend y seis OBJ de 266 triángulos. Gneiss.cs y Vale.shader. Vista de estratos 100 ms. Bajar el contraste repetitivo y corregir roca flotante en el salto.

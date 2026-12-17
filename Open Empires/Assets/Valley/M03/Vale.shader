@@ -35,7 +35,7 @@ Shader "Vale/Surface"
         half3 dirt=tex2D(_Stone,p*.34).rgb;
         half3 leaf=tex2D(_Loam,p*.28).rgb;
         half dry=tex2D(_MainTex,p*.057).g;
-        base=grass*lerp(half3(.56,1,.62),half3(1.42,1.1,.68),saturate(dry*2));
+        base=grass*lerp(half3(.42,.89,.54),half3(1.32,1.1,.72),saturate(dry*2));
         base=lerp(base,leaf*.68,i.c.g*.57);
         half3 trail=dirt*half3(1.25,1,.78);
         half2 bump=tex2D(_NormalTile,p*.31).rg-.5;
@@ -44,17 +44,35 @@ Shader "Vale/Surface"
         half2 q=abs(frac(grid)-.5);
         half stone=1-smoothstep(.35,.52,length(q*q)*2);
         trail=lerp(trail,lerp(dirt*.44,half3(.39,.32,.28)*(.67+dirt.g),stone),i.c.a);
-        base=lerp(base,trail,i.c.r);
+        base=lerp(base,trail,saturate(i.c.r+(bump.x+bump.y)*i.c.r*(1-i.c.r)*2));
         n=normalize(n+half3(bump.x,0,bump.y)*.46);
         base=lerp(base,lerp(dirt*1.55,dirt*.46,smoothstep(.55,1,i.c.b)),i.c.b);
         base=lerp(base,tex2D(_Stone,float2(p.x,i.world.y)*.34).rgb*half3(.61,.74,.85),smoothstep(.19,.62,1-n.y));
     }
+    else if(_Kind==4)
+    {
+        float3 w=i.world;
+        float2 wall=float2(w.x*.72+w.z*.69,w.y+.16*w.x-.08*w.z);
+        half3 grit=tex2D(_MainTex,wall*.45).rgb;
+        half3 grain=tex2D(_NormalTile,wall*.29).rgb;
+        float layer=wall.y*2.7+.34*grain.b+.27*sin(w.x*2.1+w.z);
+        float edge=abs(frac(layer)-.5);
+        half seam=1-smoothstep(.02,.095,edge);
+        half joints=1-smoothstep(.006,.036,abs(frac(w.x*.78+w.z*.54+w.y*.21+.095*grain.r)-.5));
+        half3 granite=lerp(half3(.145,.116,.107),half3(.52,.435,.346),saturate(grit.g*1.28+grain.b*.42));
+        granite*=1-.38*seam-.36*joints;
+        half moss=smoothstep(.59,.94,n.y+.48*(grain.b-.5)+.22*sin(w.x+w.z));
+        base=lerp(granite,tex2D(_Loam,w.xz*.58).rgb*half3(.59,.78,.62),moss*.87);
+        n=normalize(n+half3(grain.r-.5,-seam*.25,grain.g-.5)*.49);
+        half roughness=.56+.38*grain.b;
+        base+=.072*pow(saturate(dot(n,normalize(half3(-.4,.85,-.6)))),lerp(24,5,roughness));
+    }
     else if(_Kind>=2) clip(tex.a-(_Kind==3?.76:.43));
     Light sun=GetMainLight(TransformWorldToShadowCoord(i.world));
     if(_Kind==2) n=normalize(half3(n.x*.56,1,n.z*.52)); if(_Kind==3) n=half3(0,1,0); half lit=saturate(dot(n,sun.direction))*sun.shadowAttenuation;
-    half3 result=base*(half3(.36,.41,.49)+sun.color*lit);
+    half3 result=base*(half3(.29,.34,.43)+sun.color*lit);
     if(_Kind==0) result*=(1-.24*smoothstep(.24,.83,i.c.g))*(1-tex2D(_Shade,i.uv/64+.5).r);
-    return half4(lerp(result,half3(.38,.44,.53),.14*smoothstep(5,22,i.world.z)),1);
+    return half4(lerp(result,half3(.38,.44,.53),.11*smoothstep(5,22,i.world.z)),1);
  }
  ENDHLSL
  Pass {
@@ -75,7 +93,7 @@ Shader "Vale/Surface"
  #pragma multi_compile_instancing
  #pragma vertex vert
  #pragma fragment shadow
- half4 shadow(V i):SV_Target {if(_Kind>=2) clip(tex2D(_MainTex,i.uv).a-.43); return 0;}
+ half4 shadow(V i):SV_Target {if(_Kind==2||_Kind==3) clip(tex2D(_MainTex,i.uv).a-.43); return 0;}
  ENDHLSL
  }
  }

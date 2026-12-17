@@ -24,6 +24,16 @@ public static class ValleyPreview
             if (!pilot || !pilot.surface || !pilot.air || !pilot.water || !pilot.villager)
                 throw new InvalidDataException("Valley scene has missing references.");
 
+            if(M03 && (pilot.crags==null || pilot.crags.Length==0))
+            {
+                pilot.crags=new Mesh[6];
+                for(int i=0;i<6;i++)
+                {
+                    var model=AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Valley/M03/Gneiss{i}.obj");
+                    pilot.crags[i]=model.GetComponentInChildren<MeshFilter>().sharedMesh;
+                }
+                EditorSceneManager.SaveScene(pilot.gameObject.scene);
+            }
             QualitySettings.SetQualityLevel(0);
             var cam = pilot.Generate();
             var map = pilot.Map;

@@ -67,7 +67,7 @@ public partial class ValleyPilot
         var crown=new ValleyBatch();
         Vector3 fork=Up*.34f+Radial(variant)*.038f;
         stems.Limb(-Up*.04f,fork,.065f,.038f,trunk);
-        stems.Limb(fork,Up*.98f,.039f,.006f,trunk);
+        stems.Limb(fork,Up*(fir?.88f:.76f),.039f,.006f,trunk);
         if(!cheap) for(int j=0;j<6;j++)
             stems.Limb(Up*.11f,Radial(j*2.4f)*Range(.13f,.24f)-Up*.027f,.036f,.009f,trunk,5);
         int count=fir?45:23;
@@ -89,14 +89,14 @@ public partial class ValleyPilot
             else
             {
                 float w=(species==0?.32f:.24f)*spread*S(1,.48f,t);
-                var center=Up*(.44f+.49f*t)+outwards*w;
+                var center=Up*(.425f+.51f*t)+outwards*w;
                 if(cheap && j%3==0) continue;
                 if(!cheap) stems.Limb(fork,center,.018f,.004f,trunk,4);
                 for(int k=0;k<(cheap?2:4);k++)
                 {
                     float phi=a+k*1.57f;
-                    var slope=(Up*.75f+Radial(phi)*.81f)*(cheap?.37f:.31f);
-                    crown.Card(center-slope*.39f,Radial(phi+PI*.5f)*(cheap?.224f:.19f),slope,leaf*(.65f+.74f*t));
+                    var slope=(Up*.75f+Radial(phi)*.81f)*(cheap?.37f:.35f);
+                    crown.Card(center-slope*.39f,Radial(phi+PI*.5f)*(cheap?.224f:.19f),slope,leaf*(.52f+.79f*t));
                 }
             }
         }
