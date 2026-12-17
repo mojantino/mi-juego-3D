@@ -4,7 +4,7 @@ using static UnityEngine.Mathf;
 public partial class ValleyPilot
 {
     // Five tileable octaves. RG stores the signed slope and B the foam density.
-    static Texture2D FlowNormals()
+    public static Texture2D FlowNormals()
     {
         const int n=256;
         var field=new float[n*n];

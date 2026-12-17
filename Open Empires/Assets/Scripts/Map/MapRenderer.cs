@@ -42,8 +42,32 @@ namespace OpenEmpires
             11, 11, 11, 11, 11, 11, 11, 11, // Pine1 x8
         };
         private Material[] treeMaterials;
-        public Material[] TreeMaterials => treeMaterials;
+        private readonly List<Material> environmentMaterials = new List<Material>();
+
+        // When the Valley map-art overlay is active it owns the terrain, water,
+        // trees, rocks and ground cover, and registers every material that
+        // samples the fog-of-war texture here. GameSetup can then hand those
+        // materials the fog texture without knowing about the overlay.
+        public Material[] TreeMaterials => environmentMaterials.Count > 0 ? environmentMaterials.ToArray() : treeMaterials;
+        public Material[] LegacyTreeMaterials => treeMaterials;
         private Transform billboardContainer;
+        public Transform BillboardContainer => billboardContainer;
+        public MapData MapData => cachedMapData;
+        public int MapSeed { get; private set; }
+        public Vector2Int[] PlayerBases { get; private set; }
+
+        /// <summary>Fired once per generated map, after the legacy visual pass and before GameSetup builds the fog overlay.</summary>
+        public event System.Action<MapRenderer, MapData, Vector2Int[], int> MapInitialized;
+
+        public void RegisterEnvironmentMaterials(IEnumerable<Material> materials)
+        {
+            if (materials == null) return;
+            foreach (var mat in materials)
+            {
+                if (mat != null && !environmentMaterials.Contains(mat))
+                    environmentMaterials.Add(mat);
+            }
+        }
 
         private static readonly Vector2Int[] BerryRingOffsets = new Vector2Int[]
         {
@@ -79,6 +103,8 @@ namespace OpenEmpires
         {
             rng = new System.Random(seed);
             cachedMapData = mapData;
+            MapSeed = seed;
+            PlayerBases = playerBases;
             // Billboard sprites go in a separate container to avoid static batching
             var containerGo = new GameObject("BillboardSprites");
             billboardContainer = containerGo.transform;
@@ -88,12 +114,15 @@ namespace OpenEmpires
             CreateWaterPlane(mapData);
             SpawnResourceNodes(mapData, playerBases);
 
-            Debug.Log($"[MapRenderer] Spawned {resourceNodeViews.Count} resource nodes. Running static batching...");
-            StaticBatchingUtility.Combine(gameObject);
+            Debug.Log($"[MapRenderer] Spawned {resourceNodeViews.Count} resource nodes.");
 
-            // Parent billboard container after batching so sprites aren't included
+            // The Valley map-art overlay creates its own batched terrain/ground cover after
+            // initialization; do not static-batch the legacy renderers, because renderers
+            // folded into a static batch cannot be reliably replaced per map.
             billboardContainer.SetParent(transform);
             billboardContainer.localPosition = Vector3.zero;
+
+            MapInitialized?.Invoke(this, mapData, playerBases, seed);
         }
 
         public float GetWorldHeight(float x, float z)

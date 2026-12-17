@@ -4,7 +4,7 @@ using static UnityEngine.Mathf;
 public partial class ValleyPilot
 {
     // Periodic height field with two encoded normal components and a foam channel.
-    static Texture2D NormalTile()
+    public static Texture2D NormalTile()
     {
         const int n=256;
         var tex=new Texture2D(n,n,TextureFormat.RGBA32,true,true);

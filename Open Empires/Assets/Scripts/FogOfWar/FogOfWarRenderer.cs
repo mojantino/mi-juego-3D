@@ -49,14 +49,14 @@ namespace OpenEmpires
             {
                 terrainMaterial = groundGO.GetComponent<Renderer>()?.material;
                 if (terrainMaterial != null)
-                    terrainMaterial.SetTexture("_FogOfWarTex", fogTexture);
+                    AssignFogTexture(terrainMaterial);
             }
             var waterGO = GameObject.Find("Water");
             if (waterGO != null)
             {
                 waterMaterial = waterGO.GetComponent<Renderer>()?.material;
                 if (waterMaterial != null)
-                    waterMaterial.SetTexture("_FogOfWarTex", fogTexture);
+                    AssignFogTexture(waterMaterial);
             }
             Shader.SetGlobalVector("_FogOfWarParams", new Vector4(mapWidth, mapHeight, 0, 0));
             Shader.SetGlobalTexture("_FogOfWarTex", fogTexture);
@@ -163,8 +163,19 @@ namespace OpenEmpires
 
         public void SetFogTexture(Material mat)
         {
-            if (fogTexture != null && mat != null)
+            AssignFogTexture(mat);
+        }
+
+        private void AssignFogTexture(Material mat)
+        {
+            if (fogTexture == null || mat == null) return;
+            if (mat.HasProperty("_FogOfWarTex"))
                 mat.SetTexture("_FogOfWarTex", fogTexture);
+            // Valley map materials start with fog disabled so they can also be
+            // previewed without a FogOfWarRenderer. Enabling the flag here keeps
+            // legacy shaders (which lack the property) working unchanged.
+            if (mat.HasProperty("_FogActive"))
+                mat.SetFloat("_FogActive", 1f);
         }
 
         private void OnDestroy()

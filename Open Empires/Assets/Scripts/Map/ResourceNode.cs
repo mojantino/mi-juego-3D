@@ -54,6 +54,27 @@ namespace OpenEmpires
             CacheRenderers();
         }
 
+        /// <summary>
+        /// Attach the richer environment art owned by the Valley map overlay. The old
+        /// billboard sprite is removed but the simulation node, its collider and all
+        /// resource data stay on this root, so gathering, selection and fog behave as before.
+        /// </summary>
+        public void AttachArtVisual(GameObject artRoot)
+        {
+            if (artRoot == null) return;
+            if (billboardSprite != null)
+            {
+                Destroy(billboardSprite);
+                billboardSprite = null;
+            }
+            // Keep legacy renderers (if a prefab left any behind) from competing
+            // with the new art. Colliders are deliberately left untouched.
+            foreach (var legacy in GetComponentsInChildren<Renderer>(true))
+                legacy.enabled = false;
+            artRoot.transform.SetParent(transform, false);
+            CacheRenderers();
+        }
+
         // Permanently destroys this view and its separately-parented billboard sprite (trees and
         // billboarded resources reparent their sprite onto a shared container, so destroying the
         // root alone leaves an orphan visible in the world).
@@ -182,6 +203,7 @@ namespace OpenEmpires
             {
                 var renderer = source[i];
                 if (renderer == null || renderers.Contains(renderer)) continue;
+                if (!renderer.enabled || !renderer.gameObject.activeInHierarchy) continue;
                 if (selectionRing != null && renderer.transform.IsChildOf(selectionRing.transform)) continue;
                 renderers.Add(renderer);
             }
