@@ -12,6 +12,7 @@ public partial class ValleyPilot : MonoBehaviour
     public Shader surface, water, air;
     public GameObject villager;
     public MapData Map {get; private set;}
+    FresnoTerrain Layout => match?Map.Valley:FresnoTerrain.Pilot;
     int Origin => match?FresnoTerrain.Origin:48;
     Camera eye;
     Vector3 focus;
@@ -19,14 +20,14 @@ public partial class ValleyPilot : MonoBehaviour
     Material ground;
     static float Noise(float x,float z) => FresnoTerrain.Noise(x,z);
     static float S(float a,float b,float v) => FresnoTerrain.S(a,b,v);
-    static float Channel(float z) => FresnoTerrain.Channel(z);
-    static float Width(float z) => FresnoTerrain.Width(z);
-    static float Bank(float x,float z) => FresnoTerrain.Bank(x,z);
-    static float Shelf(float x,float z) => FresnoTerrain.Shelf(x,z);
-    static float Road(float x,float z) => FresnoTerrain.Road(x,z);
-    static float Forest(float x,float z) => FresnoTerrain.Forest(x,z);
-    static float Relief(float x,float z) => FresnoTerrain.Relief(x,z);
-    static float Littoral(float x,float z) => FresnoTerrain.Littoral(x,z);
+    float Channel(float z) => Layout.Channel(z);
+    float Width(float z) => Layout.Width(z);
+    float Bank(float x,float z) => Layout.Bank(x,z);
+    float Shelf(float x,float z) => Layout.Shelf(x,z);
+    float Road(float x,float z) => Layout.Road(x,z);
+    float Forest(float x,float z) => Layout.Forest(x,z);
+    float Relief(float x,float z) => Layout.Relief(x,z);
+    float Littoral(float x,float z) => Layout.Littoral(x,z);
     float H(float x,float z) => Map.SampleHeight(x+Origin,z+Origin)*8;
     Vector3 Point(float x,float z) => new(x,H(x,z),z);
     static Color Tint(string hex) {ColorUtility.TryParseHtmlString("#"+hex,out var c); return c.linear;}

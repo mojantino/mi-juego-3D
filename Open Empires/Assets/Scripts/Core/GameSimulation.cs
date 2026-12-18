@@ -750,13 +750,13 @@ namespace OpenEmpires
         {
             this.config = config;
             this.playerCount = playerCount;
-            bool fresno = config.MapType == MapType.Fresno && playerCount == 2;
+            bool fresno = MapGenerator.IsValley(config.MapType) && playerCount == 2;
             int mapSize = fresno ? FresnoTerrain.Size : SimulationConfig.GetMapSize(playerCount);
             UnitRegistry = new UnitRegistry();
             BuildingRegistry = new BuildingRegistry();
             ResourceManager = new ResourceManager();
             MapData = new MapData(mapSize, mapSize);
-            if (fresno) FresnoTerrain.Fill(MapData);
+            if (fresno) MapGenerator.GenerateValley(MapData, config.MapType, config.MapSeed);
             else
             {
                 var layout = MapGenerator.Generate(mapSize, mapSize,

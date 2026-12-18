@@ -48,7 +48,7 @@ public partial class ValleyPilot
         }
     }
 
-    static float EdgeZ(float x)
+    float EdgeZ(float x)
     {
         float lo=4f,hi=13f;
         for(int i=0;i<20;i++)

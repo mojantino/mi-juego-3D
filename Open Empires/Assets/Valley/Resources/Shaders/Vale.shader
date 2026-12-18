@@ -1,6 +1,6 @@
 Shader "Vale/Surface"
 {
- Properties { _ValeOrigin("Pilot offset",Float)=0 _Quarry("Talus",Float)=0  _MainTex("Grass",2D)="white"{} _Stone("Gravel",2D)="white"{} _Loam("Leaves",2D)="white"{} _NormalTile("Detail",2D)="bump"{} _Shade("Occlusion",2D)="black"{} _Moss("Moss",2D)="gray"{} _RockDetail("Rock detail",2D)="gray"{} _RockNormal("Rock normal",2D)="bump"{} _Cobble("Cobble",2D)="gray"{} _Kind("Kind",Float)=0
+ Properties { _RiverProfile("River profile",Vector)=(0,0,0,0) _ValeOrigin("Pilot offset",Float)=0 _Quarry("Talus",Float)=0  _MainTex("Grass",2D)="white"{} _Stone("Gravel",2D)="white"{} _Loam("Leaves",2D)="white"{} _NormalTile("Detail",2D)="bump"{} _Shade("Occlusion",2D)="black"{} _Moss("Moss",2D)="gray"{} _RockDetail("Rock detail",2D)="gray"{} _RockNormal("Rock normal",2D)="bump"{} _Cobble("Cobble",2D)="gray"{} _Kind("Kind",Float)=0
  _MapMode("Map mode",Float)=0 _GroundMask("Ground mask",2D)="black"{} _MapSize("Map size",Float)=256 _WaterLevel("Water level",Float)=2.4 _FogActive("Fog active",Float)=0 _FogOfWarTex("Fog of war",2D)="black"{} _Color("Color",Color)=(1,1,1,1) _BaseColor("Base Color",Color)=(1,1,1,1) _FlashColor("Flash Color",Color)=(1,1,1,1) _FlashAmount("Flash Amount",Range(0,1))=0 _Surface("Surface",Float)=0 _Blend("Blend",Float)=0 _SrcBlend("SrcBlend",Float)=1 _DstBlend("DstBlend",Float)=0 _ZWrite("ZWrite",Float)=1 }
  SubShader {
  Tags {"RenderPipeline"="UniversalPipeline" "RenderType"="Opaque"}
@@ -17,6 +17,7 @@ Shader "Vale/Surface"
  float2 _CameraFocusXZ;
  float4 _CameraFogDir,_CloudParams,_CloudParams2,_CloudDirection;
  CBUFFER_START(UnityPerMaterial)
+ float4 _RiverProfile;
  float _ValeOrigin,_Kind,_Quarry,_MapMode,_MapSize,_WaterLevel,_FogActive;
  float4 _Color,_BaseColor,_FlashColor;
  float _FlashAmount,_Surface,_Blend,_SrcBlend,_DstBlend,_ZWrite;
@@ -170,7 +171,7 @@ Shader "Vale/Surface"
         }
         else
         {
-            half stream=abs(w.x-8.4-1.64*sin(.35*w.z)-.92*sin(.63*w.z+.3));
+            half stream=abs(w.x-8.4-1.64*sin(.35*w.z)-.92*sin(.63*w.z+.3)-_RiverProfile.x*(.55+.72*sin(w.z*.175+_RiverProfile.y)));
             water=(1-smoothstep(1.6,4.5,stream))*(1-smoothstep(-.3,1.35,w.y));
         }
         half wet=saturate(water*.76+map.a*.31+shade*.22);

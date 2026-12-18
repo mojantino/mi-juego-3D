@@ -18,6 +18,8 @@ param(
     [switch]$Reinstall,
     [switch]$Installed,
     [switch]$Fresno,
+    [switch]$ValleySeed,
+    [switch]$Fullscreen,
     [ValidateRange(-1,2)][int]$Detail = -1,
     [string]$Seed,
     [int]$LaunchWaitSeconds = 24,
@@ -93,6 +95,26 @@ if ($Detail -ge 0) {
     & $adb -s $Serial shell monkey -p $PackageName -c android.intent.category.LAUNCHER 1 2>&1 | Out-Null
 }
 Start-Sleep -Seconds $LaunchWaitSeconds
+if ($Fullscreen) {
+    # BlueStacks Desktop opens new installations in a floating window.
+    # Only use the known title-bar coordinates on this specific layout.
+    function Get-MatchSurface {
+        $focus = & $adb -s $Serial shell dumpsys activity activities | Select-String 'topResumedActivity.*com\.openempires\.game/'
+        if (!$focus) { throw 'Expected the game in the foreground' }
+        $appId = & $adb -s $Serial shell pidof $PackageName
+        (& $adb -s $Serial logcat -d "--pid=$appId" -s Unity | Select-String 'EGLSurface:' | Select-Object -Last 1).Line
+    }
+    $surface = Get-MatchSurface
+    if ($surface -match 'EGLSurface: \(900/458\)' -and ((& $adb -s $Serial shell wm size) -match '1600x900')) {
+        HoldTap 1178 223
+        Start-Sleep 1
+        HoldTap 1178 293
+        Start-Sleep 3
+        $surface = Get-MatchSurface
+    }
+    if ($surface -notmatch 'EGLSurface: \(1600/900\)') { throw "Unexpected viewport $surface" }
+    Write-Host "[Fresno] $surface"
+}
 Screenshot 'menu'
 
 if ($Seed) {
@@ -108,9 +130,13 @@ if ($Seed) {
 
 HoldTap 531 594 80
 Start-Sleep -Seconds 2
-if($Fresno){ Screenshot "modes"; HoldTap 625 519 80 }else{ HoldTap 531 519 80 }
+if($ValleySeed){Screenshot "modes"; HoldTap 625 572 80}elseif($Fresno){ Screenshot "modes"; HoldTap 625 519 80 }else{ HoldTap 531 519 80 }
 $started = WaitForMarker '\[SyncCheck\] Tick0 Checksum=' $GameStartTimeoutSeconds
-if($Fresno -and $started){$started=WaitForMarker '\[Fresno\] Pilot terrain' 10 }
+if(($Fresno -or $ValleySeed) -and $started){
+    $started=WaitForMarker '\[Fresno\] Pilot terrain' 10
+    $mapName=if($ValleySeed){'Valle por semilla'}else{'Valle del Fresno'}
+    if ($started) { $started=WaitForMarker "Map=$mapName " 5 }
+}
 if (-not $started) { Write-Warning '[m05] Local match marker not seen' }
 # The first rendered gameplay frame can arrive a few seconds after SyncCheck;
 # 5 s was not always enough and produced a blank-window screenshot.

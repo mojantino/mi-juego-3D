@@ -5,6 +5,15 @@ namespace OpenEmpires
 {
     public static class MapGenerator
     {
+        public static bool IsValley(MapType type) => type == MapType.Fresno || type == MapType.FresnoGenerated;
+        public static void GenerateValley(MapData map, MapType type, int seed)
+        {
+            if (!IsValley(type) || map.Width != FresnoTerrain.Size || map.Height != FresnoTerrain.Size)
+                throw new System.ArgumentException("Fresno requires the 1v1 valley grid");
+            var valley = type == MapType.Fresno ? FresnoTerrain.Pilot : new FresnoTerrain(seed);
+            valley.Fill(map);
+        }
+
         // Gentle rolling hills
         private const float HillFrequency = 0.008f;
         private const float HillAmplitude = 0.06f;
@@ -35,6 +44,13 @@ namespace OpenEmpires
             int width, int height, int seed, float waterThreshold, int playerCount, int[] teamAssignments = null,
             MapType mapType = MapType.AlbionLowlands)
         {
+            if (IsValley(mapType))
+            {
+                if (playerCount != 2) throw new System.ArgumentException("Fresno is a duel map");
+                var valley = new MapData(width,height);
+                GenerateValley(valley,mapType,seed);
+                return (valley.Tiles,valley.Heights,valley.BasePositions,valley.ForestDensity);
+            }
             return mapType switch
             {
                 MapType.HedgeBunker => GenerateHedgeBunker(width, height, seed, waterThreshold, playerCount, teamAssignments),

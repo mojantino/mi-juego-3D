@@ -59,7 +59,7 @@ public partial class ValleyPilot
         var saved=Random.state;
         try
         {
-            Random.InitState(743);
+            Random.InitState(map.Valley.ArtSeed);
             foreach(var node in map.GetAllResourceNodes())
             {
                 var p=node.Position.ToVector3()-new Vector3(Origin,0,Origin);
@@ -74,7 +74,11 @@ public partial class ValleyPilot
         foreach(var r in parent.GetComponentsInChildren<MeshRenderer>(true))
         {
             var m=r.sharedMaterial;
-            if(m && m.shader==scene.surface && mats.Add(m)) m.SetFloat("_ValeOrigin",Origin);
+            if(m && m.shader==scene.surface && mats.Add(m))
+            {
+                m.SetFloat("_ValeOrigin",Origin);
+                m.SetVector("_RiverProfile",map.Valley.Profile);
+            }
         }
         renderer.RegisterEnvironmentMaterials(mats);
         Debug.Log($"[Fresno] Pilot terrain + Current + Talus, {mats.Count} surface materials, {map.Width} tiles");

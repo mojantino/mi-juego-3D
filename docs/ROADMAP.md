@@ -135,3 +135,4 @@ M04 R3 · Cuatro pasadas en ValleyM03.unity. Validado en BlueStacks en los tres 
 M04 R4 · Biblioteca de Blender, laboratorio e integración completados. [Dos pasadas en Android](evidence/m04-r4/README.md). Pendiente aislar la bajada de FPS en Medio y Alto en teléfono físico.
 M06 · Integración del valle fijo en la partida local 1v1. Las variantes por semilla quedan condicionadas a la prueba del mapa fijo en Android.
 M06 fijo validado en Android. Comienza la adaptación del generador por semilla.
+M06 generador · Primer generador específico para valles en MapGenerator. Estados del mapa fijos y por semilla, sin reemplazar los perfiles históricos de mapas.

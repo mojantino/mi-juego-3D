@@ -284,3 +284,4 @@ Notes:
 6. Online multiplayer on Android (only if desired) and release signing/CI.
 M06 · Fresno 1v1 en desarrollo sobre M05. Auditoría en docs/evidence/m06/AUDIT.md. Editor con 95 nodos y ruta comprobada entre bases. EditMode 22/22. Falta validar en partida Android.
 M06 fijo · APK 103747, instalación limpia en BlueStacks, oro 100 a 110 y casa terminada con población máxima 10 a 20. Queda habilitada la siguiente fase de generación por semilla.
+M06 generador · Valle por semilla comparte FresnoTerrain y la pasada de render de la versión fija. 23/23 pruebas incluidas 32 semillas. En compilación Android.

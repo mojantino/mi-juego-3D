@@ -23,8 +23,8 @@ public static class ValleyMapResourceArt
             {
                 case ResourceType.Wood: visual = Tree(art, profile, map, data, rng, mapSeed); break;
                 case ResourceType.Food: visual = BerryBush(art, rng); break;
-                case ResourceType.Gold: visual = Mine(art, profile, data, rng, true); break;
-                case ResourceType.Stone: visual = Mine(art, profile, data, rng, false); break;
+                case ResourceType.Gold: visual = Mine(art, profile, data, rng, true, map.IsFresno); break;
+                case ResourceType.Stone: visual = Mine(art, profile, data, rng, false, map.IsFresno); break;
             }
             if (visual == null)
             {
@@ -163,13 +163,13 @@ public static class ValleyMapResourceArt
     }
 
     static GameObject Mine(ValleyMapArtCatalog art, ValleyMapProfileSettings profile, ResourceNodeData data,
-        System.Random rng, bool gold)
+        System.Random rng, bool gold, bool valley)
     {
         int count = gold ? 4 : 5;
         var root = new GameObject(gold ? "ValleyGoldMine" : "ValleyStoneMine");
         for (int i = 0; i < count; i++)
         {
-            Mesh mesh = art.Talus(i * 2 + (i % 5), profile.Profile == ValleyMapProfile.Low ? 1 : 0);
+            Mesh mesh = art.Talus(valley ? 6+i : i * 2 + (i % 5), profile.Profile == ValleyMapProfile.Low ? 1 : 0);
             if (mesh == null) continue;
             float a = i * (Mathf.PI * 2f / count) + (float)rng.NextDouble() * 0.6f;
             float r = i == 0 ? 0f : Mathf.Lerp(0.45f, 1.0f, (float)rng.NextDouble());
@@ -194,8 +194,10 @@ public static class ValleyMapResourceArt
                 Vector3 basePos = new Vector3(Mathf.Cos(a) * r, Mathf.Lerp(0.35f, 1.15f, (float)rng.NextDouble()), Mathf.Sin(a) * r);
                 Vector3 dir = (Vector3.up * Mathf.Lerp(0.55f, 0.95f, (float)rng.NextDouble()) +
                     new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a)) * Mathf.Lerp(0.15f, 0.5f, (float)rng.NextDouble())).normalized;
+                if(valley) basePos = new Vector3(Mathf.Cos(a)*.74f,.85f+.14f*Mathf.Sin(3*a),Mathf.Sin(a)*.74f);
                 float len = Mathf.Lerp(0.10f, 0.30f, (float)rng.NextDouble());
                 float rad = Mathf.Lerp(0.035f, 0.085f, (float)rng.NextDouble());
+                if(valley) { rad*=2.6f; len+=.32f; }
                 ore.Limb(basePos, basePos + dir * len, rad, rad * 0.35f, j % 2 == 0 ? goldA : goldB, 5, 0.30f);
             }
             RendererChild(root.transform, "Ore", ore.Bake("Gold veins"), art.Ore);

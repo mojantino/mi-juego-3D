@@ -7,7 +7,8 @@ namespace OpenEmpires
         AlbionLowlands = 0,
         HedgeBunker = 1,
         Hideout = 2,
-        Fresno = 3
+        Fresno = 3,
+        FresnoGenerated = 4
     }
 
     [CreateAssetMenu(fileName = "SimulationConfig", menuName = "OpenEmpires/Simulation Config")]
@@ -494,6 +495,7 @@ namespace OpenEmpires
                 MapType.HedgeBunker => "Hedge Bunker",
                 MapType.Hideout => "Hideout",
                 MapType.Fresno => "Valle del Fresno",
+                MapType.FresnoGenerated => "Valle por semilla",
                 _ => "Albion Lowlands",
             };
         }

@@ -58,12 +58,13 @@ public static class ValleyMapPreview
         CreateSun();
 
         bool fresno=tag.StartsWith("fresno");
+        bool generated=tag.StartsWith("fresno-seed");
         int mapSize = fresno?FresnoTerrain.Size:SimulationConfig.GetMapSize(players);
         var teams = new int[players];
         for (int i = 0; i < players; i++) teams[i] = i < Mathf.CeilToInt(players / 2f) ? 0 : 1;
         var cfg=ScriptableObject.CreateInstance<SimulationConfig>();
         cfg.MapSeed=seed;
-        cfg.MapType=fresno?MapType.Fresno:MapType.AlbionLowlands;
+        cfg.MapType=generated?MapType.FresnoGenerated:fresno?MapType.Fresno:MapType.AlbionLowlands;
         var sim=new GameSimulation(cfg,players,teams);
         var map=sim.MapData;
 

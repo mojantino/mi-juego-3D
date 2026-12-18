@@ -1022,7 +1022,7 @@ namespace OpenEmpires
         // Launch a local game with the player + AI bots filling the chosen mode's slots.
         // Reuses the multiplayer queue's AI-fill path (StartAIFilledGame) — just seeds its
         // inputs first so it doesn't need to be re-implemented.
-        private void StartSinglePlayerWithBots(GameMode mode, bool fresno = false)
+        private void StartSinglePlayerWithBots(GameMode mode, MapType? valley = null)
         {
             username = nameInputField.text;
 
@@ -1036,10 +1036,10 @@ namespace OpenEmpires
                 aiFillNames.Add(GenerateUniqueAIName());
             aiFillTargetCount = playerCount;
 
-            StartAIFilledGame(fresno);
+            StartAIFilledGame(valley);
         }
 
-        private void StartAIFilledGame(bool fresno = false)
+        private void StartAIFilledGame(MapType? valley = null)
         {
             // Leave the server queue
             matchmakingManager.LeaveQueue();
@@ -1054,7 +1054,7 @@ namespace OpenEmpires
             {
                 if (cfg != null) cfg.MapSeed = seed;
             }
-            if (cfg != null) cfg.MapType = fresno ? MapType.Fresno : selectedMapType;
+            if (cfg != null) cfg.MapType = valley ?? selectedMapType;
 
             int playerCount = aiFillTargetCount;
             int halfCount = playerCount / 2;
@@ -2098,6 +2098,12 @@ namespace OpenEmpires
 
             // Lay out picker contents starting at the same y as the original Single Player button.
             float spY = Mathf.Max(singlePlayerButtonY, -56f);
+            var backing = new GameObject("ModeBackground", typeof(RectTransform), typeof(Image));
+            var backingRect = backing.GetComponent<RectTransform>();
+            backingRect.SetParent(spPanelGO.transform, false);
+            backingRect.sizeDelta = new Vector2(286f, 256f);
+            backingRect.anchoredPosition = new Vector2(leftX, spY - 83f);
+            backing.GetComponent<Image>().color = new Color(.13f,.13f,.16f,1);
             MakeLabel(spPanelGO.transform, "Select Game Mode", leftX, spY + 24f, 250f, 24f, 14, FontStyles.Bold, TextAlignmentOptions.Center, true);
 
             GameMode[] singlePlayerModes = { GameMode.OneVsOne, GameMode.TwoVsTwo, GameMode.ThreeVsThree, GameMode.FourVsFour };
@@ -2105,14 +2111,17 @@ namespace OpenEmpires
             for (int i = 0; i < singlePlayerModes.Length; i++)
             {
                 GameMode modeCapture = singlePlayerModes[i];
-                CreateButton(spPanelGO.transform, singlePlayerModeLabels[i], i == 0 ? leftX - 54f : leftX, spY - i * 42f, i == 0 ? 142f : 250f, 34f, () =>
+                CreateButton(spPanelGO.transform, singlePlayerModeLabels[i], i < 2 ? leftX - 54f : leftX, spY - i * 42f, i < 2 ? 142f : 250f, 34f, () =>
                 {
                     StartSinglePlayerWithBots(modeCapture);
                 });
             }
 
             CreateButton(spPanelGO.transform, "Fresno 1v1", leftX + 74f, spY, 102f, 34f, () =>
-                StartSinglePlayerWithBots(GameMode.OneVsOne, true));
+                StartSinglePlayerWithBots(GameMode.OneVsOne, MapType.Fresno));
+            CreateButton(spPanelGO.transform, "Valle 1v1*", leftX + 74f, spY - 42f, 102f, 34f, () =>
+                StartSinglePlayerWithBots(GameMode.OneVsOne, MapType.FresnoGenerated));
+            MakeLabel(spPanelGO.transform, "* Map Seed", leftX, spY-152f, 250f, 15f, 11, FontStyles.Normal, TextAlignmentOptions.Center, true);
 
             CreateButton(spPanelGO.transform, "Back", leftX, spY - singlePlayerModes.Length * 42f - 12f, 250f, 30f, () =>
             {

@@ -56,7 +56,7 @@ namespace OpenEmpires.Tests
             for(int z=0;z<map.Height;z++)
             {
                 float local=z-O+.5f;
-                int x=O+Mathf.FloorToInt(FresnoTerrain.Channel(local));
+                int x=O+Mathf.FloorToInt(map.Valley.Channel(local));
                 Assert.AreEqual(TileType.River,map.Tiles[x,z]);
                 Assert.IsFalse(map.IsWalkable(x,z));
                 Assert.IsFalse(map.IsBuildableForFarm(x,z));
@@ -68,6 +68,34 @@ namespace OpenEmpires.Tests
                 Execute(new PlaceBuildingCommand(0,BuildingType.House,O+p.x,O+p.y),1);
             }
             Assert.AreEqual(2,sim.BuildingRegistry.GetAllBuildings().Count());
+        }
+
+        [Test] public void SeedsShareRulesAndPreserveConnectedStarts()
+        {
+            float min=100,max=-100;
+            for(int seed=0;seed<32;seed++)
+            {
+                var layout=new MapData(FresnoTerrain.Size,FresnoTerrain.Size);
+                MapGenerator.GenerateValley(layout,MapType.FresnoGenerated,seed);
+                float river=layout.Valley.Channel(-19);
+                min=Mathf.Min(min,river);
+                max=Mathf.Max(max,river);
+                foreach(var b in layout.BasePositions)
+                {
+                    for(int i=0;i<4;i++) for(int j=0;j<4;j++) Assert.IsTrue(layout.IsBuildable(b.x+i,b.y+j));
+                    for(int i=-2;i<=7;i++) Assert.IsTrue(layout.IsWalkable(b.x+i,b.y-3));
+                }
+                var goal=layout.BasePositions[1]+Vector2Int.up*4;
+                var path=GridPathfinder.FindPath(layout,layout.BasePositions[0]+Vector2Int.down,goal);
+                Assert.IsTrue(path.Count>0 && path.Last()==goal);
+                for(int j=0;j<layout.Height;j++)
+                {
+                    int x=O+Mathf.FloorToInt(layout.Valley.Channel(j-O+.5f));
+                    Assert.AreEqual(TileType.River,layout.Tiles[x,j]);
+                }
+                Assert.AreEqual(river,new FresnoTerrain(seed).Channel(-19));
+            }
+            Assert.Greater(max-min,2);
         }
 
         [Test] public void WorkerCrossesValleyBetweenTownCenters()
