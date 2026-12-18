@@ -1,0 +1,12 @@
+apk=C:\Users\Betto\Desktop\juego 3D\OpenEmpires\builds\OpenEmpires-M06-20261218-105644.apk
+package=com.openempires.game
+detail=2
+seedLine=12-18 11:02:38.083 18676 18698 W Unity   : [SyncCheck] Map=Valle por semilla MapSeed=-2107295742 Players=2 Teams=[0,1]
+AI=[1]
+matchStarted=True
+runtimeErrors=0
+fps=28.833
+frames=564
+dropped=0
+memory=TOTAL PSS:   992319            TOTAL RSS:  1133236      TOTAL SWAP (KB):        0
+capture=C:\Users\Betto\Desktop\juego 3D\OpenEmpires\logs\captures\20261218-105958-m05

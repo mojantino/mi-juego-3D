@@ -1,3 +1,9 @@
+# M06 · Valle jugable · 18 de diciembre de 2026
+
+APK de desarrollo `builds/OpenEmpires-M06-20261218-105644.apk`, paquete `com.openempires.game`. Código hasta 34ef4eb. [Pruebas, límites y repetición](evidence/m06/README.md) · [Comparador](evidence/m06/comparar.html) · [Diagnóstico M05](evidence/m06/AUDIT.md).
+
+En Single Player, Fresno 1v1 usa el piloto original y Valle 1v1* usa Map Seed. Mantener el laboratorio ValleyM03 aislado. FresnoTerrain define el relieve, el agua y las restricciones para ambos mapas. FresnoMatch reutiliza el render del piloto. La zona de partida está en la margen oeste. Pendientes de prueba en dispositivo ARM64, equilibrio y victoria completa antes de extender esta composición a otras familias de mapas.
+
 # M05 · Entorno Valley en partidas reales · 17 de diciembre de 2026
 
 Estado actual: integración validada en una partida local real con instalación limpia en BlueStacks. Código en `b00beff`; este documento y la evidencia se añadieron después sin cambiar el APK. El piloto `ValleyM03.unity` sigue siendo el laboratorio y no se tocaron los APK M01–M04.
@@ -282,6 +288,3 @@ Notes:
 4. Native keyboard support for name/chat fields; touch-friendly UI sizes if needed.
 5. Triage the 75 build warnings, profile memory/FPS, test Vulkan vs GLES3.
 6. Online multiplayer on Android (only if desired) and release signing/CI.
-M06 · Fresno 1v1 en desarrollo sobre M05. Auditoría en docs/evidence/m06/AUDIT.md. Editor con 95 nodos y ruta comprobada entre bases. EditMode 22/22. Falta validar en partida Android.
-M06 fijo · APK 103747, instalación limpia en BlueStacks, oro 100 a 110 y casa terminada con población máxima 10 a 20. Queda habilitada la siguiente fase de generación por semilla.
-M06 generador · Valle por semilla comparte FresnoTerrain y la pasada de render de la versión fija. 23/23 pruebas incluidas 32 semillas. En compilación Android.

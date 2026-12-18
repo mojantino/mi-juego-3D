@@ -4,7 +4,7 @@
 <style>
 *{box-sizing:border-box}body{max-width:1640px;background:#141a16;color:#f6efd9;margin:auto;padding:2vw;font:16px/1.5 system-ui}header,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}h1{font:normal clamp(26px,4vw,48px) Georgia;margin:.4em 0}select{font:inherit;background:#28352e;color:inherit;padding:.6em;border:1px solid #66776b;border-radius:4px}small,b{color:#e6c48a}small{letter-spacing:.13em}figure{position:relative;margin:1em 0;aspect-ratio:16/9;--cut:50%;overflow:hidden}img{position:absolute;width:100%;inset:0}#before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}figure:after{content:'';position:absolute;left:var(--cut);height:100%;border-left:2px solid #fceec9}input{width:100%;accent-color:#e6c48a;cursor:ew-resize}p{color:#bcc9b9;max-width:90ch}</style>
 <small>OPEN EMPIRES · 1600 × 900</small>
-<header><h1>Valle del Fresno</h1><select id="mode" aria-label="Comparar"><option>Piloto y partida</option><option>Partidas M05 y M06</option><option>Unity · Entorno sin interfaz</option></select></header>
+<header><h1>Valle del Fresno</h1><select id="mode" aria-label="Comparar"><option>Piloto y partida</option><option>Partidas M05 y M06</option><option>Unity · Entorno sin interfaz</option><option>Fijo y generado</option></select></header>
 <figure id="frame"><img id="after" alt="Fresno"><img id="before" alt="Referencia"></figure>
 <input id="bar" type="range" min="0" max="100" value="50" aria-label="Porcentaje de la referencia">
 <footer><b id="a"></b><span>Desliza para comparar</span><b id="b"></b></footer><p id="note"></p>
@@ -12,7 +12,8 @@
 const pairs=[
 ['../m04-r4/level2.png','match.png','M04 R4 · Piloto','M06 · Fresno 1v1','El HUD, la niebla, los nodos agotables y las unidades son los de la partida real. El piloto utiliza edificios de muestra.'],
 ['../m05/02-real-match-high.png','match.png','M05 · Mapa generado','M06 · Fresno 1v1','Dos partidas en Alto. Cambian la composición y el encuadre.'],
-['../m04-r4/editor.png','fresno-base.png','M04 R4 · Piloto','M06 · Terreno de partida','Revisión en Unity sin HUD. La herramienta genera la simulación y los recursos, pero no dibuja los edificios y las unidades.']];
+['../m04-r4/editor.png','fresno-base.png','M04 R4 · Piloto','M06 · Terreno de partida','Revisión en Unity sin HUD. La herramienta genera la simulación y los recursos, pero no dibuja los edificios y las unidades.'],
+['match.png','generated.png','Fresno 1v1','Valle 1v1*','El cauce y la cornisa cambian con la semilla. Ambas vistas usan el perfil Alto.']];
 const el=id=>document.getElementById(id);
 function load(){const [left,right,a,b,note]=pairs[el('mode').selectedIndex];el('before').src=left;el('after').src=right;el('a').textContent=a;el('b').textContent=b;el('note').textContent=note}
 el('mode').onchange=load;el('bar').oninput=e=>el('frame').style.setProperty('--cut',e.target.value+'%');load();

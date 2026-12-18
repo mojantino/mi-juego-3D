@@ -187,7 +187,11 @@ Notes:
 
 ## Current state
 
-**Latest active work: M05 environment integration, validated in real matches on BlueStacks.**
+**M06 · Single Player → Fresno 1v1 or Valle 1v1*.** The playable scene calls the shared
+landscape builder while the ValleyM03 lab remains isolated. Read docs/evidence/m06/README.md
+for APK, navigation constraints and Android checks. Preserve the standard M05 maps.
+
+**Previous milestone: M05 environment integration, validated in real matches on BlueStacks.**
 APK: `builds/OpenEmpires-M05-20261217-231537.apk` (package `com.openempires.game`).
 See the M05 section above, `docs/HANDOFF.md` top and `docs/evidence/m05/`.
 

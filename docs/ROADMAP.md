@@ -133,6 +133,10 @@ M04 R3.2 Primer pase de hábitats y claros revisado.
 M04 R3 · Cuatro pasadas en ValleyM03.unity. Validado en BlueStacks en los tres niveles. [Comparación](evidence/m04-r3/README.md). Pendientes el recorrido largo en dispositivo físico y el ajuste de las siluetas a corta distancia.
 
 M04 R4 · Biblioteca de Blender, laboratorio e integración completados. [Dos pasadas en Android](evidence/m04-r4/README.md). Pendiente aislar la bajada de FPS en Medio y Alto en teléfono físico.
-M06 · Integración del valle fijo en la partida local 1v1. Las variantes por semilla quedan condicionadas a la prueba del mapa fijo en Android.
-M06 fijo validado en Android. Comienza la adaptación del generador por semilla.
-M06 generador · Primer generador específico para valles en MapGenerator. Estados del mapa fijos y por semilla, sin reemplazar los perfiles históricos de mapas.
+
+## M06 · Valle jugable
+
+- [x] [Auditar M05](evidence/m06/AUDIT.md) y convertir el terreno del piloto en un mapa local 1v1 con IA.
+- [x] Validar construcción, selección y entrega en Android antes de generar [variantes por semilla](evidence/m06/README.md).
+- [ ] Medir en teléfono físico, revisar los accesos del sector sur y jugar hasta victoria con distintas civilizaciones.
+- [ ] Ampliar gradualmente el generador a otras composiciones y tamaños manteniendo los mapas anteriores.

@@ -116,3 +116,7 @@ El informe de Unity cuenta cinco avisos y cero errores. Entre los mensajes apare
 ## M04 R4 · Cantera
 
 [Seis muestras de SurfaceFlinger y detalle CPU/GPU](evidence/m04-r4/README.md). Media a 1600 × 900 de 59,45 / 53,95 / 52,88 FPS. R3 registró 59,90 / 58,00 / 59,70. La memoria PSS aumentó aproximadamente 14 / 27 / 30 mil KB. Cero droppedFrames, tres intervalos de 50 ms en la segunda muestra de Medio. ValleyTiming.cs recoge tiempos en desarrollo Android y AndroidBuild restaura la preferencia del editor.
+
+## M06 · Alto en BlueStacks a 1600 × 900
+
+APK 105644. En 20 s al inicio de cada partida, Fresno 1v1 registró 570 fotogramas (28,5 FPS) y PSS de 1.040.683 KB. Valle por semilla registró 564 (28,2 FPS) y 992.319 KB. Cero descartados en ambas muestras. M05 rondaba los 30 FPS con otra composición. [Método y registros](evidence/m06/README.md).
