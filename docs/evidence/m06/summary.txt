@@ -1,0 +1,11 @@
+﻿apk=C:\Users\Betto\Desktop\juego 3D\OpenEmpires\builds\OpenEmpires-M06-20261218-103747.apk
+package=com.openempires.game
+detail=2
+seedLine=12-18 10:45:30.472 17587 17609 W Unity   : [SyncCheck] Map=Valle del Fresno MapSeed=1963163994 Players=2 Teams=[0,1] 
+AI=[1]
+matchStarted=True
+fps=28.550
+frames=558
+dropped=0
+memory=TOTAL PSS:  1014732            TOTAL RSS:  1154756      TOTAL SWAP (KB):        0
+capture=C:\Users\Betto\Desktop\juego 3D\OpenEmpires\logs\captures\20261218-104241-m05

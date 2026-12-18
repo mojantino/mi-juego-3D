@@ -1,0 +1,7 @@
+12-18 10:44:41.080 17587 17609 E Unity   : java.lang.ClassNotFoundException: Didn't find class "com.google.android.play.core.assetpacks.AssetPackManager" on path: DexPathList[[zip file "/data/app/~~PTzuTi3aXNe1T6ATtgG1kQ==/com.openempires.game-gtuFQulvbxP758MEBzxmig==/base.apk"],nativeLibraryDirectories=[/data/app/~~PTzuTi3aXNe1T6ATtgG1kQ==/com.openempires.game-gtuFQulvbxP758MEBzxmig==/lib/arm64, /data/app/~~PTzuTi3aXNe1T6ATtgG1kQ==/com.openempires.game-gtuFQulvbxP758MEBzxmig==/base.apk!/lib/arm64-v8a, /system/lib64]]
+12-18 10:45:27.847 17587 17609 I Unity   : [ValleyMap] Catalogue loaded 12 materials, talus present
+12-18 10:45:29.737 17587 17609 I Unity   : [Fresno] Pilot terrain + Current + Talus, 27 surface materials, 144 tiles
+12-18 10:45:29.819 17587 17609 I Unity   : [ValleyMap] Resource art: replaced 95, failed 0 of 95
+12-18 10:45:29.843 17587 17609 I Unity   : [ValleyMap] Environment built profile=High seed=1963163994 map=144x144 resources=95 time=2436ms
+12-18 10:45:30.472 17587 17609 W Unity   : [SyncCheck] Map=Valle del Fresno MapSeed=1963163994 Players=2 Teams=[0,1] AI=[1]
+12-18 10:45:30.475 17587 17609 W Unity   : [SyncCheck] Tick0 Checksum=079959F4
