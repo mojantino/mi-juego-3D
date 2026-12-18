@@ -157,9 +157,11 @@ if ($FpsSeconds -gt 0) {
     Write-Host "[m05] FPS=$($stats.Fps) frames=$($stats.Frames) dropped=$($stats.Dropped)"
     Write-Host "[m05] $pss"
 }
-$interesting = (& $adb -s $Serial logcat -d -v threadtime 2>&1 |
+$unityLog = & $adb -s $Serial logcat -d -v threadtime -s Unity AndroidRuntime
+$runtimeErrors = @($unityLog | Select-String 'FATAL EXCEPTION|Shader error|[a-zA-Z]+Exception:' | Where-Object { $_.Line -notmatch 'ClassNotFoundException: .*com.google.android.play.core.assetpacks.AssetPackManager' })
+$interesting = ($unityLog |
     Select-String '\[Fresno\]|\[ValleyMap\]|\[SyncCheck\]|Exception|FATAL EXCEPTION|Shader error' |
-    ForEach-Object { $_.Line } | Select-Object -Last 120)
+    ForEach-Object { $_.Line })
 $interesting | Out-File -LiteralPath (Join-Path $captureDir 'logcat-interesting.txt') -Encoding UTF8
 $summary = @(
     "apk=$apkPath"
@@ -167,6 +169,7 @@ $summary = @(
     "detail=$Detail"
     "seedLine=$seedLine"
     "matchStarted=$started"
+    "runtimeErrors=$($runtimeErrors.Count)"
     "fps=$($stats.Fps)"
     "frames=$($stats.Frames)"
     "dropped=$($stats.Dropped)"
@@ -177,4 +180,8 @@ $summary | Out-File -LiteralPath (Join-Path $captureDir 'summary.txt') -Encoding
 $summary | ForEach-Object { Write-Host "[m05] $_" }
 Write-Host "[m05] Capture: $captureDir"
 if (-not $started) { exit 1 }
+if (($Fresno -or $ValleySeed) -and $runtimeErrors.Count) {
+    $runtimeErrors | Select-Object -First 3 | Write-Host
+    exit 2
+}
 exit 0

@@ -1423,7 +1423,7 @@ namespace OpenEmpires
             if (view.PlayerId != selectionManager.LocalPlayerId)
             {
                 var mm = MatchmakingManager.Instance;
-                string playerName = $"Player {view.PlayerId + 1}";
+                string playerName = view.PlayerId < 0 ? "Neutral" : $"Player {view.PlayerId + 1}";
                 if (mm?.Teams != null)
                 {
                     foreach (var team in mm.Teams)
@@ -1437,7 +1437,8 @@ namespace OpenEmpires
                     }
                     done:;
                 }
-                Color c = view.PlayerId < GameSetup.PlayerColors.Length
+                // Neutral animals have no player color.
+                Color c = view.PlayerId >= 0 && view.PlayerId < GameSetup.PlayerColors.Length
                     ? GameSetup.PlayerColors[view.PlayerId] : Color.white;
                 string hex = ColorUtility.ToHtmlStringRGB(c);
                 SetStatLine(line++, $"Owner:  <color=#{hex}>{playerName}</color>");

@@ -1,0 +1,6 @@
+
+> 12-18 10:57:18.643 18368 18393 E Unity   : IndexOutOfRangeException: Index was outside the bounds of the array.
+  12-18 10:57:18.643 18368 18393 E Unity   :   at OpenEmpires.UnitInfoUI.PopulateUnitStats (OpenEmpires.UnitView view, OpenEmpires.GameSimulation sim) [0x00000] in <00000000000000000000000000000000>:0
+  12-18 10:57:18.643 18368 18393 E Unity   :   at OpenEmpires.UnitInfoUI.LateUpdate () [0x00000] in <00000000000000000000000000000000>:0
+  12-18 10:57:18.643 18368 18393 E Unity   :
+
