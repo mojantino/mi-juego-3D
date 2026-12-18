@@ -43,11 +43,13 @@ public partial class ValleyPilot
     void Rapids(Material mat,Vector3[] vertices,Vector2[] uv,Color[] colors,int[] indices,int cols)
     {
         var texture=new Texture2D(256,256,TextureFormat.RGBA32,false,true);
+        if(match) texture.wrapMode=TextureWrapMode.Clamp;
         texture.SetPixels32(contacts);texture.Apply(false,true);
         mat.SetTexture("_Contact",texture);
         if(detail==Detail.Low) return;
         // A second displaced veil limited to the crest and splash zone.
-        const int first=196, rows=18;
+        const int rows=18;
+        int first=(vertices.Length/cols-1)/2+36;
         int offset=first*cols;
         var sheet=new Vector3[cols*rows];
         var flow=new Vector2[sheet.Length];

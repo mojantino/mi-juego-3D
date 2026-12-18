@@ -1022,7 +1022,7 @@ namespace OpenEmpires
         // Launch a local game with the player + AI bots filling the chosen mode's slots.
         // Reuses the multiplayer queue's AI-fill path (StartAIFilledGame) — just seeds its
         // inputs first so it doesn't need to be re-implemented.
-        private void StartSinglePlayerWithBots(GameMode mode)
+        private void StartSinglePlayerWithBots(GameMode mode, bool fresno = false)
         {
             username = nameInputField.text;
 
@@ -1036,10 +1036,10 @@ namespace OpenEmpires
                 aiFillNames.Add(GenerateUniqueAIName());
             aiFillTargetCount = playerCount;
 
-            StartAIFilledGame();
+            StartAIFilledGame(fresno);
         }
 
-        private void StartAIFilledGame()
+        private void StartAIFilledGame(bool fresno = false)
         {
             // Leave the server queue
             matchmakingManager.LeaveQueue();
@@ -1054,7 +1054,7 @@ namespace OpenEmpires
             {
                 if (cfg != null) cfg.MapSeed = seed;
             }
-            if (cfg != null) cfg.MapType = selectedMapType;
+            if (cfg != null) cfg.MapType = fresno ? MapType.Fresno : selectedMapType;
 
             int playerCount = aiFillTargetCount;
             int halfCount = playerCount / 2;
@@ -2105,11 +2105,14 @@ namespace OpenEmpires
             for (int i = 0; i < singlePlayerModes.Length; i++)
             {
                 GameMode modeCapture = singlePlayerModes[i];
-                CreateButton(spPanelGO.transform, singlePlayerModeLabels[i], leftX, spY - i * 42f, 250f, 34f, () =>
+                CreateButton(spPanelGO.transform, singlePlayerModeLabels[i], i == 0 ? leftX - 54f : leftX, spY - i * 42f, i == 0 ? 142f : 250f, 34f, () =>
                 {
                     StartSinglePlayerWithBots(modeCapture);
                 });
             }
+
+            CreateButton(spPanelGO.transform, "Fresno 1v1", leftX + 74f, spY, 102f, 34f, () =>
+                StartSinglePlayerWithBots(GameMode.OneVsOne, true));
 
             CreateButton(spPanelGO.transform, "Back", leftX, spY - singlePlayerModes.Length * 42f - 12f, 250f, 30f, () =>
             {

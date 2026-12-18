@@ -3,10 +3,10 @@ using static UnityEngine.Mathf;
 using static UnityEngine.Random;
 public partial class ValleyPilot
 {
-    void Sward()
+    void Sward(int offset=0)
     {
         var old=state;
-        InitState(1735);
+        InitState(1735-offset);
         var mat=Paint(Texture2D.whiteTexture,5);
         Color green=Tint("829334"),hay=Tint("cdad53"),lime=Tint("afb838");
         for(int tile=0;tile<12;tile++)
@@ -14,7 +14,8 @@ public partial class ValleyPilot
             var bed=new ValleyBatch();
             for(int j=0;j<620+310*(int)detail;j++)
             {
-                float x=(tile%4-2)*9+value*9,z=(tile/4-2)*9+value*9;
+                float x=(tile%4-2)*9+value*9,z=(tile/4-2)*9+value*9+offset;
+                if(match && Mathf.Abs(x+5)<3 && Mathf.Abs(z+43)<3) continue;
                 if(Bank(x,z)<.31f || Road(x,z)<.73f || Shelf(x,z)>.05f ||
                     Abs(x)<3.15f&&Abs(z)<2.33f || Abs(x+5)<2.56f&&Abs(z-.6f)<2 ||
                     Abs(x-1)<1.32f&&Abs(z-2)<1.21f || Abs(x+7)<1.1f&&Abs(z+5)<1.1f) continue;

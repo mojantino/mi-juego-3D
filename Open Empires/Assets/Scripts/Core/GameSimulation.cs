@@ -750,15 +750,20 @@ namespace OpenEmpires
         {
             this.config = config;
             this.playerCount = playerCount;
-            int mapSize = SimulationConfig.GetMapSize(playerCount);
+            bool fresno = config.MapType == MapType.Fresno && playerCount == 2;
+            int mapSize = fresno ? FresnoTerrain.Size : SimulationConfig.GetMapSize(playerCount);
             UnitRegistry = new UnitRegistry();
             BuildingRegistry = new BuildingRegistry();
             ResourceManager = new ResourceManager();
             MapData = new MapData(mapSize, mapSize);
-            var (tiles, heights, basePositions, forestDensity) = MapGenerator.Generate(mapSize, mapSize,
-                config.MapSeed, config.WaterThreshold, playerCount, teamAssignments, config.MapType);
-            MapData.ApplyGenerationResult(tiles, heights, forestDensity);
-            MapData.BasePositions = basePositions;
+            if (fresno) FresnoTerrain.Fill(MapData);
+            else
+            {
+                var layout = MapGenerator.Generate(mapSize, mapSize,
+                    config.MapSeed, config.WaterThreshold, playerCount, teamAssignments, config.MapType);
+                MapData.ApplyGenerationResult(layout.Item1, layout.Item2, layout.Item4);
+                MapData.BasePositions = layout.Item3;
+            }
             CommandBuffer = new CommandBuffer();
             AiCommandBuffer = new CommandBuffer();
             movementSystem = new UnitMovementSystem();

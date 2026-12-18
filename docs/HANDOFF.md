@@ -282,3 +282,4 @@ Notes:
 4. Native keyboard support for name/chat fields; touch-friendly UI sizes if needed.
 5. Triage the 75 build warnings, profile memory/FPS, test Vulkan vs GLES3.
 6. Online multiplayer on Android (only if desired) and release signing/CI.
+M06 · Fresno 1v1 en desarrollo sobre M05. Auditoría en docs/evidence/m06/AUDIT.md. Editor con 95 nodos y ruta comprobada entre bases. EditMode 22/22. Falta validar en partida Android.

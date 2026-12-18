@@ -12,33 +12,21 @@ public partial class ValleyPilot : MonoBehaviour
     public Shader surface, water, air;
     public GameObject villager;
     public MapData Map {get; private set;}
-    const int Origin=48;
+    int Origin => match?FresnoTerrain.Origin:48;
     Camera eye;
     Vector3 focus;
     float zoom=11.4f;
     Material ground;
-    static float Noise(float x,float z) => PerlinNoise(x+57,z+37);
-    static float S(float a,float b,float v) => SmoothStep(0,1,InverseLerp(a,b,v));
-    static float Channel(float z) => 8.4f+1.64f*Sin(.35f*z)+.92f*Sin(.63f*z+.3f);
-    static float Width(float z) => 1.94f+1.72f*Exp(-Pow((z+4)/3,2))+.28f*Cos(z);
-    static float Bank(float x,float z) => Abs(x-Channel(z))-Width(z);
-    static float Shelf(float x,float z) => S(8,10,z+Min(1.7f,Abs(x-Channel(z))*.29f)+.52f*Sin(x*2));
-    static float Road(float x,float z) => Min(Abs(z+2+.7f*Sin(.52f*x)),Abs(x+3+1.5f*Sin(.45f*z)));
-    static float Forest(float x,float z) => S(7,12,Max(Abs(x+2),Abs(z))+3*Noise(x*.24f,z*.24f)-1);
-    static float Relief(float x,float z)
-    {
-        float hill=3.6f*Exp(-Pow((x+12)/5,2)-Pow((z-4)/5,2));
-        float peak=5*Exp(-Pow((x+1)/6,2)-Pow((z-13)/4,2));
-        float upland=hill+peak+Forest(x,z)*(Noise(x*.28f,z*.28f)-.35f);
-        return 3.25f*Shelf(x,z)+Lerp(-1.45f,upland,S(-1.1f,1.2f,Bank(x,z)));
-    }
-    static float Littoral(float x,float z)
-    {
-        float bank=Bank(x,z), shore=Strand(z,Sign(x-Channel(z)));
-        float baseHeight=Relief(x,z);
-        float shallows=-.62f+.32f*bank+.12f*(Noise(x*2,z*2)-.5f);
-        return Lerp(baseHeight,shallows,S(-1.65f,-.5f,bank)*S(1.05f,.3f,bank)*shore*S(7,4,z));
-    }
+    static float Noise(float x,float z) => FresnoTerrain.Noise(x,z);
+    static float S(float a,float b,float v) => FresnoTerrain.S(a,b,v);
+    static float Channel(float z) => FresnoTerrain.Channel(z);
+    static float Width(float z) => FresnoTerrain.Width(z);
+    static float Bank(float x,float z) => FresnoTerrain.Bank(x,z);
+    static float Shelf(float x,float z) => FresnoTerrain.Shelf(x,z);
+    static float Road(float x,float z) => FresnoTerrain.Road(x,z);
+    static float Forest(float x,float z) => FresnoTerrain.Forest(x,z);
+    static float Relief(float x,float z) => FresnoTerrain.Relief(x,z);
+    static float Littoral(float x,float z) => FresnoTerrain.Littoral(x,z);
     float H(float x,float z) => Map.SampleHeight(x+Origin,z+Origin)*8;
     Vector3 Point(float x,float z) => new(x,H(x,z),z);
     static Color Tint(string hex) {ColorUtility.TryParseHtmlString("#"+hex,out var c); return c.linear;}
@@ -118,6 +106,12 @@ public partial class ValleyPilot : MonoBehaviour
         RenderSettings.fogStartDistance=44;
         RenderSettings.fogEndDistance=168;
         RenderSettings.fogColor=new Color(.68f,.72f,.77f);
+        BuildLandscape();
+        Random.state=state;
+        return eye;
+    }
+    void BuildLandscape()
+    {
         ground=new Material(surface);
         ground.SetTexture("_NormalTile",refined?FlowNormals():NormalTile());
         ground.mainTexture=Resources.Load<Texture2D>("GroundTiles/Tile_Grass_2");
@@ -133,13 +127,12 @@ public partial class ValleyPilot : MonoBehaviour
         TerrainMesh();
         if(laboratory) ArtStudy(); else Populate();
         Atmosphere();
-        Random.state=state;
-        return eye;
     }
     partial void Populate();
     void TerrainMesh()
     {
-        Map=new MapData(96,96);
+        if (!match) Map=new MapData(96,96);
+        if (!match)
         for(int i=0;i<96;i++)
         for(int j=0;j<96;j++)
         {
@@ -149,8 +142,9 @@ public partial class ValleyPilot : MonoBehaviour
                 Abs(Relief(x,z+.5f)-Relief(x,z-.5f))>.8f ||
                 Abs(Relief(x+.5f,z)-Relief(x-.5f,z))>.8f?TileType.Cliff:TileType.Grass;
         }
-        const int n=241;
+        int n=match?417:241;
         var mesh=new Mesh{name="Valley floor"};
+        if(match) mesh.indexFormat=IndexFormat.UInt32;
         var positions=new Vector3[n*n];
         var colors=new Color[n*n];
         var uv=new Vector2[n*n];
@@ -160,7 +154,7 @@ public partial class ValleyPilot : MonoBehaviour
         for(int i=0;i<n;i++)
         {
             int k=j*n+i;
-            float x=i*.25f-30,z=j*.25f-30;
+            float x=FloorCoordinate(i),z=FloorCoordinate(j);
             positions[k]=Point(x,z);
             float grit=Noise(2*x,2*z), bank=Bank(x,z);
             float path=S(refined?1.32f:1.1f,refined?.25f:.42f,Road(x,z)+S(3,6,x)+Shelf(x,z)+(refined?.83f:.45f)*(grit-.5f));
@@ -172,7 +166,9 @@ public partial class ValleyPilot : MonoBehaviour
         }
         mesh.vertices=positions; mesh.colors=colors;mesh.uv=uv;mesh.triangles=tris;
         mesh.RecalculateNormals();
-        Show(mesh,ground).AddComponent<MeshCollider>().sharedMesh=mesh;
+        var floor=Show(mesh,ground);
+        floor.AddComponent<MeshCollider>().sharedMesh=mesh;
+        if(match) { floor.tag="Ground"; floor.layer=LayerMask.NameToLayer("Ground"); }
     }
     GameObject Show(Mesh mesh,Material mat)
     {

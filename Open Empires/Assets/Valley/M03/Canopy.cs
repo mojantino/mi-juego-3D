@@ -94,5 +94,11 @@ public partial class ValleyPilot
         group.RecalculateBounds();
         group.transform.SetPositionAndRotation(p,Quaternion.Euler(Range(-6f,6f),Range(0,360),Range(-5f,5f)));
         group.transform.localScale=Vector3.one*h;
+        if(match && p.x<Channel(p.z) && p.z<5 && p.x>-29 && p.z>-53)
+        {
+            var tile=Map.Tiles[FloorToInt(p.x)+Origin,FloorToInt(p.z)+Origin];
+            if(tile!=OpenEmpires.TileType.Cliff && tile!=OpenEmpires.TileType.River)
+                group.gameObject.SetActive(false);
+        }
     }
 }

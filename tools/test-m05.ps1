@@ -17,6 +17,7 @@ param(
     [string]$AdbPath,
     [switch]$Reinstall,
     [switch]$Installed,
+    [switch]$Fresno,
     [ValidateRange(-1,2)][int]$Detail = -1,
     [string]$Seed,
     [int]$LaunchWaitSeconds = 24,
@@ -107,8 +108,9 @@ if ($Seed) {
 
 HoldTap 531 594 80
 Start-Sleep -Seconds 2
-HoldTap 531 519 80
+if($Fresno){ Screenshot "modes"; HoldTap 625 519 80 }else{ HoldTap 531 519 80 }
 $started = WaitForMarker '\[SyncCheck\] Tick0 Checksum=' $GameStartTimeoutSeconds
+if($Fresno -and $started){$started=WaitForMarker '\[Fresno\] Pilot terrain' 10 }
 if (-not $started) { Write-Warning '[m05] Local match marker not seen' }
 # The first rendered gameplay frame can arrive a few seconds after SyncCheck;
 # 5 s was not always enough and produced a blank-window screenshot.
@@ -130,7 +132,7 @@ if ($FpsSeconds -gt 0) {
     Write-Host "[m05] $pss"
 }
 $interesting = (& $adb -s $Serial logcat -d -v threadtime 2>&1 |
-    Select-String '\[ValleyMap\]|\[SyncCheck\]|Exception|FATAL EXCEPTION|Shader error' |
+    Select-String '\[Fresno\]|\[ValleyMap\]|\[SyncCheck\]|Exception|FATAL EXCEPTION|Shader error' |
     ForEach-Object { $_.Line } | Select-Object -Last 120)
 $interesting | Out-File -LiteralPath (Join-Path $captureDir 'logcat-interesting.txt') -Encoding UTF8
 $summary = @(

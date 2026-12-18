@@ -24,7 +24,8 @@ public partial class ValleyPilot
     }
     partial void River()
     {
-        const int cols=49,rows=321;
+        const int cols=49;
+        int rows=match?1025:321;
         var v=new Vector3[cols*rows];
         var uv=new Vector2[v.Length];
         var color=new Color[v.Length];
@@ -34,7 +35,7 @@ public partial class ValleyPilot
         for(int i=0;i<cols;i++)
         {
             int k=j*cols+i;
-            float z=(j-160)*.1875f,u=(i-24)/24f;
+            float z=(j-(rows-1)/2)*.1875f,u=(i-24)/24f;
             float x=Channel(z)+u*(Width(z)+.19f);
             if(refined) x+=u*.16f*Sin(z*2.7f+u*2)*S(7,5,z);
             float lip=refined?.21f*Sin(u*6)+.14f*Sin(u*11):0;

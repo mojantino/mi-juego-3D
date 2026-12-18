@@ -27,11 +27,11 @@ public partial class ValleyPilot
         // Consume the same random values even when only the data is needed: the
         // hidden cliff rocks are replaced by CliffFace but the rest of the scene
         // layout must keep its exact seeded random stream.
-        var model=crags[Range(0,crags.Length)];
+        int index=Range(0,QuarryEnabled?6:crags.Length);
         var rotation=Quaternion.Euler(Range(-12f,12f),Range(0,360),Range(-9f,9f));
         float zScale=Range(.78f,1.3f);
         if(!build) return;
-        if(QuarryEnabled) model=Slab(6+System.Array.IndexOf(crags,model)%6,radius<.45f||detail==Detail.Low?1:0);
+        var model=QuarryEnabled?Slab(6+index,radius<.45f||detail==Detail.Low?1:0):crags[index];
         var go=Show(model,StoneMaterial());
         go.transform.SetPositionAndRotation(p,rotation);
         go.transform.localScale=new Vector3(radius,height,radius*zScale);

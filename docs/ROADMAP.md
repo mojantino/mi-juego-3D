@@ -133,3 +133,4 @@ M04 R3.2 Primer pase de hábitats y claros revisado.
 M04 R3 · Cuatro pasadas en ValleyM03.unity. Validado en BlueStacks en los tres niveles. [Comparación](evidence/m04-r3/README.md). Pendientes el recorrido largo en dispositivo físico y el ajuste de las siluetas a corta distancia.
 
 M04 R4 · Biblioteca de Blender, laboratorio e integración completados. [Dos pasadas en Android](evidence/m04-r4/README.md). Pendiente aislar la bajada de FPS en Medio y Alto en teléfono físico.
+M06 · Integración del valle fijo en la partida local 1v1. Las variantes por semilla quedan condicionadas a la prueba del mapa fijo en Android.

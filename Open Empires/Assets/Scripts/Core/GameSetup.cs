@@ -399,7 +399,8 @@ namespace OpenEmpires
             {
                 cam.SetBounds(sim.MapData.Width, sim.MapData.Height);
                 Vector2Int basePos = basePositions[localPlayerId];
-                cam.PivotPosition = new Vector3(basePos.x, 0f, basePos.y);
+                if (sim.MapData.IsFresno) cam.FrameFresno(FresnoTerrain.Origin);
+                else cam.PivotPosition = new Vector3(basePos.x, 0f, basePos.y);
             }
 
             // Pre-populate known sets so resources and enemy TCs show as ghosts

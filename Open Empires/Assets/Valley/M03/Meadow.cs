@@ -4,7 +4,7 @@ using static UnityEngine.Random;
 
 public partial class ValleyPilot
 {
-    void Meadow()
+    void Meadow(float offset=0)
     {
         var blades=new ValleyBatch();
         var litter=new ValleyBatch();
@@ -12,7 +12,8 @@ public partial class ValleyPilot
         int q=(int)detail;
         for(int j=0;j<1450+950*q;j++)
         {
-            float x=Range(-20f,20f),z=Range(-16f,14f);
+            float x=Range(-20f,20f),z=Range(-16f,14f)+offset;
+            if(offset!=0 && Abs(x+5)<3 && Abs(z+43)<3) continue;
             float verge=Road(x,z);
             if(verge<.83f||Bank(x,z)<.27f||Abs(z)<2.35f&&Abs(x)<4.4f) continue;
             float density=Noise(x*.74f,z*.74f);

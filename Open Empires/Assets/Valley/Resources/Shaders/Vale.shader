@@ -1,6 +1,6 @@
 Shader "Vale/Surface"
 {
- Properties { _Quarry("Talus",Float)=0  _MainTex("Grass",2D)="white"{} _Stone("Gravel",2D)="white"{} _Loam("Leaves",2D)="white"{} _NormalTile("Detail",2D)="bump"{} _Shade("Occlusion",2D)="black"{} _Moss("Moss",2D)="gray"{} _RockDetail("Rock detail",2D)="gray"{} _RockNormal("Rock normal",2D)="bump"{} _Cobble("Cobble",2D)="gray"{} _Kind("Kind",Float)=0
+ Properties { _ValeOrigin("Pilot offset",Float)=0 _Quarry("Talus",Float)=0  _MainTex("Grass",2D)="white"{} _Stone("Gravel",2D)="white"{} _Loam("Leaves",2D)="white"{} _NormalTile("Detail",2D)="bump"{} _Shade("Occlusion",2D)="black"{} _Moss("Moss",2D)="gray"{} _RockDetail("Rock detail",2D)="gray"{} _RockNormal("Rock normal",2D)="bump"{} _Cobble("Cobble",2D)="gray"{} _Kind("Kind",Float)=0
  _MapMode("Map mode",Float)=0 _GroundMask("Ground mask",2D)="black"{} _MapSize("Map size",Float)=256 _WaterLevel("Water level",Float)=2.4 _FogActive("Fog active",Float)=0 _FogOfWarTex("Fog of war",2D)="black"{} _Color("Color",Color)=(1,1,1,1) _BaseColor("Base Color",Color)=(1,1,1,1) _FlashColor("Flash Color",Color)=(1,1,1,1) _FlashAmount("Flash Amount",Range(0,1))=0 _Surface("Surface",Float)=0 _Blend("Blend",Float)=0 _SrcBlend("SrcBlend",Float)=1 _DstBlend("DstBlend",Float)=0 _ZWrite("ZWrite",Float)=1 }
  SubShader {
  Tags {"RenderPipeline"="UniversalPipeline" "RenderType"="Opaque"}
@@ -17,7 +17,7 @@ Shader "Vale/Surface"
  float2 _CameraFocusXZ;
  float4 _CameraFogDir,_CloudParams,_CloudParams2,_CloudDirection;
  CBUFFER_START(UnityPerMaterial)
- float _Kind,_Quarry,_MapMode,_MapSize,_WaterLevel,_FogActive;
+ float _ValeOrigin,_Kind,_Quarry,_MapMode,_MapSize,_WaterLevel,_FogActive;
  float4 _Color,_BaseColor,_FlashColor;
  float _FlashAmount,_Surface,_Blend,_SrcBlend,_DstBlend,_ZWrite;
  CBUFFER_END
@@ -58,7 +58,7 @@ Shader "Vale/Surface"
     o.world=TransformObjectToWorld(p.xyz);
     if(_Kind==4 && _Quarry>.5)
     {
-        float3 w=o.world;
+        float3 w=o.world-float3(_ValeOrigin,0,_ValeOrigin);
         float gain=saturate(w.y*.65);
         o.world.x+=gain*(.145*sin(w.z*3+w.y*1.7)+.073*sin(w.x*5+w.y*3));
         o.world.z+=gain*(.13*sin(w.x*2.7+w.y)+.08*cos(w.x*5-w.y*2));
@@ -149,7 +149,7 @@ Shader "Vale/Surface"
     }
     else if(_Kind==4 && _Quarry>.5)
     {
-        float3 w=i.world;
+        float3 w=i.world-float3(_ValeOrigin,0,_ValeOrigin);
         half3 weights=pow(abs(n),4);
         weights/=max(.001,weights.x+weights.y+weights.z);
         float tilt=.13*sin(w.x*1.4+w.z*1.6)+.041*sin(w.x*4.8+w.y*3);
@@ -192,7 +192,7 @@ Shader "Vale/Surface"
     }
     else if(_Kind==4)
     {
-        float3 w=i.world;
+        float3 w=i.world-float3(_ValeOrigin,0,_ValeOrigin);
         half up=saturate(n.y);
         float2 wall=float2(w.x*.72+w.z*.69,w.y+.16*w.x-.08*w.z);
         float2 top=w.xz;
@@ -303,7 +303,11 @@ Shader "Vale/Surface"
             result=lerp(result,half3(0,0,0),fogAlpha);
         }
     }
-    else result=lerp(result,half3(.38,.44,.53),.086*smoothstep(6,23,i.world.z));
+    else
+    {
+        result=lerp(result,half3(.38,.44,.53),.086*smoothstep(6,23,i.world.z-_ValeOrigin));
+        if(_FogActive>.5) result*=1-tex2D(_FogOfWarTex,i.world.xz/_FogOfWarParams.xy).a;
+    }
     return half4(result,_BaseColor.a);
  }
  ENDHLSL

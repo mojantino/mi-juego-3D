@@ -1,0 +1,6 @@
+[ValleyMap] Catalogue loaded 12 materials, talus present
+[Fresno] Pilot terrain + Current + Talus, 27 surface materials, 144 tiles
+[ValleyMap] Resource art: replaced 95, failed 0 of 95
+[ValleyMap] Environment built profile=High seed=42 map=144x144 resources=95 time=2240ms
+[Fresno] 2 path waypoints, 18865 hazards, bases and spawns clear
+[ValleyMapPreview] map preview seed=42 map=144 players=2 profile=High mapInit=341ms views=3088ms resources wood=82 food=6 gold=4 stone=3 tiles cliff=17975 rock=0 water=890

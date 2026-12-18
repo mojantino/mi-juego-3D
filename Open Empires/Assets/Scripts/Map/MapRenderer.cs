@@ -110,9 +110,13 @@ namespace OpenEmpires
             billboardContainer = containerGo.transform;
 
             LoadTreeMaterials();
-            CreateTerrainMesh(mapData);
-            CreateWaterPlane(mapData);
-            SpawnResourceNodes(mapData, playerBases);
+            if (mapData.IsFresno) SpawnFresnoNodes(mapData);
+            else
+            {
+                CreateTerrainMesh(mapData);
+                CreateWaterPlane(mapData);
+                SpawnResourceNodes(mapData, playerBases);
+            }
 
             Debug.Log($"[MapRenderer] Spawned {resourceNodeViews.Count} resource nodes.");
 
@@ -992,6 +996,43 @@ namespace OpenEmpires
                     SpawnResourceNode(mapData, ResourceType.Wood, ClampToMap(x, z), 100, null);
                 }
             }
+        }
+
+        private void SpawnFresnoNodes(MapData map)
+        {
+            const int o = FresnoTerrain.Origin;
+            void Place(ResourceType type, int x, int z)
+            {
+                var prefab = type == ResourceType.Food ? berryBushPrefab : type == ResourceType.Stone ?
+                    stoneMinePrefab : type == ResourceType.Gold ? goldMinePrefab : null;
+                SpawnResourceNode(map, type, new Vector3(o+x,0,o+z),
+                    type == ResourceType.Wood ? 100 : type == ResourceType.Food ? 500 : 3000, prefab);
+            }
+            // Each deposit uses the same snapped 2x2 footprint as the other maps.
+            foreach (int z in new[] {0,-44})
+            {
+                Place(ResourceType.Food,1,z+1);
+                Place(ResourceType.Food,-11,z-5);
+                Place(ResourceType.Gold,1,z-7);
+                Place(ResourceType.Stone,-9,z==0?-9:-39);
+                for (int j=0;j<4;j++)
+                for (int k=0;k<4;k++)
+                    Place(ResourceType.Wood,-13-2*k,z-1-2*j);
+            }
+            Place(ResourceType.Stone,-9,3);
+            Place(ResourceType.Gold,-19,-15);
+            Place(ResourceType.Food,-7,-13);
+            for (int i=0;i<6;i++)
+            for (int j=0;j<4;j++)
+                Place(ResourceType.Wood,-19-i*2,-11-2*j);
+            for (int j=0;j<15;j++)
+                if(j%4!=2) Place(ResourceType.Wood,3,-9-2*j);
+            Place(ResourceType.Gold,-13,-31);
+            Place(ResourceType.Stone,-17,-25);
+            Place(ResourceType.Food,-9,-33);
+            for (int i=0;i<5;i++)
+            for (int j=0;j<6;j++)
+                if((i*3+j)%5!=1) Place(ResourceType.Wood,-19-2*i,-25-2*j);
         }
 
         private void SpawnResourceNodes(MapData mapData, Vector2Int[] playerBases)

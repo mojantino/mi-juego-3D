@@ -121,8 +121,17 @@ public sealed class ValleyMapOverlay : MonoBehaviour
         var art = ValleyMapArtCatalog.Load(masks, renderer.HeightScale, waterY, settings);
         renderer.RegisterEnvironmentMaterials(art.FogMaterials);
 
-        ReplaceTerrain(renderer, art, environmentRoot.transform);
-        ReplaceWater(renderer, art, settings, waterY);
+        if(map.IsFresno)
+        {
+            ValleyPilot.BuildMatch(renderer,map,environmentRoot.transform,profile);
+            settings.ShadowDistance=60;
+            settings.TreeShadows=true;
+        }
+        else
+        {
+            ReplaceTerrain(renderer, art, environmentRoot.transform);
+            ReplaceWater(renderer, art, settings, waterY);
+        }
 
         // The old billboard layer must be visibly gone before the new resources
         // are attached; ResourceNode still uses the same colliders and data.
@@ -130,8 +139,11 @@ public sealed class ValleyMapOverlay : MonoBehaviour
         if (renderer.BillboardContainer != null)
             renderer.BillboardContainer.gameObject.SetActive(false);
 
-        ValleyMapGroundCover.Build(art, settings, map, masks, bases, waterY, seed, environmentRoot.transform);
-        ValleyMapRocks.Build(art, settings, map, seed, waterY, environmentRoot.transform);
+        if(!map.IsFresno)
+        {
+            ValleyMapGroundCover.Build(art, settings, map, masks, bases, waterY, seed, environmentRoot.transform);
+            ValleyMapRocks.Build(art, settings, map, seed, waterY, environmentRoot.transform);
+        }
 
         ApplyLighting(renderer, seed, settings, environmentRoot.transform);
         sw.Stop();

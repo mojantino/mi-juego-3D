@@ -99,6 +99,19 @@ namespace OpenEmpires
             edgePanWhileBoxSelecting = PlayerPrefs.GetInt("CameraEdgePanWhileBoxSelecting", 0) == 1;
         }
 
+        private bool fresnoView;
+        public void FrameFresno(float origin)
+        {
+            fresnoView = true;
+            pitch = 39f;
+            currentYaw = targetYaw = 0f;
+            currentZoom = targetZoom = 11.4f;
+            maxZoomDistance = 14f;
+            pivot.position = targetPivotPos = new Vector3(origin, 0, origin);
+            cam.orthographicSize = currentZoom;
+            SmoothRotation();
+        }
+
         public void SetBounds(int mapWidth, int mapHeight)
         {
             centerX = mapWidth / 2f;
@@ -314,6 +327,11 @@ namespace OpenEmpires
 
         private void ClampPosition()
         {
+            if (fresnoView)
+            {
+                targetPivotPos.x = Mathf.Clamp(targetPivotPos.x, centerX-32, centerX+9);
+                targetPivotPos.z = Mathf.Clamp(targetPivotPos.z, centerZ-51, centerZ+5);
+            }
             float dx = targetPivotPos.x - centerX;
             float dz = targetPivotPos.z - centerZ;
             float dist = Mathf.Sqrt(dx * dx + dz * dz);

@@ -30,6 +30,7 @@ namespace OpenEmpires
             new Vector2Int( 1, -1), // SE
             new Vector2Int(-1, -1), // SW
         };
+        public bool IsFresno { get; internal set; }
         public int Width { get; private set; }
         public int Height { get; private set; }
         public TileType[,] Tiles { get; private set; }

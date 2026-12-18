@@ -57,13 +57,15 @@ public static class ValleyMapPreview
         var cam = CreateCamera();
         CreateSun();
 
-        int mapSize = SimulationConfig.GetMapSize(players);
+        bool fresno=tag.StartsWith("fresno");
+        int mapSize = fresno?FresnoTerrain.Size:SimulationConfig.GetMapSize(players);
         var teams = new int[players];
         for (int i = 0; i < players; i++) teams[i] = i < Mathf.CeilToInt(players / 2f) ? 0 : 1;
-        var gen = MapGenerator.Generate(mapSize, mapSize, seed, WaterThreshold, players, teams, MapType.AlbionLowlands);
-        var map = new MapData(mapSize, mapSize);
-        map.ApplyGenerationResult(gen.tiles, gen.heights, gen.forestDensity);
-        map.BasePositions = gen.basePositions;
+        var cfg=ScriptableObject.CreateInstance<SimulationConfig>();
+        cfg.MapSeed=seed;
+        cfg.MapType=fresno?MapType.Fresno:MapType.AlbionLowlands;
+        var sim=new GameSimulation(cfg,players,teams);
+        var map=sim.MapData;
 
         var rendererGo = new GameObject("MapRenderer");
         var mapRenderer = rendererGo.AddComponent<MapRenderer>();
@@ -75,10 +77,34 @@ public static class ValleyMapPreview
         so.ApplyModifiedPropertiesWithoutUndo();
 
         var mapSw = System.Diagnostics.Stopwatch.StartNew();
-        mapRenderer.Initialize(map, gen.basePositions, seed);
+        mapRenderer.Initialize(map, map.BasePositions, seed);
         mapSw.Stop();
-        ValleyMapOverlay.BuildForPreview(mapRenderer, map, gen.basePositions, seed, profile);
+        ValleyMapOverlay.BuildForPreview(mapRenderer, map, map.BasePositions, seed, profile);
 
+        if(fresno)
+        {
+            for(int p=0;p<2;p++)
+            {
+                var b=map.BasePositions[p];
+                for(int x=0;x<4;x++) for(int z=0;z<4;z++)
+                    if(!map.IsWalkable(b.x+x,b.y+z)) throw new InvalidDataException($"TC {p} blocked {x},{z}");
+                for(int x=-2;x<=7;x++) for(int z=-3;z<=-2;z++)
+                    if(!map.IsWalkable(b.x+x,b.y+z)) throw new InvalidDataException($"Spawn {p} blocked {x},{z}");
+                sim.CreateBuilding(p,BuildingType.TownCenter,b.x,b.y,false,true);
+            }
+            map.ComputeHoleMap();
+            var route=GridPathfinder.FindPath(map,map.BasePositions[0]+Vector2Int.down,map.BasePositions[1]+Vector2Int.up*4);
+            if(route==null||route.Count==0||route[route.Count-1]!=map.BasePositions[1]+Vector2Int.up*4) throw new InvalidDataException("Disconnected starting bases");
+            int hazards=0;
+            for(int x=0;x<map.Width;x++) for(int z=0;z<map.Height;z++)
+            {
+                if(map.Tiles[x,z]!=TileType.Cliff&&map.Tiles[x,z]!=TileType.River) continue;
+                if(map.IsWalkable(x,z)||map.IsBuildable(x,z)||map.IsBuildableForFarm(x,z))
+                    throw new InvalidDataException("Unprotected hazard");
+                hazards++;
+            }
+            Debug.Log($"[Fresno] {route.Count} path waypoints, {hazards} hazards, bases and spawns clear");
+        }
         // Match the serialized AtmosphereController values from SampleScene. The
         // real scene drives these globals every frame; the headless harness sets
         // them directly so the map review is not artificially flat.
@@ -95,21 +121,22 @@ public static class ValleyMapPreview
         var shot = new Texture2D(ShotW, ShotH, TextureFormat.RGB24, false);
         cam.targetTexture = rt;
         var viewSw = System.Diagnostics.Stopwatch.StartNew();
-        Vector3 basePivot = new Vector3(gen.basePositions[0].x, 0f, gen.basePositions[0].y);
+        Vector3 basePivot = new Vector3(map.BasePositions[0].x, 0f, map.BasePositions[0].y);
         Vector3 mapCentre = new Vector3(map.Width * 0.5f, 0f, map.Height * 0.5f);
         // First render warms the URP camera/volume/shadow state. Without it the
         // very first readback can catch an unlit dark frame in batch mode.
         Aim(cam, mapCentre, 32f);
         cam.Render();
         cam.Render();
-        Save(cam, rt, shot, logs, tag, "base", 15f, basePivot);
+        Save(cam, rt, shot, logs, tag, "base", fresno?11.4f:15f, fresno?mapCentre:basePivot);
         Save(cam, rt, shot, logs, tag, "base-close", 8f, basePivot + new Vector3(1.5f, 0f, 1.5f));
+        if(fresno) Save(cam,rt,shot,logs,tag,"south",11.4f,mapCentre+Vector3.back*43);
         Save(cam, rt, shot, logs, tag, "wide", 32f, mapCentre);
         Save(cam, rt, shot, logs, tag, "max", 40f, mapCentre);
 
         var forest = FindResourceFocus(map, ResourceType.Wood, mapCentre);
         if (forest.HasValue) Save(cam, rt, shot, logs, tag, "forest", 6f, forest.Value);
-        var water = FindTileFocus(map, mapCentre, t => t == TileType.Water, 60);
+        var water = FindTileFocus(map, mapCentre, t => t == TileType.Water || t == TileType.River, 60);
         if (water.HasValue) Save(cam, rt, shot, logs, tag, "water", 7f, water.Value);
         var cliff = FindTileFocus(map, mapCentre, t => t == TileType.Cliff, 110);
         if (!cliff.HasValue) cliff = FindTileFocus(map, mapCentre, t => t == TileType.Rock, 110);
@@ -143,7 +170,7 @@ public static class ValleyMapPreview
             {
                 if (map.Tiles[x, z] == TileType.Cliff) cliffTiles++;
                 else if (map.Tiles[x, z] == TileType.Rock) rockTiles++;
-                else if (map.Tiles[x, z] == TileType.Water) waterTiles++;
+                else if (map.Tiles[x, z] == TileType.Water || map.Tiles[x,z]==TileType.River) waterTiles++;
             }
         string summary = $"map preview seed={seed} map={mapSize} players={players} profile={profile} " +
                          $"mapInit={mapSw.ElapsedMilliseconds}ms views={viewSw.ElapsedMilliseconds}ms " +
@@ -233,7 +260,7 @@ public static class ValleyMapPreview
     static void Aim(Camera cam, Vector3 focus, float size)
     {
         cam.orthographicSize = size;
-        cam.transform.rotation = Quaternion.Euler(30f, 45f, 0f);
+        cam.transform.rotation = Env("VALE_MAP_OUT","map").StartsWith("fresno")?Quaternion.Euler(39,0,0):Quaternion.Euler(30f,45f,0f);
         cam.transform.position = focus - cam.transform.forward * 55f;
         Vector3 fwd = cam.transform.forward;
         Vector2 xz = new Vector2(fwd.x, fwd.z).normalized;

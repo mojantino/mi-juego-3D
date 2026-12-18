@@ -19,6 +19,7 @@ public partial class ValleyPilot
     void Atmosphere()
     {
         var mask=new Texture2D(512,512,TextureFormat.RGBA32,false,true);
+        if(match) mask.wrapMode=TextureWrapMode.Clamp;
         mask.SetPixels32(shade);mask.Apply(false,true);
         ground.SetTexture("_Shade",mask);
         if(detail==Detail.Low) return;

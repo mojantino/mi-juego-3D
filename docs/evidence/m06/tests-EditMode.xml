@@ -1,0 +1,1751 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="22" result="Passed" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-18 09:36:22Z" end-time="2026-12-18 09:36:25Z" duration="3,2510026">
+  <test-suite type="TestSuite" id="1000" name="Open Empires" fullname="Open Empires" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-12-18 09:36:22Z" end-time="2026-12-18 09:36:25Z" duration="3.251003" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1028" name="OpenEmpires.EditModeTests.dll" fullname="C:/Users/Betto/Desktop/juego 3D/OpenEmpires/Open Empires/Library/ScriptAssemblies/OpenEmpires.EditModeTests.dll" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-12-18 09:36:22Z" end-time="2026-12-18 09:36:25Z" duration="3.230628" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="14020" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1029" name="OpenEmpires" fullname="OpenEmpires" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-12-18 09:36:22Z" end-time="2026-12-18 09:36:25Z" duration="3.229071" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1030" name="Tests" fullname="OpenEmpires.Tests" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-12-18 09:36:22Z" end-time="2026-12-18 09:36:25Z" duration="3.228108" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1002" name="FormationFacingTests" fullname="OpenEmpires.Tests.FormationFacingTests" classname="OpenEmpires.Tests.FormationFacingTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-18 09:36:22Z" end-time="2026-12-18 09:36:23Z" duration="0.579973" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1003" name="GroupedFacingFormation_KeepsDestinationAtCentroid" fullname="OpenEmpires.Tests.FormationFacingTests.GroupedFacingFormation_KeepsDestinationAtCentroid" methodname="GroupedFacingFormation_KeepsDestinationAtCentroid" classname="OpenEmpires.Tests.FormationFacingTests" runstate="Runnable" seed="1898402758" result="Passed" start-time="2026-12-18 09:36:22Z" end-time="2026-12-18 09:36:22Z" duration="0.023292" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="GroupedFacingFormation_PutsEarlierGroupsInFront" fullname="OpenEmpires.Tests.FormationFacingTests.GroupedFacingFormation_PutsEarlierGroupsInFront" methodname="GroupedFacingFormation_PutsEarlierGroupsInFront" classname="OpenEmpires.Tests.FormationFacingTests" runstate="Runnable" seed="753697353" result="Passed" start-time="2026-12-18 09:36:22Z" end-time="2026-12-18 09:36:22Z" duration="0.006873" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="GroupedFacingFormation_RotatesRowsWithFacingDirection" fullname="OpenEmpires.Tests.FormationFacingTests.GroupedFacingFormation_RotatesRowsWithFacingDirection" methodname="GroupedFacingFormation_RotatesRowsWithFacingDirection" classname="OpenEmpires.Tests.FormationFacingTests" runstate="Runnable" seed="687534009" result="Passed" start-time="2026-12-18 09:36:22Z" end-time="2026-12-18 09:36:22Z" duration="0.000636" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="MovementArrival_CommitsRequestedFacingToSimulation" fullname="OpenEmpires.Tests.FormationFacingTests.MovementArrival_CommitsRequestedFacingToSimulation" methodname="MovementArrival_CommitsRequestedFacingToSimulation" classname="OpenEmpires.Tests.FormationFacingTests" runstate="Runnable" seed="45936752" result="Passed" start-time="2026-12-18 09:36:22Z" end-time="2026-12-18 09:36:22Z" duration="0.013514" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="SingleUnitFacingMove_UsesUnitSpeedAndAdvances" fullname="OpenEmpires.Tests.FormationFacingTests.SingleUnitFacingMove_UsesUnitSpeedAndAdvances" methodname="SingleUnitFacingMove_UsesUnitSpeedAndAdvances" classname="OpenEmpires.Tests.FormationFacingTests" runstate="Runnable" seed="1944217778" result="Passed" start-time="2026-12-18 09:36:22Z" end-time="2026-12-18 09:36:23Z" duration="0.500509" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SyncCheck] tick=0 PRE-CMD=D1D08F91 cmds=1
+[SyncCheck] tick=0 POST-CMD=D1D08F92
+[SyncCheck] tick=0 PRE-AI-EXEC=D1D08F92 aiCmds=0
+[SyncCheck] INIT tick=1 checksum=EE54AB69 systemDetail=D1D08F92,D204B3DB,D204B3DB,D204B3DB,D204B3DB,D204B3DB,D204B3DB,D204B3DB,D204B3DB
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1008" name="FresnoTests" fullname="OpenEmpires.Tests.FresnoTests" classname="OpenEmpires.Tests.FresnoTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-18 09:36:23Z" end-time="2026-12-18 09:36:25Z" duration="2.588912" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1013" name="AttackOrderDamagesOpponent" fullname="OpenEmpires.Tests.FresnoTests.AttackOrderDamagesOpponent" methodname="AttackOrderDamagesOpponent" classname="OpenEmpires.Tests.FresnoTests" runstate="Runnable" seed="400106231" result="Passed" start-time="2026-12-18 09:36:23Z" end-time="2026-12-18 09:36:23Z" duration="0.548217" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SyncCheck] tick=0 PRE-CMD=C5FBD370 cmds=1
+[SyncCheck] tick=0 POST-CMD=C609EAF1
+[SyncCheck] tick=0 PRE-AI-EXEC=C609EAF1 aiCmds=0
+[SyncCheck] INIT tick=1 checksum=DE24D6F4 systemDetail=C609EAF1,A859D201,A859D201,A859D201,A859D201,A859D201,A859D201,A859D201,A859D201
+[SyncCheck] tick=1 PRE-CMD=A859D201 cmds=0
+[SyncCheck] tick=1 POST-CMD=A859D201
+[SyncCheck] tick=1 PRE-AI-EXEC=A859D201 aiCmds=0
+[SyncCheck] INIT tick=2 checksum=4980B083 systemDetail=A859D201,8AA9B911,8AA9B911,8AA9B911,8AA9B911,8AA9B911,8AA9B911,8AA9B911,8AA9B911
+[SyncCheck] tick=2 PRE-CMD=8AA9B911 cmds=0
+[SyncCheck] tick=2 POST-CMD=8AA9B911
+[SyncCheck] tick=2 PRE-AI-EXEC=8AA9B911 aiCmds=0
+[SyncCheck] tick=3 checksum=B4DC8A12
+[SyncCheck] tick=3 PRE-CMD=6CF9A021 cmds=0
+[SyncCheck] tick=3 POST-CMD=6CF9A021
+[SyncCheck] tick=3 PRE-AI-EXEC=6CF9A021 aiCmds=0
+[SyncCheck] tick=4 checksum=203863A1
+[SyncCheck] tick=4 PRE-CMD=4F498731 cmds=0
+[SyncCheck] tick=4 POST-CMD=4F498731
+[SyncCheck] tick=4 PRE-AI-EXEC=4F498731 aiCmds=0
+[SyncCheck] tick=5 checksum=8B943D30
+[SyncCheck] tick=5 PRE-CMD=31996E41 cmds=0
+[SyncCheck] tick=5 POST-CMD=31996E41
+[SyncCheck] tick=5 PRE-AI-EXEC=31996E41 aiCmds=0
+[SyncCheck] tick=6 checksum=F6F016BF
+[SyncCheck] tick=6 PRE-CMD=13E95551 cmds=0
+[SyncCheck] tick=6 POST-CMD=13E95551
+[SyncCheck] tick=6 PRE-AI-EXEC=13E95551 aiCmds=0
+[SyncCheck] tick=7 checksum=624BF04E
+[SyncCheck] tick=7 PRE-CMD=F6393C61 cmds=0
+[SyncCheck] tick=7 POST-CMD=F6393C61
+[SyncCheck] tick=7 PRE-AI-EXEC=F6393C61 aiCmds=0
+[SyncCheck] tick=8 checksum=CDA7C9DD
+[SyncCheck] tick=8 PRE-CMD=D8892371 cmds=0
+[SyncCheck] tick=8 POST-CMD=D8892371
+[SyncCheck] tick=8 PRE-AI-EXEC=D8892371 aiCmds=0
+[SyncCheck] tick=9 checksum=3903A36C
+[SyncCheck] tick=9 PRE-CMD=BAD90A81 cmds=0
+[SyncCheck] tick=9 POST-CMD=BAD90A81
+[SyncCheck] tick=9 PRE-AI-EXEC=BAD90A81 aiCmds=0
+[SyncCheck] tick=10 checksum=5B8CACB7
+[SyncCheck] tick=10 PRE-CMD=F651D3E5 cmds=0
+[SyncCheck] tick=10 POST-CMD=F651D3E5
+[SyncCheck] tick=10 PRE-AI-EXEC=F651D3E5 aiCmds=0
+[SyncCheck] tick=11 checksum=DDBE322D
+[SyncCheck] tick=11 PRE-CMD=E84F0212 cmds=0
+[SyncCheck] tick=11 POST-CMD=E84F0212
+[SyncCheck] tick=11 PRE-AI-EXEC=E84F0212 aiCmds=0
+[SyncCheck] tick=12 checksum=18DEF849
+[SyncCheck] tick=12 PRE-CMD=647294E2 cmds=0
+[SyncCheck] tick=12 POST-CMD=647294E2
+[SyncCheck] tick=12 PRE-AI-EXEC=647294E2 aiCmds=0
+[SyncCheck] tick=13 checksum=70939D8B
+[SyncCheck] tick=13 PRE-CMD=3E5E8C2F cmds=0
+[SyncCheck] tick=13 POST-CMD=3E5E8C2F
+[SyncCheck] tick=13 PRE-AI-EXEC=3E5E8C2F aiCmds=0
+[SyncCheck] tick=14 checksum=BB79EBF5
+[SyncCheck] tick=14 PRE-CMD=4D1E9911 cmds=0
+[SyncCheck] tick=14 POST-CMD=4D1E9911
+[SyncCheck] tick=14 PRE-AI-EXEC=4D1E9911 aiCmds=0
+[SyncCheck] tick=15 checksum=B1F251C4
+[SyncCheck] tick=15 PRE-CMD=2DB9A782 cmds=0
+[SyncCheck] tick=15 POST-CMD=2DB9A782
+[SyncCheck] tick=15 PRE-AI-EXEC=2DB9A782 aiCmds=0
+[SyncCheck] tick=16 checksum=63D19592
+[SyncCheck] tick=16 PRE-CMD=0E54B5F3 cmds=0
+[SyncCheck] tick=16 POST-CMD=0E54B5F3
+[SyncCheck] tick=16 PRE-AI-EXEC=0E54B5F3 aiCmds=0
+[SyncCheck] tick=17 checksum=B8157560
+[SyncCheck] tick=17 PRE-CMD=D8B7A0E4 cmds=0
+[SyncCheck] tick=17 POST-CMD=D8B7A0E4
+[SyncCheck] tick=17 PRE-AI-EXEC=D8B7A0E4 aiCmds=0
+[SyncCheck] tick=18 checksum=FD48992E
+[SyncCheck] tick=18 PRE-CMD=74C7B355 cmds=0
+[SyncCheck] tick=18 POST-CMD=74C7B355
+[SyncCheck] tick=18 PRE-AI-EXEC=74C7B355 aiCmds=0
+[SyncCheck] tick=19 checksum=2CD668FC
+[SyncCheck] tick=19 PRE-CMD=11312046 cmds=0
+[SyncCheck] tick=19 POST-CMD=11312046
+[SyncCheck] tick=19 PRE-AI-EXEC=11312046 aiCmds=0
+[SyncCheck] tick=20 checksum=DEB5ACCA
+[SyncCheck] tick=20 PRE-CMD=F1CC2EB7 cmds=0
+[SyncCheck] tick=20 POST-CMD=F1CC2EB7
+[SyncCheck] tick=20 PRE-AI-EXEC=F1CC2EB7 aiCmds=0
+[SyncCheck] tick=21 checksum=97CE8498
+[SyncCheck] tick=21 PRE-CMD=AB0C5AA8 cmds=0
+[SyncCheck] tick=21 POST-CMD=AB0C5AA8
+[SyncCheck] tick=21 PRE-AI-EXEC=AB0C5AA8 aiCmds=0
+[SyncCheck] tick=22 checksum=0F6C2466
+[SyncCheck] tick=22 PRE-CMD=3E8B0D99 cmds=0
+[SyncCheck] tick=22 POST-CMD=3E8B0D99
+[SyncCheck] tick=22 PRE-AI-EXEC=3E8B0D99 aiCmds=0
+[SyncCheck] tick=23 checksum=38DA6034
+[SyncCheck] tick=23 PRE-CMD=91941D0A cmds=0
+[SyncCheck] tick=23 POST-CMD=91941D0A
+[SyncCheck] tick=23 PRE-AI-EXEC=91941D0A aiCmds=0
+[SyncCheck] tick=24 checksum=EAB9A402
+[SyncCheck] tick=24 PRE-CMD=722F2B7B cmds=0
+[SyncCheck] tick=24 POST-CMD=722F2B7B
+[SyncCheck] tick=24 PRE-AI-EXEC=722F2B7B aiCmds=0
+[SyncCheck] tick=25 checksum=401783D0
+[SyncCheck] tick=25 PRE-CMD=CBD6D66C cmds=0
+[SyncCheck] tick=25 POST-CMD=CBD6D66C
+[SyncCheck] tick=25 PRE-AI-EXEC=CBD6D66C aiCmds=0
+[SyncCheck] tick=26 checksum=05D7A79E
+[SyncCheck] tick=26 PRE-CMD=AF8948DD cmds=0
+[SyncCheck] tick=26 POST-CMD=AF8948DD
+[SyncCheck] tick=26 PRE-AI-EXEC=AF8948DD aiCmds=0
+[SyncCheck] tick=27 checksum=333B9B6C
+[SyncCheck] tick=27 PRE-CMD=EAAE814E cmds=0
+[SyncCheck] tick=27 POST-CMD=EAAE814E
+[SyncCheck] tick=27 PRE-AI-EXEC=EAAE814E aiCmds=0
+[SyncCheck] tick=28 checksum=E51ADF3A
+[SyncCheck] tick=28 PRE-CMD=CB498FBF cmds=0
+[SyncCheck] tick=28 POST-CMD=CB498FBF
+[SyncCheck] tick=28 PRE-AI-EXEC=CB498FBF aiCmds=0
+[SyncCheck] tick=29 checksum=568EC708
+[SyncCheck] tick=29 PRE-CMD=582299B0 cmds=0
+[SyncCheck] tick=29 POST-CMD=582299B0
+[SyncCheck] tick=29 PRE-AI-EXEC=582299B0 aiCmds=0
+[SyncCheck] tick=30 checksum=3C5AAAD6
+[SyncCheck] tick=30 PRE-CMD=57229421 cmds=0
+[SyncCheck] tick=30 POST-CMD=57229421
+[SyncCheck] tick=30 PRE-AI-EXEC=57229421 aiCmds=0
+[SyncCheck] tick=31 checksum=0FBAF2A4
+[SyncCheck] tick=31 PRE-CMD=89BF9212 cmds=0
+[SyncCheck] tick=31 POST-CMD=89BF9212
+[SyncCheck] tick=31 PRE-AI-EXEC=89BF9212 aiCmds=0
+[SyncCheck] tick=32 checksum=C19A3672
+[SyncCheck] tick=32 PRE-CMD=6A5AA083 cmds=0
+[SyncCheck] tick=32 POST-CMD=6A5AA083
+[SyncCheck] tick=32 PRE-AI-EXEC=6A5AA083 aiCmds=0
+[SyncCheck] tick=33 checksum=F77A4748
+[SyncCheck] tick=33 PRE-CMD=08441F74 cmds=0
+[SyncCheck] tick=33 POST-CMD=08441F74
+[SyncCheck] tick=33 PRE-AI-EXEC=08441F74 aiCmds=0
+[SyncCheck] tick=34 checksum=3749D716
+[SyncCheck] tick=34 PRE-CMD=0FCC5465 cmds=0
+[SyncCheck] tick=34 POST-CMD=0FCC5465
+[SyncCheck] tick=34 PRE-AI-EXEC=0FCC5465 aiCmds=0
+[SyncCheck] tick=35 checksum=F8A962E4
+[SyncCheck] tick=35 PRE-CMD=40B479D6 cmds=0
+[SyncCheck] tick=35 POST-CMD=40B479D6
+[SyncCheck] tick=35 PRE-AI-EXEC=40B479D6 aiCmds=0
+[SyncCheck] tick=36 checksum=AA88A6B2
+[SyncCheck] tick=36 PRE-CMD=214F8847 cmds=0
+[SyncCheck] tick=36 POST-CMD=214F8847
+[SyncCheck] tick=36 PRE-AI-EXEC=214F8847 aiCmds=0
+[SyncCheck] tick=37 checksum=06061A80
+[SyncCheck] tick=37 PRE-CMD=C45790B8 cmds=0
+[SyncCheck] tick=37 POST-CMD=C45790B8
+[SyncCheck] tick=37 PRE-AI-EXEC=C45790B8 aiCmds=0
+[SyncCheck] tick=38 checksum=57D6664E
+[SyncCheck] tick=38 PRE-CMD=CD949E29 cmds=0
+[SyncCheck] tick=38 POST-CMD=CD949E29
+[SyncCheck] tick=38 PRE-AI-EXEC=CD949E29 aiCmds=0
+[SyncCheck] tick=39 checksum=0735361C
+[SyncCheck] tick=39 PRE-CMD=FCC7EB1A cmds=0
+[SyncCheck] tick=39 POST-CMD=FCC7EB1A
+[SyncCheck] tick=39 PRE-AI-EXEC=FCC7EB1A aiCmds=0
+[SyncCheck] tick=40 checksum=B91479EA
+[SyncCheck] tick=40 PRE-CMD=DD62F98B cmds=0
+[SyncCheck] tick=40 POST-CMD=DD62F98B
+[SyncCheck] tick=40 PRE-AI-EXEC=DD62F98B aiCmds=0
+[SyncCheck] tick=41 checksum=389365B8
+[SyncCheck] tick=41 PRE-CMD=83D4B2FC cmds=0
+[SyncCheck] tick=41 POST-CMD=83D4B2FC
+[SyncCheck] tick=41 PRE-AI-EXEC=83D4B2FC aiCmds=0
+[SyncCheck] tick=42 checksum=9C646D86
+[SyncCheck] tick=42 PRE-CMD=8EC698ED cmds=0
+[SyncCheck] tick=42 POST-CMD=8EC698ED
+[SyncCheck] tick=42 PRE-AI-EXEC=8EC698ED aiCmds=0
+[SyncCheck] tick=43 checksum=4BC33D54
+[SyncCheck] tick=43 PRE-CMD=BDF9E5DE cmds=0
+[SyncCheck] tick=43 POST-CMD=BDF9E5DE
+[SyncCheck] tick=43 PRE-AI-EXEC=BDF9E5DE aiCmds=0
+[SyncCheck] tick=44 checksum=FDA28122
+[SyncCheck] tick=44 PRE-CMD=9E94F44F cmds=0
+[SyncCheck] tick=44 POST-CMD=9E94F44F
+[SyncCheck] tick=44 PRE-AI-EXEC=9E94F44F aiCmds=0
+[SyncCheck] tick=45 checksum=7D216CF0
+[SyncCheck] tick=45 PRE-CMD=4506ADC0 cmds=0
+[SyncCheck] tick=45 POST-CMD=4506ADC0
+[SyncCheck] tick=45 PRE-AI-EXEC=4506ADC0 aiCmds=0
+[SyncCheck] tick=46 checksum=E0F274BE
+[SyncCheck] tick=46 PRE-CMD=4FF893B1 cmds=0
+[SyncCheck] tick=46 POST-CMD=4FF893B1
+[SyncCheck] tick=46 PRE-AI-EXEC=4FF893B1 aiCmds=0
+[SyncCheck] tick=47 checksum=9051448C
+[SyncCheck] tick=47 PRE-CMD=7F2BE0A2 cmds=0
+[SyncCheck] tick=47 POST-CMD=7F2BE0A2
+[SyncCheck] tick=47 PRE-AI-EXEC=7F2BE0A2 aiCmds=0
+[SyncCheck] tick=48 checksum=4230885A
+[SyncCheck] tick=48 PRE-CMD=5FC6EF13 cmds=0
+[SyncCheck] tick=48 POST-CMD=5FC6EF13
+[SyncCheck] tick=48 PRE-AI-EXEC=5FC6EF13 aiCmds=0
+[SyncCheck] tick=49 checksum=C1AF7428
+[SyncCheck] tick=49 PRE-CMD=0638A884 cmds=0
+[SyncCheck] tick=49 POST-CMD=0638A884
+[SyncCheck] tick=49 PRE-AI-EXEC=0638A884 aiCmds=0
+[SyncCheck] tick=50 checksum=25807BF6
+[SyncCheck] tick=50 PRE-CMD=112A8E75 cmds=0
+[SyncCheck] tick=50 POST-CMD=112A8E75
+[SyncCheck] tick=50 PRE-AI-EXEC=112A8E75 aiCmds=0
+[SyncCheck] tick=51 checksum=D4DF4BC4
+[SyncCheck] tick=51 PRE-CMD=405DDB66 cmds=0
+[SyncCheck] tick=51 POST-CMD=405DDB66
+[SyncCheck] tick=51 PRE-AI-EXEC=405DDB66 aiCmds=0
+[SyncCheck] tick=52 checksum=86BE8F92
+[SyncCheck] tick=52 PRE-CMD=20F8E9D7 cmds=0
+[SyncCheck] tick=52 POST-CMD=20F8E9D7
+[SyncCheck] tick=52 PRE-AI-EXEC=20F8E9D7 aiCmds=0
+[SyncCheck] tick=53 checksum=063D7B60
+[SyncCheck] tick=53 PRE-CMD=C76AA348 cmds=0
+[SyncCheck] tick=53 POST-CMD=C76AA348
+[SyncCheck] tick=53 PRE-AI-EXEC=C76AA348 aiCmds=0
+[SyncCheck] tick=54 checksum=6A0E832E
+[SyncCheck] tick=54 PRE-CMD=D25C8939 cmds=0
+[SyncCheck] tick=54 POST-CMD=D25C8939
+[SyncCheck] tick=54 PRE-AI-EXEC=D25C8939 aiCmds=0
+[SyncCheck] tick=55 checksum=196D52FC
+[SyncCheck] tick=55 PRE-CMD=018FD62A cmds=0
+[SyncCheck] tick=55 POST-CMD=018FD62A
+[SyncCheck] tick=55 PRE-AI-EXEC=018FD62A aiCmds=0
+[SyncCheck] tick=56 checksum=CB4C96CA
+[SyncCheck] tick=56 PRE-CMD=E22AE49B cmds=0
+[SyncCheck] tick=56 POST-CMD=E22AE49B
+[SyncCheck] tick=56 PRE-AI-EXEC=E22AE49B aiCmds=0
+[SyncCheck] tick=57 checksum=4ACB8298
+[SyncCheck] tick=57 PRE-CMD=889C9E0C cmds=0
+[SyncCheck] tick=57 POST-CMD=889C9E0C
+[SyncCheck] tick=57 PRE-AI-EXEC=889C9E0C aiCmds=0
+[SyncCheck] tick=58 checksum=AE9C8A66
+[SyncCheck] tick=58 PRE-CMD=938E83FD cmds=0
+[SyncCheck] tick=58 POST-CMD=938E83FD
+[SyncCheck] tick=58 PRE-AI-EXEC=938E83FD aiCmds=0
+[SyncCheck] tick=59 checksum=5DFB5A34
+[SyncCheck] tick=59 PRE-CMD=C2C1D0EE cmds=0
+[SyncCheck] tick=59 POST-CMD=C2C1D0EE
+[SyncCheck] tick=59 PRE-AI-EXEC=C2C1D0EE aiCmds=0
+[SyncCheck] tick=60 checksum=0FDA9E02
+[SyncCheck] tick=60 PRE-CMD=A35CDF5F cmds=0
+[SyncCheck] tick=60 POST-CMD=A35CDF5F
+[SyncCheck] tick=60 PRE-AI-EXEC=A35CDF5F aiCmds=1
+[SyncCheck] tick=61 checksum=5AB7E6DD
+[SyncCheck] tick=61 PRE-CMD=83ED49D3 cmds=0
+[SyncCheck] tick=61 POST-CMD=83ED49D3
+[SyncCheck] tick=61 PRE-AI-EXEC=83ED49D3 aiCmds=0
+[SyncCheck] tick=62 checksum=6DCE45E0
+[SyncCheck] tick=62 PRE-CMD=AFEDABF3 cmds=0
+[SyncCheck] tick=62 POST-CMD=AFEDABF3
+[SyncCheck] tick=62 PRE-AI-EXEC=AFEDABF3 aiCmds=0
+[SyncCheck] tick=63 checksum=7869E03F
+[SyncCheck] tick=63 PRE-CMD=C45BDEE7 cmds=0
+[SyncCheck] tick=63 POST-CMD=C45BDEE7
+[SyncCheck] tick=63 PRE-AI-EXEC=C45BDEE7 aiCmds=0
+[SyncCheck] tick=64 checksum=EA0C9775
+[SyncCheck] tick=64 PRE-CMD=CB6BE393 cmds=0
+[SyncCheck] tick=64 POST-CMD=CB6BE393
+[SyncCheck] tick=64 PRE-AI-EXEC=CB6BE393 aiCmds=0
+[SyncCheck] tick=65 checksum=A09C1727
+[SyncCheck] tick=65 PRE-CMD=309F0918 cmds=0
+[SyncCheck] tick=65 POST-CMD=309F0918
+[SyncCheck] tick=65 PRE-AI-EXEC=309F0918 aiCmds=0
+[SyncCheck] tick=66 checksum=D24A86F3
+[SyncCheck] tick=66 PRE-CMD=90F3289A cmds=0
+[SyncCheck] tick=66 POST-CMD=90F3289A
+[SyncCheck] tick=66 PRE-AI-EXEC=90F3289A aiCmds=0
+[SyncCheck] tick=67 checksum=E9727719
+[SyncCheck] tick=67 PRE-CMD=8CCFCC7B cmds=0
+[SyncCheck] tick=67 POST-CMD=8CCFCC7B
+[SyncCheck] tick=67 PRE-AI-EXEC=8CCFCC7B aiCmds=0
+[SyncCheck] tick=68 checksum=1C460F37
+[SyncCheck] tick=68 PRE-CMD=C132CDDF cmds=0
+[SyncCheck] tick=68 POST-CMD=C132CDDF
+[SyncCheck] tick=68 PRE-AI-EXEC=C132CDDF aiCmds=0
+[SyncCheck] tick=69 checksum=154C7170
+[SyncCheck] tick=69 PRE-CMD=999D7BE7 cmds=0
+[SyncCheck] tick=69 POST-CMD=999D7BE7
+[SyncCheck] tick=69 PRE-AI-EXEC=999D7BE7 aiCmds=0
+[SyncCheck] tick=70 checksum=3E031AE5
+[SyncCheck] tick=70 PRE-CMD=49413935 cmds=0
+[SyncCheck] tick=70 POST-CMD=49413935
+[SyncCheck] tick=70 PRE-AI-EXEC=49413935 aiCmds=0
+[SyncCheck] tick=71 checksum=C141C633
+[SyncCheck] tick=71 PRE-CMD=7085902B cmds=0
+[SyncCheck] tick=71 POST-CMD=7085902B
+[SyncCheck] tick=71 PRE-AI-EXEC=7085902B aiCmds=0
+[SyncCheck] tick=72 checksum=DE9E7CFC
+[SyncCheck] tick=72 PRE-CMD=7936F74B cmds=0
+[SyncCheck] tick=72 POST-CMD=7936F74B
+[SyncCheck] tick=72 PRE-AI-EXEC=7936F74B aiCmds=0
+[SyncCheck] tick=73 checksum=FF96BC61
+[SyncCheck] tick=73 PRE-CMD=9686D137 cmds=0
+[SyncCheck] tick=73 POST-CMD=9686D137
+[SyncCheck] tick=73 PRE-AI-EXEC=9686D137 aiCmds=0
+[SyncCheck] tick=74 checksum=4221029F
+[SyncCheck] tick=74 PRE-CMD=33F66D10 cmds=0
+[SyncCheck] tick=74 POST-CMD=33F66D10
+[SyncCheck] tick=74 PRE-AI-EXEC=33F66D10 aiCmds=0
+[SyncCheck] tick=75 checksum=0AA6AF9B
+[SyncCheck] tick=75 PRE-CMD=84B72D78 cmds=0
+[SyncCheck] tick=75 POST-CMD=84B72D78
+[SyncCheck] tick=75 PRE-AI-EXEC=84B72D78 aiCmds=0
+[SyncCheck] tick=76 checksum=1AA52851
+[SyncCheck] tick=76 PRE-CMD=BF64264F cmds=0
+[SyncCheck] tick=76 POST-CMD=BF64264F
+[SyncCheck] tick=76 PRE-AI-EXEC=BF64264F aiCmds=0
+[SyncCheck] tick=77 checksum=51C247E4
+[SyncCheck] tick=77 PRE-CMD=4C14F578 cmds=0
+[SyncCheck] tick=77 POST-CMD=4C14F578
+[SyncCheck] tick=77 PRE-AI-EXEC=4C14F578 aiCmds=0
+[SyncCheck] tick=78 checksum=375ED5B3
+[SyncCheck] tick=78 PRE-CMD=5FAFD634 cmds=0
+[SyncCheck] tick=78 POST-CMD=5FAFD634
+[SyncCheck] tick=78 PRE-AI-EXEC=5FAFD634 aiCmds=0
+[SyncCheck] tick=79 checksum=AF417E5F
+[SyncCheck] tick=79 PRE-CMD=FA34C883 cmds=0
+[SyncCheck] tick=79 POST-CMD=FA34C883
+[SyncCheck] tick=79 PRE-AI-EXEC=FA34C883 aiCmds=0
+[SyncCheck] tick=80 checksum=8394DDC7
+[SyncCheck] tick=80 PRE-CMD=857042E7 cmds=0
+[SyncCheck] tick=80 POST-CMD=857042E7
+[SyncCheck] tick=80 PRE-AI-EXEC=857042E7 aiCmds=0
+[SyncCheck] tick=81 checksum=4887C3AB
+[SyncCheck] tick=81 PRE-CMD=01624560 cmds=0
+[SyncCheck] tick=81 POST-CMD=01624560
+[SyncCheck] tick=81 PRE-AI-EXEC=01624560 aiCmds=0
+[SyncCheck] tick=82 checksum=58093AAE
+[SyncCheck] tick=82 PRE-CMD=A2F10B2F cmds=0
+[SyncCheck] tick=82 POST-CMD=A2F10B2F
+[SyncCheck] tick=82 PRE-AI-EXEC=A2F10B2F aiCmds=0
+[SyncCheck] tick=83 checksum=55B35D8E
+[SyncCheck] tick=83 PRE-CMD=9F02CF95 cmds=0
+[SyncCheck] tick=83 POST-CMD=9F02CF95
+[SyncCheck] tick=83 PRE-AI-EXEC=9F02CF95 aiCmds=0
+[SyncCheck] tick=84 checksum=FECF8BCA
+[SyncCheck] tick=84 PRE-CMD=2A7DCDD3 cmds=0
+[SyncCheck] tick=84 POST-CMD=2A7DCDD3
+[SyncCheck] tick=84 PRE-AI-EXEC=2A7DCDD3 aiCmds=0
+[SyncCheck] tick=85 checksum=4E49A826
+[SyncCheck] tick=85 PRE-CMD=456205E9 cmds=0
+[SyncCheck] tick=85 POST-CMD=456205E9
+[SyncCheck] tick=85 PRE-AI-EXEC=456205E9 aiCmds=0
+[SyncCheck] tick=86 checksum=538CFDA0
+[SyncCheck] tick=86 PRE-CMD=2495B318 cmds=0
+[SyncCheck] tick=86 POST-CMD=2495B318
+[SyncCheck] tick=86 PRE-AI-EXEC=2495B318 aiCmds=0
+[SyncCheck] tick=87 checksum=51868838
+[SyncCheck] tick=87 PRE-CMD=C663FCC1 cmds=0
+[SyncCheck] tick=87 POST-CMD=C663FCC1
+[SyncCheck] tick=87 PRE-AI-EXEC=C663FCC1 aiCmds=0
+[SyncCheck] tick=88 checksum=8CAA134D
+[SyncCheck] tick=88 PRE-CMD=6167F6C4 cmds=0
+[SyncCheck] tick=88 POST-CMD=6167F6C4
+[SyncCheck] tick=88 PRE-AI-EXEC=6167F6C4 aiCmds=0
+[SyncCheck] tick=89 checksum=38562861
+[SyncCheck] tick=89 PRE-CMD=F5A1A121 cmds=0
+[SyncCheck] tick=89 POST-CMD=F5A1A121
+[SyncCheck] tick=89 PRE-AI-EXEC=F5A1A121 aiCmds=0
+[SyncCheck] tick=90 checksum=9777C374
+]]></output>
+            </test-case>
+            <test-case id="1009" name="EntireChannelAndFallRejectPathsAndFoundations" fullname="OpenEmpires.Tests.FresnoTests.EntireChannelAndFallRejectPathsAndFoundations" methodname="EntireChannelAndFallRejectPathsAndFoundations" classname="OpenEmpires.Tests.FresnoTests" runstate="Runnable" seed="1985801787" result="Passed" start-time="2026-12-18 09:36:23Z" end-time="2026-12-18 09:36:23Z" duration="0.152308" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SyncCheck] tick=0 PRE-CMD=00000011 cmds=1
+[SyncCheck] tick=0 POST-CMD=00000011
+[SyncCheck] tick=0 PRE-AI-EXEC=00000011 aiCmds=0
+[SyncCheck] INIT tick=1 checksum=88710FC4 systemDetail=00000011,00000011,00000011,00000011,00000011,00000011,00000011,00000011,00000011
+[SyncCheck] tick=1 PRE-CMD=00000011 cmds=1
+[SyncCheck] tick=1 POST-CMD=00000011
+[SyncCheck] tick=1 PRE-AI-EXEC=00000011 aiCmds=0
+[SyncCheck] INIT tick=2 checksum=A28C8E63 systemDetail=00000011,00000011,00000011,00000011,00000011,00000011,00000011,00000011,00000011
+[SyncCheck] tick=2 PRE-CMD=00000011 cmds=1
+[SyncCheck] tick=2 POST-CMD=00000011
+[SyncCheck] tick=2 PRE-AI-EXEC=00000011 aiCmds=0
+[SyncCheck] tick=3 checksum=BCA80D02
+]]></output>
+            </test-case>
+            <test-case id="1010" name="WorkerCrossesValleyBetweenTownCenters" fullname="OpenEmpires.Tests.FresnoTests.WorkerCrossesValleyBetweenTownCenters" methodname="WorkerCrossesValleyBetweenTownCenters" classname="OpenEmpires.Tests.FresnoTests" runstate="Runnable" seed="440779870" result="Passed" start-time="2026-12-18 09:36:23Z" end-time="2026-12-18 09:36:24Z" duration="0.538103" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SyncCheck] tick=0 PRE-CMD=0A5F8F91 cmds=1
+[SyncCheck] tick=0 POST-CMD=0A5F8F92
+[SyncCheck] tick=0 PRE-AI-EXEC=0A5F8F92 aiCmds=0
+[SyncCheck] INIT tick=1 checksum=03137D74 systemDetail=0A5F8F92,0A5D7EA2,0A5D7EA2,0A5D7EA2,0A5D7EA2,0A5D7EA2,0A5D7EA2,0A5D7EA2,0A5D7EA2
+[SyncCheck] tick=1 PRE-CMD=0A5D7EA2 cmds=0
+[SyncCheck] tick=1 POST-CMD=0A5D7EA2
+[SyncCheck] tick=1 PRE-AI-EXEC=0A5D7EA2 aiCmds=0
+[SyncCheck] INIT tick=2 checksum=97815303 systemDetail=0A5D7EA2,0A5B6DB2,0A5B6DB2,0A5B6DB2,0A5B6DB2,0A5B6DB2,0A5B6DB2,0A5B6DB2,0A5B6DB2
+[SyncCheck] tick=2 PRE-CMD=0A5B6DB2 cmds=0
+[SyncCheck] tick=2 POST-CMD=0A5B6DB2
+[SyncCheck] tick=2 PRE-AI-EXEC=0A5B6DB2 aiCmds=0
+[SyncCheck] tick=3 checksum=2BEF2892
+[SyncCheck] tick=3 PRE-CMD=0A595CC2 cmds=0
+[SyncCheck] tick=3 POST-CMD=0A595CC2
+[SyncCheck] tick=3 PRE-AI-EXEC=0A595CC2 aiCmds=0
+[SyncCheck] tick=4 checksum=C05CFE21
+[SyncCheck] tick=4 PRE-CMD=0A574BD2 cmds=0
+[SyncCheck] tick=4 POST-CMD=0A574BD2
+[SyncCheck] tick=4 PRE-AI-EXEC=0A574BD2 aiCmds=0
+[SyncCheck] tick=5 checksum=54CAD3B0
+[SyncCheck] tick=5 PRE-CMD=0A553AE2 cmds=0
+[SyncCheck] tick=5 POST-CMD=0A553AE2
+[SyncCheck] tick=5 PRE-AI-EXEC=0A553AE2 aiCmds=0
+[SyncCheck] tick=6 checksum=E938A93F
+[SyncCheck] tick=6 PRE-CMD=0A5329F2 cmds=0
+[SyncCheck] tick=6 POST-CMD=0A5329F2
+[SyncCheck] tick=6 PRE-AI-EXEC=0A5329F2 aiCmds=0
+[SyncCheck] tick=7 checksum=7DA67ECE
+[SyncCheck] tick=7 PRE-CMD=0A511902 cmds=0
+[SyncCheck] tick=7 POST-CMD=0A511902
+[SyncCheck] tick=7 PRE-AI-EXEC=0A511902 aiCmds=0
+[SyncCheck] tick=8 checksum=1214545D
+[SyncCheck] tick=8 PRE-CMD=0A4F0812 cmds=0
+[SyncCheck] tick=8 POST-CMD=0A4F0812
+[SyncCheck] tick=8 PRE-AI-EXEC=0A4F0812 aiCmds=0
+[SyncCheck] tick=9 checksum=A68229EC
+[SyncCheck] tick=9 PRE-CMD=0A4CF722 cmds=0
+[SyncCheck] tick=9 POST-CMD=0A4CF722
+[SyncCheck] tick=9 PRE-AI-EXEC=0A4CF722 aiCmds=0
+[SyncCheck] tick=10 checksum=3AEFFF7B
+[SyncCheck] tick=10 PRE-CMD=0A4AE632 cmds=0
+[SyncCheck] tick=10 POST-CMD=0A4AE632
+[SyncCheck] tick=10 PRE-AI-EXEC=0A4AE632 aiCmds=0
+[SyncCheck] tick=11 checksum=CF5DD50A
+[SyncCheck] tick=11 PRE-CMD=0A48D542 cmds=0
+[SyncCheck] tick=11 POST-CMD=0A48D542
+[SyncCheck] tick=11 PRE-AI-EXEC=0A48D542 aiCmds=0
+[SyncCheck] tick=12 checksum=63CBAA99
+[SyncCheck] tick=12 PRE-CMD=0A46C452 cmds=0
+[SyncCheck] tick=12 POST-CMD=0A46C452
+[SyncCheck] tick=12 PRE-AI-EXEC=0A46C452 aiCmds=0
+[SyncCheck] tick=13 checksum=F8398028
+[SyncCheck] tick=13 PRE-CMD=0A44B362 cmds=0
+[SyncCheck] tick=13 POST-CMD=0A44B362
+[SyncCheck] tick=13 PRE-AI-EXEC=0A44B362 aiCmds=0
+[SyncCheck] tick=14 checksum=8CA755B7
+[SyncCheck] tick=14 PRE-CMD=0A42A272 cmds=0
+[SyncCheck] tick=14 POST-CMD=0A42A272
+[SyncCheck] tick=14 PRE-AI-EXEC=0A42A272 aiCmds=0
+[SyncCheck] tick=15 checksum=21152B46
+[SyncCheck] tick=15 PRE-CMD=0A409182 cmds=0
+[SyncCheck] tick=15 POST-CMD=0A409182
+[SyncCheck] tick=15 PRE-AI-EXEC=0A409182 aiCmds=0
+[SyncCheck] tick=16 checksum=B58300D5
+[SyncCheck] tick=16 PRE-CMD=0A3E8092 cmds=0
+[SyncCheck] tick=16 POST-CMD=0A3E8092
+[SyncCheck] tick=16 PRE-AI-EXEC=0A3E8092 aiCmds=0
+[SyncCheck] tick=17 checksum=49F0D664
+[SyncCheck] tick=17 PRE-CMD=0A3C6FA2 cmds=0
+[SyncCheck] tick=17 POST-CMD=0A3C6FA2
+[SyncCheck] tick=17 PRE-AI-EXEC=0A3C6FA2 aiCmds=0
+[SyncCheck] tick=18 checksum=DE5EABF3
+[SyncCheck] tick=18 PRE-CMD=0A3A5EB2 cmds=0
+[SyncCheck] tick=18 POST-CMD=0A3A5EB2
+[SyncCheck] tick=18 PRE-AI-EXEC=0A3A5EB2 aiCmds=0
+[SyncCheck] tick=19 checksum=72CC8182
+[SyncCheck] tick=19 PRE-CMD=0A384DC2 cmds=0
+[SyncCheck] tick=19 POST-CMD=0A384DC2
+[SyncCheck] tick=19 PRE-AI-EXEC=0A384DC2 aiCmds=0
+[SyncCheck] tick=20 checksum=073A5711
+[SyncCheck] tick=20 PRE-CMD=0A363CD2 cmds=0
+[SyncCheck] tick=20 POST-CMD=0A363CD2
+[SyncCheck] tick=20 PRE-AI-EXEC=0A363CD2 aiCmds=0
+[SyncCheck] tick=21 checksum=9BA82CA0
+[SyncCheck] tick=21 PRE-CMD=0A342BE2 cmds=0
+[SyncCheck] tick=21 POST-CMD=0A342BE2
+[SyncCheck] tick=21 PRE-AI-EXEC=0A342BE2 aiCmds=0
+[SyncCheck] tick=22 checksum=3016022F
+[SyncCheck] tick=22 PRE-CMD=0A321AF2 cmds=0
+[SyncCheck] tick=22 POST-CMD=0A321AF2
+[SyncCheck] tick=22 PRE-AI-EXEC=0A321AF2 aiCmds=0
+[SyncCheck] tick=23 checksum=C483D7BE
+[SyncCheck] tick=23 PRE-CMD=0A300A02 cmds=0
+[SyncCheck] tick=23 POST-CMD=0A300A02
+[SyncCheck] tick=23 PRE-AI-EXEC=0A300A02 aiCmds=0
+[SyncCheck] tick=24 checksum=58F1AD4D
+[SyncCheck] tick=24 PRE-CMD=0A2DF912 cmds=0
+[SyncCheck] tick=24 POST-CMD=0A2DF912
+[SyncCheck] tick=24 PRE-AI-EXEC=0A2DF912 aiCmds=0
+[SyncCheck] tick=25 checksum=ED5F82DC
+[SyncCheck] tick=25 PRE-CMD=0A2BE822 cmds=0
+[SyncCheck] tick=25 POST-CMD=0A2BE822
+[SyncCheck] tick=25 PRE-AI-EXEC=0A2BE822 aiCmds=0
+[SyncCheck] tick=26 checksum=81CD586B
+[SyncCheck] tick=26 PRE-CMD=0A29D732 cmds=0
+[SyncCheck] tick=26 POST-CMD=0A29D732
+[SyncCheck] tick=26 PRE-AI-EXEC=0A29D732 aiCmds=0
+[SyncCheck] tick=27 checksum=163B2DFA
+[SyncCheck] tick=27 PRE-CMD=0A27C642 cmds=0
+[SyncCheck] tick=27 POST-CMD=0A27C642
+[SyncCheck] tick=27 PRE-AI-EXEC=0A27C642 aiCmds=0
+[SyncCheck] tick=28 checksum=AAA90389
+[SyncCheck] tick=28 PRE-CMD=0A25B552 cmds=0
+[SyncCheck] tick=28 POST-CMD=0A25B552
+[SyncCheck] tick=28 PRE-AI-EXEC=0A25B552 aiCmds=0
+[SyncCheck] tick=29 checksum=3F16D918
+[SyncCheck] tick=29 PRE-CMD=0A23A462 cmds=0
+[SyncCheck] tick=29 POST-CMD=0A23A462
+[SyncCheck] tick=29 PRE-AI-EXEC=0A23A462 aiCmds=0
+[SyncCheck] tick=30 checksum=D384AEA7
+[SyncCheck] tick=30 PRE-CMD=0A219372 cmds=0
+[SyncCheck] tick=30 POST-CMD=0A219372
+[SyncCheck] tick=30 PRE-AI-EXEC=0A219372 aiCmds=0
+[SyncCheck] tick=31 checksum=67F28436
+[SyncCheck] tick=31 PRE-CMD=0A1F8282 cmds=0
+[SyncCheck] tick=31 POST-CMD=0A1F8282
+[SyncCheck] tick=31 PRE-AI-EXEC=0A1F8282 aiCmds=0
+[SyncCheck] tick=32 checksum=FC6059C5
+[SyncCheck] tick=32 PRE-CMD=0A1D7192 cmds=0
+[SyncCheck] tick=32 POST-CMD=0A1D7192
+[SyncCheck] tick=32 PRE-AI-EXEC=0A1D7192 aiCmds=0
+[SyncCheck] tick=33 checksum=90CE2F54
+[SyncCheck] tick=33 PRE-CMD=0A1B60A2 cmds=0
+[SyncCheck] tick=33 POST-CMD=0A1B60A2
+[SyncCheck] tick=33 PRE-AI-EXEC=0A1B60A2 aiCmds=0
+[SyncCheck] tick=34 checksum=253C04E3
+[SyncCheck] tick=34 PRE-CMD=0A194FB2 cmds=0
+[SyncCheck] tick=34 POST-CMD=0A194FB2
+[SyncCheck] tick=34 PRE-AI-EXEC=0A194FB2 aiCmds=0
+[SyncCheck] tick=35 checksum=B9A9DA72
+[SyncCheck] tick=35 PRE-CMD=0A173EC2 cmds=0
+[SyncCheck] tick=35 POST-CMD=0A173EC2
+[SyncCheck] tick=35 PRE-AI-EXEC=0A173EC2 aiCmds=0
+[SyncCheck] tick=36 checksum=4E17B001
+[SyncCheck] tick=36 PRE-CMD=0A152DD2 cmds=0
+[SyncCheck] tick=36 POST-CMD=0A152DD2
+[SyncCheck] tick=36 PRE-AI-EXEC=0A152DD2 aiCmds=0
+[SyncCheck] tick=37 checksum=E2858590
+[SyncCheck] tick=37 PRE-CMD=0A131CE2 cmds=0
+[SyncCheck] tick=37 POST-CMD=0A131CE2
+[SyncCheck] tick=37 PRE-AI-EXEC=0A131CE2 aiCmds=0
+[SyncCheck] tick=38 checksum=76F35B1F
+[SyncCheck] tick=38 PRE-CMD=0A110BF2 cmds=0
+[SyncCheck] tick=38 POST-CMD=0A110BF2
+[SyncCheck] tick=38 PRE-AI-EXEC=0A110BF2 aiCmds=0
+[SyncCheck] tick=39 checksum=0B6130AE
+[SyncCheck] tick=39 PRE-CMD=0A0EFB02 cmds=0
+[SyncCheck] tick=39 POST-CMD=0A0EFB02
+[SyncCheck] tick=39 PRE-AI-EXEC=0A0EFB02 aiCmds=0
+[SyncCheck] tick=40 checksum=9FCF063D
+[SyncCheck] tick=40 PRE-CMD=0A0CEA12 cmds=0
+[SyncCheck] tick=40 POST-CMD=0A0CEA12
+[SyncCheck] tick=40 PRE-AI-EXEC=0A0CEA12 aiCmds=0
+[SyncCheck] tick=41 checksum=343CDBCC
+[SyncCheck] tick=41 PRE-CMD=0A0AD922 cmds=0
+[SyncCheck] tick=41 POST-CMD=0A0AD922
+[SyncCheck] tick=41 PRE-AI-EXEC=0A0AD922 aiCmds=0
+[SyncCheck] tick=42 checksum=C8AAB15B
+[SyncCheck] tick=42 PRE-CMD=0A08C832 cmds=0
+[SyncCheck] tick=42 POST-CMD=0A08C832
+[SyncCheck] tick=42 PRE-AI-EXEC=0A08C832 aiCmds=0
+[SyncCheck] tick=43 checksum=5D1886EA
+[SyncCheck] tick=43 PRE-CMD=0A06B742 cmds=0
+[SyncCheck] tick=43 POST-CMD=0A06B742
+[SyncCheck] tick=43 PRE-AI-EXEC=0A06B742 aiCmds=0
+[SyncCheck] tick=44 checksum=F1865C79
+[SyncCheck] tick=44 PRE-CMD=0A04A652 cmds=0
+[SyncCheck] tick=44 POST-CMD=0A04A652
+[SyncCheck] tick=44 PRE-AI-EXEC=0A04A652 aiCmds=0
+[SyncCheck] tick=45 checksum=85F43208
+[SyncCheck] tick=45 PRE-CMD=0A029562 cmds=0
+[SyncCheck] tick=45 POST-CMD=0A029562
+[SyncCheck] tick=45 PRE-AI-EXEC=0A029562 aiCmds=0
+[SyncCheck] tick=46 checksum=1A620797
+[SyncCheck] tick=46 PRE-CMD=0A008472 cmds=0
+[SyncCheck] tick=46 POST-CMD=0A008472
+[SyncCheck] tick=46 PRE-AI-EXEC=0A008472 aiCmds=0
+[SyncCheck] tick=47 checksum=AECFDD26
+[SyncCheck] tick=47 PRE-CMD=09FE7382 cmds=0
+[SyncCheck] tick=47 POST-CMD=09FE7382
+[SyncCheck] tick=47 PRE-AI-EXEC=09FE7382 aiCmds=0
+[SyncCheck] tick=48 checksum=433DB2B5
+[SyncCheck] tick=48 PRE-CMD=09FC6292 cmds=0
+[SyncCheck] tick=48 POST-CMD=09FC6292
+[SyncCheck] tick=48 PRE-AI-EXEC=09FC6292 aiCmds=0
+[SyncCheck] tick=49 checksum=D7AB8844
+[SyncCheck] tick=49 PRE-CMD=09FA51A2 cmds=0
+[SyncCheck] tick=49 POST-CMD=09FA51A2
+[SyncCheck] tick=49 PRE-AI-EXEC=09FA51A2 aiCmds=0
+[SyncCheck] tick=50 checksum=6C195DD3
+[SyncCheck] tick=50 PRE-CMD=09F840B2 cmds=0
+[SyncCheck] tick=50 POST-CMD=09F840B2
+[SyncCheck] tick=50 PRE-AI-EXEC=09F840B2 aiCmds=0
+[SyncCheck] tick=51 checksum=00873362
+[SyncCheck] tick=51 PRE-CMD=09F62FC2 cmds=0
+[SyncCheck] tick=51 POST-CMD=09F62FC2
+[SyncCheck] tick=51 PRE-AI-EXEC=09F62FC2 aiCmds=0
+[SyncCheck] tick=52 checksum=94F508F1
+[SyncCheck] tick=52 PRE-CMD=09F41ED2 cmds=0
+[SyncCheck] tick=52 POST-CMD=09F41ED2
+[SyncCheck] tick=52 PRE-AI-EXEC=09F41ED2 aiCmds=0
+[SyncCheck] tick=53 checksum=2962DE80
+[SyncCheck] tick=53 PRE-CMD=09F20DE2 cmds=0
+[SyncCheck] tick=53 POST-CMD=09F20DE2
+[SyncCheck] tick=53 PRE-AI-EXEC=09F20DE2 aiCmds=0
+[SyncCheck] tick=54 checksum=BDD0B40F
+[SyncCheck] tick=54 PRE-CMD=09EFFCF2 cmds=0
+[SyncCheck] tick=54 POST-CMD=09EFFCF2
+[SyncCheck] tick=54 PRE-AI-EXEC=09EFFCF2 aiCmds=0
+[SyncCheck] tick=55 checksum=523E899E
+[SyncCheck] tick=55 PRE-CMD=09EDEC02 cmds=0
+[SyncCheck] tick=55 POST-CMD=09EDEC02
+[SyncCheck] tick=55 PRE-AI-EXEC=09EDEC02 aiCmds=0
+[SyncCheck] tick=56 checksum=E6AC5F2D
+[SyncCheck] tick=56 PRE-CMD=09EBDB12 cmds=0
+[SyncCheck] tick=56 POST-CMD=09EBDB12
+[SyncCheck] tick=56 PRE-AI-EXEC=09EBDB12 aiCmds=0
+[SyncCheck] tick=57 checksum=1D581973
+[SyncCheck] tick=57 PRE-CMD=09E8F1FB cmds=0
+[SyncCheck] tick=57 POST-CMD=09E8F1FB
+[SyncCheck] tick=57 PRE-AI-EXEC=09E8F1FB aiCmds=0
+[SyncCheck] tick=58 checksum=1551867F
+[SyncCheck] tick=58 PRE-CMD=09E60F30 cmds=0
+[SyncCheck] tick=58 POST-CMD=09E60F30
+[SyncCheck] tick=58 PRE-AI-EXEC=09E60F30 aiCmds=0
+[SyncCheck] tick=59 checksum=672CA4F6
+[SyncCheck] tick=59 PRE-CMD=09E33292 cmds=0
+[SyncCheck] tick=59 POST-CMD=09E33292
+[SyncCheck] tick=59 PRE-AI-EXEC=09E33292 aiCmds=0
+[SyncCheck] tick=60 checksum=2C604719
+[SyncCheck] tick=60 PRE-CMD=09E05C02 cmds=0
+[SyncCheck] tick=60 POST-CMD=09E05C02
+[SyncCheck] tick=60 PRE-AI-EXEC=09E05C02 aiCmds=0
+[SyncCheck] tick=61 checksum=64EC6CE8
+[SyncCheck] tick=61 PRE-CMD=09DD8B80 cmds=0
+[SyncCheck] tick=61 POST-CMD=09DD8B80
+[SyncCheck] tick=61 PRE-AI-EXEC=09DD8B80 aiCmds=0
+[SyncCheck] tick=62 checksum=69553CA2
+[SyncCheck] tick=62 PRE-CMD=09DAC0ED cmds=0
+[SyncCheck] tick=62 POST-CMD=09DAC0ED
+[SyncCheck] tick=62 PRE-AI-EXEC=09DAC0ED aiCmds=0
+[SyncCheck] tick=63 checksum=E1169008
+[SyncCheck] tick=63 PRE-CMD=09D7FC68 cmds=0
+[SyncCheck] tick=63 POST-CMD=09D7FC68
+[SyncCheck] tick=63 PRE-AI-EXEC=09D7FC68 aiCmds=0
+[SyncCheck] tick=64 checksum=9CBF5D97
+[SyncCheck] tick=64 PRE-CMD=09D53DB3 cmds=0
+[SyncCheck] tick=64 POST-CMD=09D53DB3
+[SyncCheck] tick=64 PRE-AI-EXEC=09D53DB3 aiCmds=0
+[SyncCheck] tick=65 checksum=04BE2B12
+[SyncCheck] tick=65 PRE-CMD=09D284ED cmds=0
+[SyncCheck] tick=65 POST-CMD=09D284ED
+[SyncCheck] tick=65 PRE-AI-EXEC=09D284ED aiCmds=0
+[SyncCheck] tick=66 checksum=B0A472B6
+[SyncCheck] tick=66 PRE-CMD=09CFD1F7 cmds=0
+[SyncCheck] tick=66 POST-CMD=09CFD1F7
+[SyncCheck] tick=66 PRE-AI-EXEC=09CFD1F7 aiCmds=0
+[SyncCheck] tick=67 checksum=D96FB0C3
+[SyncCheck] tick=67 PRE-CMD=09CD24B2 cmds=0
+[SyncCheck] tick=67 POST-CMD=09CD24B2
+[SyncCheck] tick=67 PRE-AI-EXEC=09CD24B2 aiCmds=0
+[SyncCheck] tick=68 checksum=7F1FE539
+[SyncCheck] tick=68 PRE-CMD=09CA7D1E cmds=0
+[SyncCheck] tick=68 POST-CMD=09CA7D1E
+[SyncCheck] tick=68 PRE-AI-EXEC=09CA7D1E aiCmds=0
+[SyncCheck] tick=69 checksum=822E6619
+[SyncCheck] tick=69 PRE-CMD=09C7DB3B cmds=0
+[SyncCheck] tick=69 POST-CMD=09C7DB3B
+[SyncCheck] tick=69 PRE-AI-EXEC=09C7DB3B aiCmds=0
+[SyncCheck] tick=70 checksum=0221DD62
+[SyncCheck] tick=70 PRE-CMD=09C53F09 cmds=0
+[SyncCheck] tick=70 POST-CMD=09C53F09
+[SyncCheck] tick=70 PRE-AI-EXEC=09C53F09 aiCmds=0
+[SyncCheck] tick=71 checksum=CF894191
+[SyncCheck] tick=71 PRE-CMD=09C2A84A cmds=0
+[SyncCheck] tick=71 POST-CMD=09C2A84A
+[SyncCheck] tick=71 PRE-AI-EXEC=09C2A84A aiCmds=0
+[SyncCheck] tick=72 checksum=52D31869
+[SyncCheck] tick=72 PRE-CMD=09C0171D cmds=0
+[SyncCheck] tick=72 POST-CMD=09C0171D
+[SyncCheck] tick=72 PRE-AI-EXEC=09C0171D aiCmds=0
+[SyncCheck] tick=73 checksum=E4838829
+[SyncCheck] tick=73 PRE-CMD=09BD8B63 cmds=0
+[SyncCheck] tick=73 POST-CMD=09BD8B63
+[SyncCheck] tick=73 PRE-AI-EXEC=09BD8B63 aiCmds=0
+[SyncCheck] tick=74 checksum=A4213AD0
+[SyncCheck] tick=74 PRE-CMD=09BB051C cmds=0
+[SyncCheck] tick=74 POST-CMD=09BB051C
+[SyncCheck] tick=74 PRE-AI-EXEC=09BB051C aiCmds=0
+[SyncCheck] tick=75 checksum=91AC305E
+[SyncCheck] tick=75 PRE-CMD=09B88448 cmds=0
+[SyncCheck] tick=75 POST-CMD=09B88448
+[SyncCheck] tick=75 PRE-AI-EXEC=09B88448 aiCmds=0
+[SyncCheck] tick=76 checksum=05A88F12
+[SyncCheck] tick=76 PRE-CMD=09B608C8 cmds=0
+[SyncCheck] tick=76 POST-CMD=09B608C8
+[SyncCheck] tick=76 PRE-AI-EXEC=09B608C8 aiCmds=0
+[SyncCheck] tick=77 checksum=3913D32C
+[SyncCheck] tick=77 PRE-CMD=09B3927D cmds=0
+[SyncCheck] tick=77 POST-CMD=09B3927D
+[SyncCheck] tick=77 PRE-AI-EXEC=09B3927D aiCmds=0
+[SyncCheck] tick=78 checksum=D369D66D
+[SyncCheck] tick=78 PRE-CMD=09B12186 cmds=0
+[SyncCheck] tick=78 POST-CMD=09B12186
+[SyncCheck] tick=78 PRE-AI-EXEC=09B12186 aiCmds=0
+[SyncCheck] tick=79 checksum=4CB56913
+[SyncCheck] tick=79 PRE-CMD=09AEB5C4 cmds=0
+[SyncCheck] tick=79 POST-CMD=09AEB5C4
+[SyncCheck] tick=79 PRE-AI-EXEC=09AEB5C4 aiCmds=0
+[SyncCheck] tick=80 checksum=DDF4075E
+[SyncCheck] tick=80 PRE-CMD=09AC4F18 cmds=0
+[SyncCheck] tick=80 POST-CMD=09AC4F18
+[SyncCheck] tick=80 PRE-AI-EXEC=09AC4F18 aiCmds=0
+[SyncCheck] tick=81 checksum=4E28350E
+[SyncCheck] tick=81 PRE-CMD=09A9EDA1 cmds=0
+[SyncCheck] tick=81 POST-CMD=09A9EDA1
+[SyncCheck] tick=81 PRE-AI-EXEC=09A9EDA1 aiCmds=0
+[SyncCheck] tick=82 checksum=D64F6E63
+[SyncCheck] tick=82 PRE-CMD=09A79140 cmds=0
+[SyncCheck] tick=82 POST-CMD=09A79140
+[SyncCheck] tick=82 PRE-AI-EXEC=09A79140 aiCmds=0
+[SyncCheck] tick=83 checksum=CEEDD99C
+[SyncCheck] tick=83 PRE-CMD=09A539D6 cmds=0
+[SyncCheck] tick=83 POST-CMD=09A539D6
+[SyncCheck] tick=83 PRE-AI-EXEC=09A539D6 aiCmds=0
+[SyncCheck] tick=84 checksum=380376B9
+[SyncCheck] tick=84 PRE-CMD=09A2E763 cmds=0
+[SyncCheck] tick=84 POST-CMD=09A2E763
+[SyncCheck] tick=84 PRE-AI-EXEC=09A2E763 aiCmds=0
+[SyncCheck] tick=85 checksum=119045BA
+[SyncCheck] tick=85 PRE-CMD=09A099E7 cmds=0
+[SyncCheck] tick=85 POST-CMD=09A099E7
+[SyncCheck] tick=85 PRE-AI-EXEC=09A099E7 aiCmds=0
+[SyncCheck] tick=86 checksum=7B1AF09E
+[SyncCheck] tick=86 PRE-CMD=099E5162 cmds=0
+[SyncCheck] tick=86 POST-CMD=099E5162
+[SyncCheck] tick=86 PRE-AI-EXEC=099E5162 aiCmds=0
+[SyncCheck] tick=87 checksum=ADA0F3A5
+[SyncCheck] tick=87 PRE-CMD=099C0DB5 cmds=0
+[SyncCheck] tick=87 POST-CMD=099C0DB5
+[SyncCheck] tick=87 PRE-AI-EXEC=099C0DB5 aiCmds=0
+[SyncCheck] tick=88 checksum=899BA4D0
+[SyncCheck] tick=88 PRE-CMD=0999CEE0 cmds=0
+[SyncCheck] tick=88 POST-CMD=0999CEE0
+[SyncCheck] tick=88 PRE-AI-EXEC=0999CEE0 aiCmds=0
+[SyncCheck] tick=89 checksum=4E18581D
+[SyncCheck] tick=89 PRE-CMD=099794E3 cmds=0
+[SyncCheck] tick=89 POST-CMD=099794E3
+[SyncCheck] tick=89 PRE-AI-EXEC=099794E3 aiCmds=0
+[SyncCheck] tick=90 checksum=148DDFCD
+[SyncCheck] tick=90 PRE-CMD=09955F9F cmds=0
+[SyncCheck] tick=90 POST-CMD=09955F9F
+[SyncCheck] tick=90 PRE-AI-EXEC=09955F9F aiCmds=0
+[SyncCheck] tick=91 checksum=1C098FDE
+[SyncCheck] tick=91 PRE-CMD=09932F14 cmds=0
+[SyncCheck] tick=91 POST-CMD=09932F14
+[SyncCheck] tick=91 PRE-AI-EXEC=09932F14 aiCmds=0
+[SyncCheck] tick=92 checksum=7E023A91
+[SyncCheck] tick=92 PRE-CMD=09910323 cmds=0
+[SyncCheck] tick=92 POST-CMD=09910323
+[SyncCheck] tick=92 PRE-AI-EXEC=09910323 aiCmds=0
+[SyncCheck] tick=93 checksum=59FE89E5
+[SyncCheck] tick=93 PRE-CMD=098EDBCC cmds=0
+[SyncCheck] tick=93 POST-CMD=098EDBCC
+[SyncCheck] tick=93 PRE-AI-EXEC=098EDBCC aiCmds=0
+[SyncCheck] tick=94 checksum=AFFE7DDA
+[SyncCheck] tick=94 PRE-CMD=098CB90F cmds=0
+[SyncCheck] tick=94 POST-CMD=098CB90F
+[SyncCheck] tick=94 PRE-AI-EXEC=098CB90F aiCmds=0
+[SyncCheck] tick=95 checksum=80021670
+[SyncCheck] tick=95 PRE-CMD=098A9AEC cmds=0
+[SyncCheck] tick=95 POST-CMD=098A9AEC
+[SyncCheck] tick=95 PRE-AI-EXEC=098A9AEC aiCmds=0
+[SyncCheck] tick=96 checksum=0306CFE7
+[SyncCheck] tick=96 PRE-CMD=09888144 cmds=0
+[SyncCheck] tick=96 POST-CMD=09888144
+[SyncCheck] tick=96 PRE-AI-EXEC=09888144 aiCmds=0
+[SyncCheck] tick=97 checksum=5893543E
+[SyncCheck] tick=97 PRE-CMD=09866C17 cmds=0
+[SyncCheck] tick=97 POST-CMD=09866C17
+[SyncCheck] tick=97 PRE-AI-EXEC=09866C17 aiCmds=0
+[SyncCheck] tick=98 checksum=C02681CE
+[SyncCheck] tick=98 PRE-CMD=09845B27 cmds=0
+[SyncCheck] tick=98 POST-CMD=09845B27
+[SyncCheck] tick=98 PRE-AI-EXEC=09845B27 aiCmds=0
+[SyncCheck] tick=99 checksum=5494575D
+[SyncCheck] tick=99 PRE-CMD=09824A37 cmds=0
+[SyncCheck] tick=99 POST-CMD=09824A37
+[SyncCheck] tick=99 PRE-AI-EXEC=09824A37 aiCmds=0
+[SyncCheck] tick=100 checksum=E9022CEC
+]]></output>
+            </test-case>
+            <test-case id="1011" name="WorkerFinishesHouse" fullname="OpenEmpires.Tests.FresnoTests.WorkerFinishesHouse" methodname="WorkerFinishesHouse" classname="OpenEmpires.Tests.FresnoTests" runstate="Runnable" seed="618061831" result="Passed" start-time="2026-12-18 09:36:24Z" end-time="2026-12-18 09:36:25Z" duration="0.717196" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SyncCheck] tick=0 PRE-CMD=0E018F91 cmds=1
+[SyncCheck] tick=0 POST-CMD=0E018F95
+[SyncCheck] tick=0 PRE-AI-EXEC=0E018F95 aiCmds=0
+[SyncCheck] INIT tick=1 checksum=22B62036 systemDetail=0E018F95,0DDF781D,0DDF781D,0DDF781D,0DDF781D,0DDF781D,0DDF781D,0DDF781D,0DDF781D
+[SyncCheck] tick=1 PRE-CMD=0DDF781D cmds=0
+[SyncCheck] tick=1 POST-CMD=0DDF781D
+[SyncCheck] tick=1 PRE-AI-EXEC=0DDF781D aiCmds=0
+[SyncCheck] INIT tick=2 checksum=671D541A systemDetail=0DDF781D,0DBE807C,0DBE807C,0DBE807C,0DBE807C,0DBE807C,0DBE807C,0DBE807C,0DBE807C
+[SyncCheck] tick=2 PRE-CMD=0DBE807C cmds=0
+[SyncCheck] tick=2 POST-CMD=0DBE807C
+[SyncCheck] tick=2 PRE-AI-EXEC=0DBE807C aiCmds=0
+[SyncCheck] tick=3 checksum=2BD22C80
+[SyncCheck] tick=3 PRE-CMD=0D9EA475 cmds=0
+[SyncCheck] tick=3 POST-CMD=0D9EA475
+[SyncCheck] tick=3 PRE-AI-EXEC=0D9EA475 aiCmds=0
+[SyncCheck] tick=4 checksum=4A8C5826
+[SyncCheck] tick=4 PRE-CMD=0D7FD82A cmds=0
+[SyncCheck] tick=4 POST-CMD=0D7FD82A
+[SyncCheck] tick=4 PRE-AI-EXEC=0D7FD82A aiCmds=0
+[SyncCheck] tick=5 checksum=D9473767
+[SyncCheck] tick=5 PRE-CMD=0D6157EB cmds=0
+[SyncCheck] tick=5 POST-CMD=0D6157EB
+[SyncCheck] tick=5 PRE-AI-EXEC=0D6157EB aiCmds=0
+[SyncCheck] tick=6 checksum=DA7A36E5
+[SyncCheck] tick=6 PRE-CMD=0D42D7AC cmds=0
+[SyncCheck] tick=6 POST-CMD=0D42D7AC
+[SyncCheck] tick=6 PRE-AI-EXEC=0D42D7AC aiCmds=0
+[SyncCheck] tick=7 checksum=DBAD3663
+[SyncCheck] tick=7 PRE-CMD=0D24576D cmds=0
+[SyncCheck] tick=7 POST-CMD=0D24576D
+[SyncCheck] tick=7 PRE-AI-EXEC=0D24576D aiCmds=0
+[SyncCheck] tick=8 checksum=15DC3C7F
+[SyncCheck] tick=8 PRE-CMD=0D05D72E cmds=0
+[SyncCheck] tick=8 POST-CMD=0D05D72E
+[SyncCheck] tick=8 PRE-AI-EXEC=0D05D72E aiCmds=0
+[SyncCheck] tick=9 checksum=170F3BFD
+[SyncCheck] tick=9 PRE-CMD=0CE756EF cmds=0
+[SyncCheck] tick=9 POST-CMD=0CE756EF
+[SyncCheck] tick=9 PRE-AI-EXEC=0CE756EF aiCmds=0
+[SyncCheck] tick=10 checksum=18423B7B
+[SyncCheck] tick=10 PRE-CMD=0CC8D6B0 cmds=0
+[SyncCheck] tick=10 POST-CMD=0CC8D6B0
+[SyncCheck] tick=10 PRE-AI-EXEC=0CC8D6B0 aiCmds=0
+[SyncCheck] tick=11 checksum=19753AF9
+[SyncCheck] tick=11 PRE-CMD=0CAA5671 cmds=0
+[SyncCheck] tick=11 POST-CMD=0CAA5671
+[SyncCheck] tick=11 PRE-AI-EXEC=0CAA5671 aiCmds=0
+[SyncCheck] tick=12 checksum=19CEC9D6
+[SyncCheck] tick=12 PRE-CMD=0C8BD632 cmds=0
+[SyncCheck] tick=12 POST-CMD=0C8BD632
+[SyncCheck] tick=12 PRE-AI-EXEC=0C8BD632 aiCmds=0
+[SyncCheck] tick=13 checksum=54D74093
+[SyncCheck] tick=13 PRE-CMD=0C6D55F3 cmds=0
+[SyncCheck] tick=13 POST-CMD=0C6D55F3
+[SyncCheck] tick=13 PRE-AI-EXEC=0C6D55F3 aiCmds=0
+[SyncCheck] tick=14 checksum=124F8DDF
+[SyncCheck] tick=14 PRE-CMD=0C441465 cmds=0
+[SyncCheck] tick=14 POST-CMD=0C441465
+[SyncCheck] tick=14 PRE-AI-EXEC=0C441465 aiCmds=0
+[SyncCheck] tick=15 checksum=6185FC8D
+[SyncCheck] tick=15 PRE-CMD=0C1D95E8 cmds=0
+[SyncCheck] tick=15 POST-CMD=0C1D95E8
+[SyncCheck] tick=15 PRE-AI-EXEC=0C1D95E8 aiCmds=0
+[SyncCheck] tick=16 checksum=0CF234D1
+[SyncCheck] tick=16 PRE-CMD=0BF9A6E6 cmds=0
+[SyncCheck] tick=16 POST-CMD=0BF9A6E6
+[SyncCheck] tick=16 PRE-AI-EXEC=0BF9A6E6 aiCmds=0
+[SyncCheck] tick=17 checksum=2D5F9CEA
+[SyncCheck] tick=17 PRE-CMD=0BD81B6A cmds=0
+[SyncCheck] tick=17 POST-CMD=0BD81B6A
+[SyncCheck] tick=17 PRE-AI-EXEC=0BD81B6A aiCmds=0
+[SyncCheck] tick=18 checksum=9C4DB757
+[SyncCheck] tick=18 PRE-CMD=0BB8CF20 cmds=0
+[SyncCheck] tick=18 POST-CMD=0BB8CF20
+[SyncCheck] tick=18 PRE-AI-EXEC=0BB8CF20 aiCmds=0
+[SyncCheck] tick=19 checksum=6C4060DD
+[SyncCheck] tick=19 PRE-CMD=0B9A4EE1 cmds=0
+[SyncCheck] tick=19 POST-CMD=0B9A4EE1
+[SyncCheck] tick=19 PRE-AI-EXEC=0B9A4EE1 aiCmds=0
+[SyncCheck] tick=20 checksum=C19D7B19
+[SyncCheck] tick=20 PRE-CMD=0B7BCE83 cmds=0
+[SyncCheck] tick=20 POST-CMD=0B7BCE83
+[SyncCheck] tick=20 PRE-AI-EXEC=0B7BCE83 aiCmds=0
+[SyncCheck] tick=21 checksum=DC4BAD75
+[SyncCheck] tick=21 PRE-CMD=0B5D4E25 cmds=0
+[SyncCheck] tick=21 POST-CMD=0B5D4E25
+[SyncCheck] tick=21 PRE-AI-EXEC=0B5D4E25 aiCmds=0
+[SyncCheck] tick=22 checksum=31A8C7B1
+[SyncCheck] tick=22 PRE-CMD=0B3ECDC7 cmds=0
+[SyncCheck] tick=22 POST-CMD=0B3ECDC7
+[SyncCheck] tick=22 PRE-AI-EXEC=0B3ECDC7 aiCmds=0
+[SyncCheck] tick=23 checksum=E379F62C
+[SyncCheck] tick=23 PRE-CMD=0B14A435 cmds=0
+[SyncCheck] tick=23 POST-CMD=0B14A435
+[SyncCheck] tick=23 PRE-AI-EXEC=0B14A435 aiCmds=0
+[SyncCheck] tick=24 checksum=80C462A1
+[SyncCheck] tick=24 PRE-CMD=0AF0193B cmds=0
+[SyncCheck] tick=24 POST-CMD=0AF0193B
+[SyncCheck] tick=24 PRE-AI-EXEC=0AF0193B aiCmds=0
+[SyncCheck] tick=25 checksum=D64ABA7E
+[SyncCheck] tick=25 PRE-CMD=0AD06D09 cmds=0
+[SyncCheck] tick=25 POST-CMD=0AD06D09
+[SyncCheck] tick=25 PRE-AI-EXEC=0AD06D09 aiCmds=0
+[SyncCheck] tick=26 checksum=66D796C5
+[SyncCheck] tick=26 PRE-CMD=0AB1ECAB cmds=0
+[SyncCheck] tick=26 POST-CMD=0AB1ECAB
+[SyncCheck] tick=26 PRE-AI-EXEC=0AB1ECAB aiCmds=0
+[SyncCheck] tick=27 checksum=8B1B73FF
+[SyncCheck] tick=27 PRE-CMD=0A93700E cmds=0
+[SyncCheck] tick=27 POST-CMD=0A93700E
+[SyncCheck] tick=27 PRE-AI-EXEC=0A93700E aiCmds=0
+[SyncCheck] tick=28 checksum=B78D7A82
+[SyncCheck] tick=28 PRE-CMD=0A6CCD9A cmds=0
+[SyncCheck] tick=28 POST-CMD=0A6CCD9A
+[SyncCheck] tick=28 PRE-AI-EXEC=0A6CCD9A aiCmds=0
+[SyncCheck] tick=29 checksum=D313CF0C
+[SyncCheck] tick=29 PRE-CMD=0A4E4D3C cmds=0
+[SyncCheck] tick=29 POST-CMD=0A4E4D3C
+[SyncCheck] tick=29 PRE-AI-EXEC=0A4E4D3C aiCmds=0
+[SyncCheck] tick=30 checksum=AA678215
+[SyncCheck] tick=30 PRE-CMD=0A25E739 cmds=0
+[SyncCheck] tick=30 POST-CMD=0A25E739
+[SyncCheck] tick=30 PRE-AI-EXEC=0A25E739 aiCmds=0
+[SyncCheck] tick=31 checksum=B57583D4
+[SyncCheck] tick=31 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=31 POST-CMD=0A028F96
+[SyncCheck] tick=31 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=32 checksum=13558E77
+[SyncCheck] tick=32 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=32 POST-CMD=0A028F96
+[SyncCheck] tick=32 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=33 checksum=0804770E
+[SyncCheck] tick=33 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=33 POST-CMD=0A028F96
+[SyncCheck] tick=33 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=34 checksum=CFF82523
+[SyncCheck] tick=34 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=34 POST-CMD=0A028F96
+[SyncCheck] tick=34 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=35 checksum=59AA62D8
+[SyncCheck] tick=35 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=35 POST-CMD=0A028F96
+[SyncCheck] tick=35 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=36 checksum=DA0ADA3D
+[SyncCheck] tick=36 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=36 POST-CMD=0A028F96
+[SyncCheck] tick=36 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=37 checksum=A5BAC65D
+[SyncCheck] tick=37 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=37 POST-CMD=0A028F96
+[SyncCheck] tick=37 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=38 checksum=D2421FDD
+[SyncCheck] tick=38 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=38 POST-CMD=0A028F96
+[SyncCheck] tick=38 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=39 checksum=C280D290
+[SyncCheck] tick=39 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=39 POST-CMD=0A028F96
+[SyncCheck] tick=39 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=40 checksum=C77DC227
+[SyncCheck] tick=40 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=40 POST-CMD=0A028F96
+[SyncCheck] tick=40 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=41 checksum=E0AE41DA
+[SyncCheck] tick=41 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=41 POST-CMD=0A028F96
+[SyncCheck] tick=41 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=42 checksum=2DE3A1DC
+[SyncCheck] tick=42 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=42 POST-CMD=0A028F96
+[SyncCheck] tick=42 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=43 checksum=E8BB8A32
+[SyncCheck] tick=43 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=43 POST-CMD=0A028F96
+[SyncCheck] tick=43 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=44 checksum=1AEC44DB
+[SyncCheck] tick=44 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=44 POST-CMD=0A028F96
+[SyncCheck] tick=44 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=45 checksum=09AD25E3
+[SyncCheck] tick=45 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=45 POST-CMD=0A028F96
+[SyncCheck] tick=45 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=46 checksum=13E9D236
+[SyncCheck] tick=46 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=46 POST-CMD=0A028F96
+[SyncCheck] tick=46 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=47 checksum=63A328F9
+[SyncCheck] tick=47 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=47 POST-CMD=0A028F96
+[SyncCheck] tick=47 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=48 checksum=0AF788B2
+[SyncCheck] tick=48 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=48 POST-CMD=0A028F96
+[SyncCheck] tick=48 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=49 checksum=035B2CE3
+[SyncCheck] tick=49 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=49 POST-CMD=0A028F96
+[SyncCheck] tick=49 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=50 checksum=AFCAFB4F
+[SyncCheck] tick=50 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=50 POST-CMD=0A028F96
+[SyncCheck] tick=50 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=51 checksum=C6CDA1D8
+[SyncCheck] tick=51 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=51 POST-CMD=0A028F96
+[SyncCheck] tick=51 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=52 checksum=5806FB5D
+[SyncCheck] tick=52 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=52 POST-CMD=0A028F96
+[SyncCheck] tick=52 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=53 checksum=1EEFB5AC
+[SyncCheck] tick=53 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=53 POST-CMD=0A028F96
+[SyncCheck] tick=53 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=54 checksum=22FA8D0E
+[SyncCheck] tick=54 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=54 POST-CMD=0A028F96
+[SyncCheck] tick=54 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=55 checksum=5975A690
+[SyncCheck] tick=55 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=55 POST-CMD=0A028F96
+[SyncCheck] tick=55 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=56 checksum=967C8490
+[SyncCheck] tick=56 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=56 POST-CMD=0A028F96
+[SyncCheck] tick=56 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=57 checksum=D3836290
+[SyncCheck] tick=57 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=57 POST-CMD=0A028F96
+[SyncCheck] tick=57 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=58 checksum=42FA82B0
+[SyncCheck] tick=58 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=58 POST-CMD=0A028F96
+[SyncCheck] tick=58 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=59 checksum=B9D6D7EF
+[SyncCheck] tick=59 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=59 POST-CMD=0A028F96
+[SyncCheck] tick=59 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=60 checksum=294DF80F
+[SyncCheck] tick=60 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=60 POST-CMD=0A028F96
+[SyncCheck] tick=60 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=61 checksum=A02A4D4E
+[SyncCheck] tick=61 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=61 POST-CMD=0A028F96
+[SyncCheck] tick=61 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=62 checksum=0FA16D6E
+[SyncCheck] tick=62 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=62 POST-CMD=0A028F96
+[SyncCheck] tick=62 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=63 checksum=867DC2AD
+[SyncCheck] tick=63 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=63 POST-CMD=0A028F96
+[SyncCheck] tick=63 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=64 checksum=F9340177
+[SyncCheck] tick=64 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=64 POST-CMD=0A028F96
+[SyncCheck] tick=64 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=65 checksum=701056B6
+[SyncCheck] tick=65 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=65 POST-CMD=0A028F96
+[SyncCheck] tick=65 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=66 checksum=E6ECABF5
+[SyncCheck] tick=66 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=66 POST-CMD=0A028F96
+[SyncCheck] tick=66 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=67 checksum=5663CC15
+[SyncCheck] tick=67 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=67 POST-CMD=0A028F96
+[SyncCheck] tick=67 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=68 checksum=CD402154
+[SyncCheck] tick=68 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=68 POST-CMD=0A028F96
+[SyncCheck] tick=68 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=69 checksum=3CB74174
+[SyncCheck] tick=69 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=69 POST-CMD=0A028F96
+[SyncCheck] tick=69 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=70 checksum=B39396B3
+[SyncCheck] tick=70 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=70 POST-CMD=0A028F96
+[SyncCheck] tick=70 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=71 checksum=230AB6D3
+[SyncCheck] tick=71 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=71 POST-CMD=0A028F96
+[SyncCheck] tick=71 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=72 checksum=99E70C12
+[SyncCheck] tick=72 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=72 POST-CMD=0A028F96
+[SyncCheck] tick=72 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=73 checksum=095E2C32
+[SyncCheck] tick=73 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=73 POST-CMD=0A028F96
+[SyncCheck] tick=73 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=74 checksum=803A8171
+[SyncCheck] tick=74 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=74 POST-CMD=0A028F96
+[SyncCheck] tick=74 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=75 checksum=FA55F55A
+[SyncCheck] tick=75 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=75 POST-CMD=0A028F96
+[SyncCheck] tick=75 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=76 checksum=69CD157A
+[SyncCheck] tick=76 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=76 POST-CMD=0A028F96
+[SyncCheck] tick=76 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=77 checksum=E0A96AB9
+[SyncCheck] tick=77 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=77 POST-CMD=0A028F96
+[SyncCheck] tick=77 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=78 checksum=50208AD9
+[SyncCheck] tick=78 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=78 POST-CMD=0A028F96
+[SyncCheck] tick=78 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=79 checksum=C6FCE018
+[SyncCheck] tick=79 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=79 POST-CMD=0A028F96
+[SyncCheck] tick=79 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=80 checksum=36740038
+[SyncCheck] tick=80 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=80 POST-CMD=0A028F96
+[SyncCheck] tick=80 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=81 checksum=AD505577
+[SyncCheck] tick=81 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=81 POST-CMD=0A028F96
+[SyncCheck] tick=81 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=82 checksum=1CC77597
+[SyncCheck] tick=82 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=82 POST-CMD=0A028F96
+[SyncCheck] tick=82 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=83 checksum=93A3CAD6
+[SyncCheck] tick=83 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=83 POST-CMD=0A028F96
+[SyncCheck] tick=83 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=84 checksum=0A802015
+[SyncCheck] tick=84 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=84 POST-CMD=0A028F96
+[SyncCheck] tick=84 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=85 checksum=79F74035
+[SyncCheck] tick=85 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=85 POST-CMD=0A028F96
+[SyncCheck] tick=85 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=86 checksum=F412B41E
+[SyncCheck] tick=86 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=86 POST-CMD=0A028F96
+[SyncCheck] tick=86 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=87 checksum=6389D43E
+[SyncCheck] tick=87 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=87 POST-CMD=0A028F96
+[SyncCheck] tick=87 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=88 checksum=DA66297D
+[SyncCheck] tick=88 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=88 POST-CMD=0A028F96
+[SyncCheck] tick=88 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=89 checksum=49DD499D
+[SyncCheck] tick=89 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=89 POST-CMD=0A028F96
+[SyncCheck] tick=89 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=90 checksum=C0B99EDC
+[SyncCheck] tick=90 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=90 POST-CMD=0A028F96
+[SyncCheck] tick=90 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=91 checksum=3030BEFC
+[SyncCheck] tick=91 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=91 POST-CMD=0A028F96
+[SyncCheck] tick=91 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=92 checksum=A70D143B
+[SyncCheck] tick=92 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=92 POST-CMD=0A028F96
+[SyncCheck] tick=92 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=93 checksum=1DE9697A
+[SyncCheck] tick=93 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=93 POST-CMD=0A028F96
+[SyncCheck] tick=93 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=94 checksum=8D60899A
+[SyncCheck] tick=94 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=94 POST-CMD=0A028F96
+[SyncCheck] tick=94 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=95 checksum=043CDED9
+[SyncCheck] tick=95 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=95 POST-CMD=0A028F96
+[SyncCheck] tick=95 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=96 checksum=73B3FEF9
+[SyncCheck] tick=96 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=96 POST-CMD=0A028F96
+[SyncCheck] tick=96 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=97 checksum=EDCF72E2
+[SyncCheck] tick=97 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=97 POST-CMD=0A028F96
+[SyncCheck] tick=97 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=98 checksum=5D469302
+[SyncCheck] tick=98 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=98 POST-CMD=0A028F96
+[SyncCheck] tick=98 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=99 checksum=D422E841
+[SyncCheck] tick=99 PRE-CMD=0A028F96 cmds=0
+[SyncCheck] tick=99 POST-CMD=0A028F96
+[SyncCheck] tick=99 PRE-AI-EXEC=0A028F96 aiCmds=0
+[SyncCheck] tick=100 checksum=439A0861
+]]></output>
+            </test-case>
+            <test-case id="1012" name="WorkerHarvestsAndDelivers" fullname="OpenEmpires.Tests.FresnoTests.WorkerHarvestsAndDelivers" methodname="WorkerHarvestsAndDelivers" classname="OpenEmpires.Tests.FresnoTests" runstate="Runnable" seed="1063693696" result="Passed" start-time="2026-12-18 09:36:25Z" end-time="2026-12-18 09:36:25Z" duration="0.627003" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SyncCheck] tick=0 PRE-CMD=11E18F91 cmds=1
+[SyncCheck] tick=0 POST-CMD=11E18F93
+[SyncCheck] tick=0 PRE-AI-EXEC=11E18F93 aiCmds=0
+[SyncCheck] INIT tick=1 checksum=52460F92 systemDetail=11E18F93,11FF852B,11FF852B,11FF852B,11FF852B,11FF852B,11FF852B,11FF852B,11FF852B
+[SyncCheck] tick=1 PRE-CMD=11FF852B cmds=0
+[SyncCheck] tick=1 POST-CMD=11FF852B
+[SyncCheck] tick=1 PRE-AI-EXEC=11FF852B aiCmds=0
+[SyncCheck] INIT tick=2 checksum=B6051EE5 systemDetail=11FF852B,121C7A49,121C7A49,121C7A49,121C7A49,121C7A49,121C7A49,121C7A49,121C7A49
+[SyncCheck] tick=2 PRE-CMD=121C7A49 cmds=0
+[SyncCheck] tick=2 POST-CMD=121C7A49
+[SyncCheck] tick=2 PRE-AI-EXEC=121C7A49 aiCmds=0
+[SyncCheck] tick=3 checksum=698CF230
+[SyncCheck] tick=3 PRE-CMD=123875F3 cmds=0
+[SyncCheck] tick=3 POST-CMD=123875F3
+[SyncCheck] tick=3 PRE-AI-EXEC=123875F3 aiCmds=0
+[SyncCheck] tick=4 checksum=A44BCE7A
+[SyncCheck] tick=4 PRE-CMD=125382D1 cmds=0
+[SyncCheck] tick=4 POST-CMD=125382D1
+[SyncCheck] tick=4 PRE-AI-EXEC=125382D1 aiCmds=0
+[SyncCheck] tick=5 checksum=FA71E475
+[SyncCheck] tick=5 PRE-CMD=126E4D15 cmds=0
+[SyncCheck] tick=5 POST-CMD=126E4D15
+[SyncCheck] tick=5 PRE-AI-EXEC=126E4D15 aiCmds=0
+[SyncCheck] tick=6 checksum=6BC889BA
+[SyncCheck] tick=6 PRE-CMD=12891759 cmds=0
+[SyncCheck] tick=6 POST-CMD=12891759
+[SyncCheck] tick=6 PRE-AI-EXEC=12891759 aiCmds=0
+[SyncCheck] tick=7 checksum=950B9C80
+[SyncCheck] tick=7 PRE-CMD=12A3E19D cmds=0
+[SyncCheck] tick=7 POST-CMD=12A3E19D
+[SyncCheck] tick=7 PRE-AI-EXEC=12A3E19D aiCmds=0
+[SyncCheck] tick=8 checksum=066241C5
+[SyncCheck] tick=8 PRE-CMD=12BEABE1 cmds=0
+[SyncCheck] tick=8 POST-CMD=12BEABE1
+[SyncCheck] tick=8 PRE-AI-EXEC=12BEABE1 aiCmds=0
+[SyncCheck] tick=9 checksum=77B8E70A
+[SyncCheck] tick=9 PRE-CMD=12D97625 cmds=0
+[SyncCheck] tick=9 POST-CMD=12D97625
+[SyncCheck] tick=9 PRE-AI-EXEC=12D97625 aiCmds=0
+[SyncCheck] tick=10 checksum=A0FBF9D0
+[SyncCheck] tick=10 PRE-CMD=12F44069 cmds=0
+[SyncCheck] tick=10 POST-CMD=12F44069
+[SyncCheck] tick=10 PRE-AI-EXEC=12F44069 aiCmds=0
+[SyncCheck] tick=11 checksum=12529F15
+[SyncCheck] tick=11 PRE-CMD=130F0AAD cmds=0
+[SyncCheck] tick=11 POST-CMD=130F0AAD
+[SyncCheck] tick=11 PRE-AI-EXEC=130F0AAD aiCmds=0
+[SyncCheck] tick=12 checksum=3B95B1DB
+[SyncCheck] tick=12 PRE-CMD=1329D4F1 cmds=0
+[SyncCheck] tick=12 POST-CMD=1329D4F1
+[SyncCheck] tick=12 PRE-AI-EXEC=1329D4F1 aiCmds=0
+[SyncCheck] tick=13 checksum=F4EBB57F
+[SyncCheck] tick=13 PRE-CMD=13449F35 cmds=0
+[SyncCheck] tick=13 POST-CMD=13449F35
+[SyncCheck] tick=13 PRE-AI-EXEC=13449F35 aiCmds=0
+[SyncCheck] tick=14 checksum=36338ADE
+[SyncCheck] tick=14 PRE-CMD=1368DD0C cmds=0
+[SyncCheck] tick=14 POST-CMD=1368DD0C
+[SyncCheck] tick=14 PRE-AI-EXEC=1368DD0C aiCmds=0
+[SyncCheck] tick=15 checksum=48DBE40F
+[SyncCheck] tick=15 PRE-CMD=138AB0D3 cmds=0
+[SyncCheck] tick=15 POST-CMD=138AB0D3
+[SyncCheck] tick=15 PRE-AI-EXEC=138AB0D3 aiCmds=0
+[SyncCheck] tick=16 checksum=7CA55403
+[SyncCheck] tick=16 PRE-CMD=13AA44CD cmds=0
+[SyncCheck] tick=16 POST-CMD=13AA44CD
+[SyncCheck] tick=16 PRE-AI-EXEC=13AA44CD aiCmds=0
+[SyncCheck] tick=17 checksum=FFD72617
+[SyncCheck] tick=17 PRE-CMD=13C7BBDA cmds=0
+[SyncCheck] tick=17 POST-CMD=13C7BBDA
+[SyncCheck] tick=17 PRE-AI-EXEC=13C7BBDA aiCmds=0
+[SyncCheck] tick=18 checksum=DCBA762B
+[SyncCheck] tick=18 PRE-CMD=13E33CBA cmds=0
+[SyncCheck] tick=18 POST-CMD=13E33CBA
+[SyncCheck] tick=18 PRE-AI-EXEC=13E33CBA aiCmds=0
+[SyncCheck] tick=19 checksum=3DB54931
+[SyncCheck] tick=19 PRE-CMD=13FE06FE cmds=0
+[SyncCheck] tick=19 POST-CMD=13FE06FE
+[SyncCheck] tick=19 PRE-AI-EXEC=13FE06FE aiCmds=0
+[SyncCheck] tick=20 checksum=AEF7BA56
+[SyncCheck] tick=20 PRE-CMD=1418D142 cmds=0
+[SyncCheck] tick=20 POST-CMD=1418D142
+[SyncCheck] tick=20 PRE-AI-EXEC=1418D142 aiCmds=0
+[SyncCheck] tick=21 checksum=46C1DE5D
+[SyncCheck] tick=21 PRE-CMD=14339F47 cmds=0
+[SyncCheck] tick=21 POST-CMD=14339F47
+[SyncCheck] tick=21 PRE-AI-EXEC=14339F47 aiCmds=0
+[SyncCheck] tick=22 checksum=968CA405
+[SyncCheck] tick=22 PRE-CMD=144E6D4C cmds=0
+[SyncCheck] tick=22 POST-CMD=144E6D4C
+[SyncCheck] tick=22 PRE-AI-EXEC=144E6D4C aiCmds=0
+[SyncCheck] tick=23 checksum=97699AA0
+[SyncCheck] tick=23 PRE-CMD=14737E15 cmds=0
+[SyncCheck] tick=23 POST-CMD=14737E15
+[SyncCheck] tick=23 PRE-AI-EXEC=14737E15 aiCmds=0
+[SyncCheck] tick=24 checksum=7DAD74A0
+[SyncCheck] tick=24 PRE-CMD=14939EA6 cmds=0
+[SyncCheck] tick=24 POST-CMD=14939EA6
+[SyncCheck] tick=24 PRE-AI-EXEC=14939EA6 aiCmds=0
+[SyncCheck] tick=25 checksum=B4E7CF68
+[SyncCheck] tick=25 PRE-CMD=14AF778F cmds=0
+[SyncCheck] tick=25 POST-CMD=14AF778F
+[SyncCheck] tick=25 PRE-AI-EXEC=14AF778F aiCmds=0
+[SyncCheck] tick=26 checksum=C64E6192
+[SyncCheck] tick=26 PRE-CMD=14CA4594 cmds=0
+[SyncCheck] tick=26 POST-CMD=14CA4594
+[SyncCheck] tick=26 PRE-AI-EXEC=14CA4594 aiCmds=0
+[SyncCheck] tick=27 checksum=A617E3F8
+[SyncCheck] tick=27 PRE-CMD=14E51399 cmds=0
+[SyncCheck] tick=27 POST-CMD=14E51399
+[SyncCheck] tick=27 PRE-AI-EXEC=14E51399 aiCmds=0
+[SyncCheck] tick=28 checksum=1736B648
+[SyncCheck] tick=28 PRE-CMD=15070E5E cmds=0
+[SyncCheck] tick=28 POST-CMD=15070E5E
+[SyncCheck] tick=28 PRE-AI-EXEC=15070E5E aiCmds=0
+[SyncCheck] tick=29 checksum=608121FE
+[SyncCheck] tick=29 PRE-CMD=1521E005 cmds=0
+[SyncCheck] tick=29 POST-CMD=1521E005
+[SyncCheck] tick=29 PRE-AI-EXEC=1521E005 aiCmds=0
+[SyncCheck] tick=30 checksum=0C41D294
+[SyncCheck] tick=30 PRE-CMD=15456B20 cmds=0
+[SyncCheck] tick=30 POST-CMD=15456B20
+[SyncCheck] tick=30 PRE-AI-EXEC=15456B20 aiCmds=0
+[SyncCheck] tick=31 checksum=FA7418B2
+[SyncCheck] tick=31 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=31 POST-CMD=15648F94
+[SyncCheck] tick=31 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=32 checksum=A5B3A70E
+[SyncCheck] tick=32 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=32 POST-CMD=15648F94
+[SyncCheck] tick=32 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=33 checksum=ED430C25
+[SyncCheck] tick=33 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=33 POST-CMD=15648F94
+[SyncCheck] tick=33 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=34 checksum=1975F844
+[SyncCheck] tick=34 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=34 POST-CMD=15648F94
+[SyncCheck] tick=34 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=35 checksum=BF477D77
+[SyncCheck] tick=35 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=35 POST-CMD=15648F94
+[SyncCheck] tick=35 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=36 checksum=4F158A47
+[SyncCheck] tick=36 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=36 POST-CMD=15648F94
+[SyncCheck] tick=36 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=37 checksum=4B7C978B
+[SyncCheck] tick=37 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=37 POST-CMD=15648F94
+[SyncCheck] tick=37 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=38 checksum=F0999E1B
+[SyncCheck] tick=38 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=38 POST-CMD=15648F94
+[SyncCheck] tick=38 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=39 checksum=23ED0BE2
+[SyncCheck] tick=39 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=39 POST-CMD=15648F94
+[SyncCheck] tick=39 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=40 checksum=BB9018FD
+[SyncCheck] tick=40 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=40 POST-CMD=15648F94
+[SyncCheck] tick=40 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=41 checksum=BE2FBAB3
+[SyncCheck] tick=41 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=41 POST-CMD=15648F94
+[SyncCheck] tick=41 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=42 checksum=3AF68A72
+[SyncCheck] tick=42 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=42 POST-CMD=15648F94
+[SyncCheck] tick=42 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=43 checksum=91271F8E
+[SyncCheck] tick=43 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=43 POST-CMD=15648F94
+[SyncCheck] tick=43 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=44 checksum=486AFADE
+[SyncCheck] tick=44 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=44 POST-CMD=15648F94
+[SyncCheck] tick=44 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=45 checksum=106D821C
+[SyncCheck] tick=45 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=45 POST-CMD=15648F94
+[SyncCheck] tick=45 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=46 checksum=50EEF0C3
+[SyncCheck] tick=46 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=46 POST-CMD=15648F94
+[SyncCheck] tick=46 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=47 checksum=79B426F0
+[SyncCheck] tick=47 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=47 POST-CMD=15648F94
+[SyncCheck] tick=47 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=48 checksum=12CB37A4
+[SyncCheck] tick=48 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=48 POST-CMD=15648F94
+[SyncCheck] tick=48 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=49 checksum=D40C957B
+[SyncCheck] tick=49 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=49 POST-CMD=15648F94
+[SyncCheck] tick=49 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=50 checksum=BD640C55
+[SyncCheck] tick=50 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=50 POST-CMD=15648F94
+[SyncCheck] tick=50 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=51 checksum=5EE48D10
+[SyncCheck] tick=51 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=51 POST-CMD=15648F94
+[SyncCheck] tick=51 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=52 checksum=B865AF6C
+[SyncCheck] tick=52 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=52 POST-CMD=15648F94
+[SyncCheck] tick=52 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=53 checksum=C9FBA789
+[SyncCheck] tick=53 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=53 POST-CMD=15648F94
+[SyncCheck] tick=53 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=54 checksum=93924147
+[SyncCheck] tick=54 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=54 POST-CMD=15648F94
+[SyncCheck] tick=54 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=55 checksum=5D28DB05
+[SyncCheck] tick=55 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=55 POST-CMD=15648F94
+[SyncCheck] tick=55 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=56 checksum=26D3A8E3
+[SyncCheck] tick=56 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=56 POST-CMD=15648F94
+[SyncCheck] tick=56 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=57 checksum=F07E76C1
+[SyncCheck] tick=57 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=57 POST-CMD=15648F94
+[SyncCheck] tick=57 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=58 checksum=7229E640
+[SyncCheck] tick=58 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=58 POST-CMD=15648F94
+[SyncCheck] tick=58 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=59 checksum=F3D555BF
+[SyncCheck] tick=59 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=59 POST-CMD=15648F94
+[SyncCheck] tick=59 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=60 checksum=7580C53E
+[SyncCheck] tick=60 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=60 POST-CMD=15648F94
+[SyncCheck] tick=60 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=61 checksum=F72C34BD
+[SyncCheck] tick=61 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=61 POST-CMD=15648F94
+[SyncCheck] tick=61 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=62 checksum=78D7A43C
+[SyncCheck] tick=62 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=62 POST-CMD=15648F94
+[SyncCheck] tick=62 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=63 checksum=2270FDB9
+[SyncCheck] tick=63 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=63 POST-CMD=15648F94
+[SyncCheck] tick=63 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=64 checksum=A41C6D38
+[SyncCheck] tick=64 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=64 POST-CMD=15648F94
+[SyncCheck] tick=64 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=65 checksum=25C7DCB7
+[SyncCheck] tick=65 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=65 POST-CMD=15648F94
+[SyncCheck] tick=65 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=66 checksum=A7734C36
+[SyncCheck] tick=66 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=66 POST-CMD=15648F94
+[SyncCheck] tick=66 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=67 checksum=291EBBB5
+[SyncCheck] tick=67 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=67 POST-CMD=15648F94
+[SyncCheck] tick=67 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=68 checksum=AACA2B34
+[SyncCheck] tick=68 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=68 POST-CMD=15648F94
+[SyncCheck] tick=68 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=69 checksum=2C759AB3
+[SyncCheck] tick=69 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=69 POST-CMD=15648F94
+[SyncCheck] tick=69 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=70 checksum=AE210A32
+[SyncCheck] tick=70 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=70 POST-CMD=15648F94
+[SyncCheck] tick=70 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=71 checksum=2FCC79B1
+[SyncCheck] tick=71 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=71 POST-CMD=15648F94
+[SyncCheck] tick=71 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=72 checksum=B177E930
+[SyncCheck] tick=72 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=72 POST-CMD=15648F94
+[SyncCheck] tick=72 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=73 checksum=332358AF
+[SyncCheck] tick=73 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=73 POST-CMD=15648F94
+[SyncCheck] tick=73 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=74 checksum=B4CEC82E
+[SyncCheck] tick=74 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=74 POST-CMD=15648F94
+[SyncCheck] tick=74 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=75 checksum=367A37AD
+[SyncCheck] tick=75 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=75 POST-CMD=15648F94
+[SyncCheck] tick=75 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=76 checksum=B825A72C
+[SyncCheck] tick=76 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=76 POST-CMD=15648F94
+[SyncCheck] tick=76 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=77 checksum=39D116AB
+[SyncCheck] tick=77 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=77 POST-CMD=15648F94
+[SyncCheck] tick=77 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=78 checksum=BB7C862A
+[SyncCheck] tick=78 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=78 POST-CMD=15648F94
+[SyncCheck] tick=78 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=79 checksum=6515DFA7
+[SyncCheck] tick=79 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=79 POST-CMD=15648F94
+[SyncCheck] tick=79 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=80 checksum=E6C14F26
+[SyncCheck] tick=80 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=80 POST-CMD=15648F94
+[SyncCheck] tick=80 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=81 checksum=686CBEA5
+[SyncCheck] tick=81 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=81 POST-CMD=15648F94
+[SyncCheck] tick=81 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=82 checksum=EA182E24
+[SyncCheck] tick=82 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=82 POST-CMD=15648F94
+[SyncCheck] tick=82 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=83 checksum=6BC39DA3
+[SyncCheck] tick=83 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=83 POST-CMD=15648F94
+[SyncCheck] tick=83 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=84 checksum=ED6F0D22
+[SyncCheck] tick=84 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=84 POST-CMD=15648F94
+[SyncCheck] tick=84 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=85 checksum=6F1A7CA1
+[SyncCheck] tick=85 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=85 POST-CMD=15648F94
+[SyncCheck] tick=85 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=86 checksum=F0C5EC20
+[SyncCheck] tick=86 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=86 POST-CMD=15648F94
+[SyncCheck] tick=86 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=87 checksum=72715B9F
+[SyncCheck] tick=87 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=87 POST-CMD=15648F94
+[SyncCheck] tick=87 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=88 checksum=F41CCB1E
+[SyncCheck] tick=88 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=88 POST-CMD=15648F94
+[SyncCheck] tick=88 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=89 checksum=75C83A9D
+[SyncCheck] tick=89 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=89 POST-CMD=15648F94
+[SyncCheck] tick=89 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=90 checksum=F773AA1C
+[SyncCheck] tick=90 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=90 POST-CMD=15648F94
+[SyncCheck] tick=90 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=91 checksum=791F199B
+[SyncCheck] tick=91 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=91 POST-CMD=15648F94
+[SyncCheck] tick=91 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=92 checksum=FACA891A
+[SyncCheck] tick=92 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=92 POST-CMD=15648F94
+[SyncCheck] tick=92 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=93 checksum=7C75F899
+[SyncCheck] tick=93 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=93 POST-CMD=15648F94
+[SyncCheck] tick=93 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=94 checksum=FE216818
+[SyncCheck] tick=94 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=94 POST-CMD=15648F94
+[SyncCheck] tick=94 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=95 checksum=A7BAC195
+[SyncCheck] tick=95 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=95 POST-CMD=15648F94
+[SyncCheck] tick=95 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=96 checksum=29663114
+[SyncCheck] tick=96 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=96 POST-CMD=15648F94
+[SyncCheck] tick=96 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=97 checksum=AB11A093
+[SyncCheck] tick=97 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=97 POST-CMD=15648F94
+[SyncCheck] tick=97 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=98 checksum=2CBD1012
+[SyncCheck] tick=98 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=98 POST-CMD=15648F94
+[SyncCheck] tick=98 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=99 checksum=AE687F91
+[SyncCheck] tick=99 PRE-CMD=15648F94 cmds=0
+[SyncCheck] tick=99 POST-CMD=15648F94
+[SyncCheck] tick=99 PRE-AI-EXEC=15648F94 aiCmds=0
+[SyncCheck] tick=100 checksum=3013EF10
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1014" name="UnitAttackVisualAnimatorTests" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-18 09:36:25Z" end-time="2026-12-18 09:36:25Z" duration="0.055097" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1015" name="Constructor_SeparatesVisualsFromSelectionRing" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.Constructor_SeparatesVisualsFromSelectionRing" methodname="Constructor_SeparatesVisualsFromSelectionRing" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" seed="2093143668" result="Passed" start-time="2026-12-18 09:36:25Z" end-time="2026-12-18 09:36:25Z" duration="0.011445" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1017" name="MountedCharge_LowersLanceIntoChargePose" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.MountedCharge_LowersLanceIntoChargePose" methodname="MountedCharge_LowersLanceIntoChargePose" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" seed="1386732077" result="Passed" start-time="2026-12-18 09:36:25Z" end-time="2026-12-18 09:36:25Z" duration="0.005677" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1016" name="SpearAttack_AnimatesWeaponWithoutMovingUnitRoot" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.SpearAttack_AnimatesWeaponWithoutMovingUnitRoot" methodname="SpearAttack_AnimatesWeaponWithoutMovingUnitRoot" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" seed="418101569" result="Passed" start-time="2026-12-18 09:36:25Z" end-time="2026-12-18 09:36:25Z" duration="0.002506" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1027" name="WeaponPrefab_CreatesAttackPivot" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.WeaponPrefab_CreatesAttackPivot" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-18 09:36:25Z" end-time="2026-12-18 09:36:25Z" duration="0.032896" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1018" name="WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Spearman.prefab&quot;,1)" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Spearman.prefab&quot;,1)" methodname="WeaponPrefab_CreatesAttackPivot" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" seed="2024497159" result="Passed" start-time="2026-12-18 09:36:25Z" end-time="2026-12-18 09:36:25Z" duration="0.007773" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1019" name="WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Archer.prefab&quot;,2)" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Archer.prefab&quot;,2)" methodname="WeaponPrefab_CreatesAttackPivot" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" seed="1470552045" result="Passed" start-time="2026-12-18 09:36:25Z" end-time="2026-12-18 09:36:25Z" duration="0.002504" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1020" name="WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Horseman.prefab&quot;,3)" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Horseman.prefab&quot;,3)" methodname="WeaponPrefab_CreatesAttackPivot" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" seed="206406758" result="Passed" start-time="2026-12-18 09:36:25Z" end-time="2026-12-18 09:36:25Z" duration="0.002547" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1021" name="WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/ManAtArms.prefab&quot;,6)" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/ManAtArms.prefab&quot;,6)" methodname="WeaponPrefab_CreatesAttackPivot" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" seed="176260545" result="Passed" start-time="2026-12-18 09:36:25Z" end-time="2026-12-18 09:36:25Z" duration="0.003952" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1022" name="WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Knight.prefab&quot;,7)" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Knight.prefab&quot;,7)" methodname="WeaponPrefab_CreatesAttackPivot" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" seed="1957409101" result="Passed" start-time="2026-12-18 09:36:25Z" end-time="2026-12-18 09:36:25Z" duration="0.004175" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1023" name="WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Crossbowman.prefab&quot;,8)" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Crossbowman.prefab&quot;,8)" methodname="WeaponPrefab_CreatesAttackPivot" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" seed="1817771055" result="Passed" start-time="2026-12-18 09:36:25Z" end-time="2026-12-18 09:36:25Z" duration="0.002130" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1024" name="WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Longbowman.prefab&quot;,10)" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Longbowman.prefab&quot;,10)" methodname="WeaponPrefab_CreatesAttackPivot" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" seed="1011940622" result="Passed" start-time="2026-12-18 09:36:25Z" end-time="2026-12-18 09:36:25Z" duration="0.001803" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1025" name="WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Gendarme.prefab&quot;,11)" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Gendarme.prefab&quot;,11)" methodname="WeaponPrefab_CreatesAttackPivot" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" seed="1868861612" result="Passed" start-time="2026-12-18 09:36:25Z" end-time="2026-12-18 09:36:25Z" duration="0.002577" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1026" name="WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Landsknecht.prefab&quot;,12)" fullname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests.WeaponPrefab_CreatesAttackPivot(&quot;Assets/Prefabs/Units/Landsknecht.prefab&quot;,12)" methodname="WeaponPrefab_CreatesAttackPivot" classname="OpenEmpires.Tests.UnitAttackVisualAnimatorTests" runstate="Runnable" seed="1252314662" result="Passed" start-time="2026-12-18 09:36:25Z" end-time="2026-12-18 09:36:25Z" duration="0.001612" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: C:/Users/Betto/AppData/LocalLow/OpenEmpires/Open Empires\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

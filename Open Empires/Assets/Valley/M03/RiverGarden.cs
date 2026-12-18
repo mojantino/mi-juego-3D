@@ -6,7 +6,7 @@ public partial class ValleyPilot
 {
     // Raised gravel shelves have a wet inner edge. The same profile guides plants and stones.
     static float Strand(float z,float side) =>
-        .5f+.35f*Sin(.79f*z+side*2.7f)+.15f*Sin(1.71f*z-side);
+        OpenEmpires.FresnoTerrain.Strand(z,side);
 
     void ReedBed(float z,int side)
     {

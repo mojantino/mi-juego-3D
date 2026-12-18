@@ -128,7 +128,7 @@ public partial class ValleyPilot
                 if(z<0 && z>-11 && Abs(x)<8 || Abs(x+8.6f)<1.9f && Abs(z-3.1f)<2.1f) continue;
                 Tree(Point(x,z),Noise(x*.115f,z*.115f)>.56f?Range(2,4):value<.76f?0:1,Range(2.8f,5.1f));
             } else Tree(Point(x,z),value<.58f?0:Range(1,4),Range(2.7f,5.4f));
-            Map.ForestDensity[FloorToInt(x)+Origin,FloorToInt(z)+Origin]=1;
+            if(!match) Map.ForestDensity[FloorToInt(x)+Origin,FloorToInt(z)+Origin]=1;
         }
         for(int j=0;j<3600+quality*3200;j++)
         {
@@ -158,7 +158,8 @@ public partial class ValleyPilot
         Texture2D sedgeSpray=refined?ValleyTexture("SedgeSpray"):null;
         Show(crowns.Bake("Grove"),Paint(groveSpray?groveSpray:Spray(false),2));
         Show(herbs.Bake("Sedges"),Paint(sedgeSpray?sedgeSpray:Spray(true),2));
-        if(refined) { Meadow(); Sward(); Succession(); RiverGarden(); ShowHabitats(); }
+        if(refined) { Meadow(); Sward(); Succession(); RiverGarden(); if(match) SouthValley(); ShowHabitats(); }
+        if(match) { River(); return; }
         Landmark("BuildingSprites/TownCenter",-5,.6f,6.6f);
         Landmark("BuildingSprites/EnglishHouseFeudal",1,2,4.7f);
         Landmark("BuildingSprites/EnglishHouseDarkAge",-7,-5,4.3f);

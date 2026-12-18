@@ -39,6 +39,7 @@ public sealed class ValleyMapMasks
         Cell = MapSize / Resolution;
         HeightScale = heightScale;
         WaterY = waterY;
+        if(map.IsFresno) return;
         int n = Resolution * Resolution;
         Path = new float[n];
         Forest = new float[n];
@@ -50,6 +51,7 @@ public sealed class ValleyMapMasks
     public static ValleyMapMasks Build(MapData map, Vector2Int[] bases, int seed, float heightScale, float waterY)
     {
         var masks = new ValleyMapMasks(map, seed, heightScale, waterY);
+        if(map.IsFresno) return masks; // Terrain, river and AO come directly from the pilot.
         masks.BuildWaterDistance();
         masks.BuildPaths(bases, seed);
         masks.BuildFields(seed);
